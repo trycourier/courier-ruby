@@ -8,11 +8,10 @@ module Courier
       include Courier::Internal::Type::RequestParameters
 
       # @!attribute message
-      #   Bulk message definition. Supports two formats:
-      #
-      #   - V1 format: Requires `event` field (event ID or notification ID)
-      #   - V2 format: Optionally use `template` (notification ID) or `content` (Elemental
-      #     content) in addition to `event`
+      #   The message every user in the job gets. By default the job sends the template
+      #   that `event` maps to, to each user's `recipient`. Set `message` instead to send
+      #   a send-style message (a `template` or `content`) to each user's `to`. `event` is
+      #   still required then, but ignored.
       #
       #   @return [Courier::Models::InboundBulkMessage]
       required :message, -> { Courier::InboundBulkMessage }
@@ -21,7 +20,7 @@ module Courier
       #   Some parameter documentations has been truncated, see
       #   {Courier::Models::BulkCreateJobParams} for more details.
       #
-      #   @param message [Courier::Models::InboundBulkMessage] Bulk message definition. Supports two formats:
+      #   @param message [Courier::Models::InboundBulkMessage] The message every user in the job gets. By default the job sends the template th
       #
       #   @param request_options [Courier::RequestOptions, Hash{Symbol=>Object}]
     end

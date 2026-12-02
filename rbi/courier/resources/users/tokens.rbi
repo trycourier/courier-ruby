@@ -78,17 +78,21 @@ module Courier
         )
         end
 
-        # Registers several device tokens for a user in one call, overwriting any stored
-        # token with a matching value.
+        # Replaces a user's device tokens with the list you send. Every stored token that
+        # isn't in the list is deleted. To add or update one token and keep the rest, use
+        # `PUT /users/{user_id}/tokens/{token}`.
         sig do
           params(
             user_id: String,
+            tokens: T::Array[Courier::Users::UserToken::OrHash],
             request_options: Courier::RequestOptions::OrHash
           ).void
         end
         def add_multiple(
           # The user's ID. This can be any uniquely identifiable string.
           user_id,
+          # Every device token the user should have after this call.
+          tokens:,
           request_options: {}
         )
         end

@@ -34,17 +34,16 @@ module Courier
       # Some parameter documentations has been truncated, see
       # {Courier::Models::BulkCreateJobParams} for more details.
       #
-      # Creates a new bulk job for sending messages to multiple recipients.
-      #
-      # **Required**: `message.event` (event ID or notification ID)
-      #
-      # **Optional (V2 format)**: `message.template` (notification ID) or
-      # `message.content` (Elemental content) can be provided to override the
-      # notification associated with the event.
+      # Creates a bulk job that sends one message to many users.
+      # `{"message": {"event": "..."}}` sends the template an event maps to, to each
+      # user's `recipient`. To send a send-style message to each user's `to` instead,
+      # add `message.message` with a `template` or `content`: the job then ignores
+      # `message.event`, which is still required. Add users with `POST /bulk/{job_id}`,
+      # then start the job with `POST /bulk/{job_id}/run`.
       #
       # @overload create_job(message:, request_options: {})
       #
-      # @param message [Courier::Models::InboundBulkMessage] Bulk message definition. Supports two formats:
+      # @param message [Courier::Models::InboundBulkMessage] The message every user in the job gets. By default the job sends the template th
       #
       # @param request_options [Courier::RequestOptions, Hash{Symbol=>Object}, nil]
       #

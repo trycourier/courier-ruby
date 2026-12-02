@@ -54,10 +54,11 @@ class Courier::Test::Resources::Users::TokensTest < Courier::Test::ResourceTest
     end
   end
 
-  def test_add_multiple
+  def test_add_multiple_required_params
     skip("Mock server tests are disabled")
 
-    response = @courier.users.tokens.add_multiple("user_id")
+    response =
+      @courier.users.tokens.add_multiple("user_id", tokens: [{token: "token", provider_key: :"firebase-fcm"}])
 
     assert_pattern do
       response => nil

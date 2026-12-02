@@ -42,11 +42,10 @@ module Courier
             )
           end
 
-        # Bulk message definition. Supports two formats:
-        #
-        # - V1 format: Requires `event` field (event ID or notification ID)
-        # - V2 format: Optionally use `template` (notification ID) or `content` (Elemental
-        #   content) in addition to `event`
+        # The message every user in the job gets. By default the job sends the template
+        # that `event` maps to, to each user's `recipient`. Set `message` instead to send
+        # a send-style message (a `template` or `content`) to each user's `to`. `event` is
+        # still required then, but ignored.
         sig { returns(Courier::InboundBulkMessage) }
         attr_reader :definition
 
@@ -80,11 +79,10 @@ module Courier
           ).returns(T.attached_class)
         end
         def self.new(
-          # Bulk message definition. Supports two formats:
-          #
-          # - V1 format: Requires `event` field (event ID or notification ID)
-          # - V2 format: Optionally use `template` (notification ID) or `content` (Elemental
-          #   content) in addition to `event`
+          # The message every user in the job gets. By default the job sends the template
+          # that `event` maps to, to each user's `recipient`. Set `message` instead to send
+          # a send-style message (a `template` or `content`) to each user's `to`. `event` is
+          # still required then, but ignored.
           definition:,
           enqueued:,
           failures:,

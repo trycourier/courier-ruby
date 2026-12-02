@@ -63,14 +63,98 @@ module Courier
         sig { returns(String) }
         attr_accessor :id
 
-        sig { params(id: String).returns(T.attached_class) }
+        # Localized text.
+        sig { returns(T.nilable(String)) }
+        attr_reader :content
+
+        sig { params(content: String).void }
+        attr_writer :content
+
+        # Localized child elements.
+        sig { returns(T.nilable(T::Array[T::Hash[Symbol, T.anything]])) }
+        attr_reader :elements
+
+        sig { params(elements: T::Array[T::Hash[Symbol, T.anything]]).void }
+        attr_writer :elements
+
+        # Localized link.
+        sig { returns(T.nilable(String)) }
+        attr_reader :href
+
+        sig { params(href: String).void }
+        attr_writer :href
+
+        # Localized raw channel content.
+        sig { returns(T.nilable(T::Hash[Symbol, T.anything])) }
+        attr_reader :raw
+
+        sig { params(raw: T::Hash[Symbol, T.anything]).void }
+        attr_writer :raw
+
+        # Localized image source.
+        sig { returns(T.nilable(String)) }
+        attr_reader :src
+
+        sig { params(src: String).void }
+        attr_writer :src
+
+        # Localized title, for a meta element.
+        sig { returns(T.nilable(String)) }
+        attr_reader :title
+
+        sig { params(title: String).void }
+        attr_writer :title
+
+        # One element's translated fields. Send the element's `id` and only the fields its
+        # type localizes, never `type` or other structural fields, which the default
+        # content already sets. A text element localizes `content` and `elements`. An
+        # action localizes `content` and `href`. An image localizes `href` and `src`. A
+        # meta element localizes `title`. A channel localizes `elements` and `raw`. Quote
+        # and html elements localize `content`. Columns, column and list elements localize
+        # `elements`. A list item localizes `content` and `elements`. Group, divider,
+        # jsonnet, partial and comment elements can't be localized.
+        sig do
+          params(
+            id: String,
+            content: String,
+            elements: T::Array[T::Hash[Symbol, T.anything]],
+            href: String,
+            raw: T::Hash[Symbol, T.anything],
+            src: String,
+            title: String
+          ).returns(T.attached_class)
+        end
         def self.new(
           # Target element ID.
-          id:
+          id:,
+          # Localized text.
+          content: nil,
+          # Localized child elements.
+          elements: nil,
+          # Localized link.
+          href: nil,
+          # Localized raw channel content.
+          raw: nil,
+          # Localized image source.
+          src: nil,
+          # Localized title, for a meta element.
+          title: nil
         )
         end
 
-        sig { override.returns({ id: String }) }
+        sig do
+          override.returns(
+            {
+              id: String,
+              content: String,
+              elements: T::Array[T::Hash[Symbol, T.anything]],
+              href: String,
+              raw: T::Hash[Symbol, T.anything],
+              src: String,
+              title: String
+            }
+          )
+        end
         def to_hash
         end
       end

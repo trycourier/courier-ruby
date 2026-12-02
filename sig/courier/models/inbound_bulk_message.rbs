@@ -7,6 +7,7 @@ module Courier
         content: Courier::Models::InboundBulkMessage::content?,
         data: ::Hash[Symbol, top]?,
         locale: ::Hash[Symbol, ::Hash[Symbol, top]]?,
+        message: Courier::InboundBulkMessage::Message,
         override: ::Hash[Symbol, top]?,
         template: String?
       }
@@ -22,6 +23,12 @@ module Courier
 
       attr_accessor locale: ::Hash[Symbol, ::Hash[Symbol, top]]?
 
+      attr_reader message: Courier::InboundBulkMessage::Message?
+
+      def message=: (
+        Courier::InboundBulkMessage::Message
+      ) -> Courier::InboundBulkMessage::Message
+
       attr_accessor override: ::Hash[Symbol, top]?
 
       attr_accessor template: String?
@@ -32,6 +39,7 @@ module Courier
         ?content: Courier::Models::InboundBulkMessage::content?,
         ?data: ::Hash[Symbol, top]?,
         ?locale: ::Hash[Symbol, ::Hash[Symbol, top]]?,
+        ?message: Courier::InboundBulkMessage::Message,
         ?override: ::Hash[Symbol, top]?,
         ?template: String?
       ) -> void
@@ -42,6 +50,7 @@ module Courier
         content: Courier::Models::InboundBulkMessage::content?,
         data: ::Hash[Symbol, top]?,
         locale: ::Hash[Symbol, ::Hash[Symbol, top]]?,
+        message: Courier::InboundBulkMessage::Message,
         override: ::Hash[Symbol, top]?,
         template: String?
       }
@@ -52,6 +61,123 @@ module Courier
         extend Courier::Internal::Type::Union
 
         def self?.variants: -> ::Array[Courier::Models::InboundBulkMessage::content]
+      end
+
+      type message =
+        {
+          brand_id: String,
+          channels: Courier::Models::message_channels,
+          content: Courier::Models::InboundBulkMessage::Message::content,
+          data: ::Hash[Symbol, top],
+          metadata: Courier::InboundBulkMessage::Message::Metadata,
+          providers: Courier::Models::message_providers,
+          routing: Courier::MessageRouting,
+          template: String
+        }
+
+      class Message < Courier::Internal::Type::BaseModel
+        attr_reader brand_id: String?
+
+        def brand_id=: (String) -> String
+
+        attr_reader channels: Courier::Models::message_channels?
+
+        def channels=: (
+          Courier::Models::message_channels
+        ) -> Courier::Models::message_channels
+
+        attr_reader content: Courier::Models::InboundBulkMessage::Message::content?
+
+        def content=: (
+          Courier::Models::InboundBulkMessage::Message::content
+        ) -> Courier::Models::InboundBulkMessage::Message::content
+
+        attr_reader data: ::Hash[Symbol, top]?
+
+        def data=: (::Hash[Symbol, top]) -> ::Hash[Symbol, top]
+
+        attr_reader metadata: Courier::InboundBulkMessage::Message::Metadata?
+
+        def metadata=: (
+          Courier::InboundBulkMessage::Message::Metadata
+        ) -> Courier::InboundBulkMessage::Message::Metadata
+
+        attr_reader providers: Courier::Models::message_providers?
+
+        def providers=: (
+          Courier::Models::message_providers
+        ) -> Courier::Models::message_providers
+
+        attr_reader routing: Courier::MessageRouting?
+
+        def routing=: (Courier::MessageRouting) -> Courier::MessageRouting
+
+        attr_reader template: String?
+
+        def template=: (String) -> String
+
+        def initialize: (
+          ?brand_id: String,
+          ?channels: Courier::Models::message_channels,
+          ?content: Courier::Models::InboundBulkMessage::Message::content,
+          ?data: ::Hash[Symbol, top],
+          ?metadata: Courier::InboundBulkMessage::Message::Metadata,
+          ?providers: Courier::Models::message_providers,
+          ?routing: Courier::MessageRouting,
+          ?template: String
+        ) -> void
+
+        def to_hash: -> {
+          brand_id: String,
+          channels: Courier::Models::message_channels,
+          content: Courier::Models::InboundBulkMessage::Message::content,
+          data: ::Hash[Symbol, top],
+          metadata: Courier::InboundBulkMessage::Message::Metadata,
+          providers: Courier::Models::message_providers,
+          routing: Courier::MessageRouting,
+          template: String
+        }
+
+        type content =
+          Courier::ElementalContentSugar | Courier::ElementalContent
+
+        module Content
+          extend Courier::Internal::Type::Union
+
+          def self?.variants: -> ::Array[Courier::Models::InboundBulkMessage::Message::content]
+        end
+
+        type metadata =
+          {
+            event: String?,
+            tags: ::Array[String]?,
+            trace_id: String?,
+            utm: Courier::Utm?
+          }
+
+        class Metadata < Courier::Internal::Type::BaseModel
+          attr_accessor event: String?
+
+          attr_accessor tags: ::Array[String]?
+
+          attr_accessor trace_id: String?
+
+          attr_accessor utm: Courier::Utm?
+
+          def initialize: (
+            ?event: String?,
+            ?tags: ::Array[String]?,
+            ?trace_id: String?,
+            ?utm: Courier::Utm?
+          ) -> void
+
+          def to_hash: -> {
+            event: String?,
+            tags: ::Array[String]?,
+            trace_id: String?,
+            utm: Courier::Utm?
+          }
+        end
       end
     end
   end

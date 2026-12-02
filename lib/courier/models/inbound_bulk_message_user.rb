@@ -23,15 +23,15 @@ module Courier
       optional :profile, Courier::Internal::Type::HashOf[Courier::Internal::Type::Unknown], nil?: true
 
       # @!attribute recipient
-      #   User ID (legacy field, use profile or to.user_id instead)
+      #   The user's ID. With `message.event`, this is who the message goes to. With
+      #   `message.message`, the message goes to `to`.
       #
       #   @return [String, nil]
       optional :recipient, String, nil?: true
 
       # @!attribute to
-      #   Optional recipient information. Note: For email provider routing, use
-      #   `profile.email` instead of `to.email`. The `to` field is primarily used for
-      #   recipient identification and data merging.
+      #   Who the message goes to with `message.message`. For email routing, put the
+      #   address in `profile.email`, not `to.email`.
       #
       #   @return [Courier::Models::UserRecipient, nil]
       optional :to, -> { Courier::UserRecipient }, nil?: true
@@ -46,9 +46,9 @@ module Courier
       #
       #   @param profile [Hash{Symbol=>Object}, nil] User profile information. For email-based bulk jobs, `profile.email` is required
       #
-      #   @param recipient [String, nil] User ID (legacy field, use profile or to.user_id instead)
+      #   @param recipient [String, nil] The user's ID. With `message.event`, this is who the message goes to. With `mess
       #
-      #   @param to [Courier::Models::UserRecipient, nil] Optional recipient information. Note: For email provider routing, use
+      #   @param to [Courier::Models::UserRecipient, nil] Who the message goes to with `message.message`. For email routing, put the addre
     end
   end
 end

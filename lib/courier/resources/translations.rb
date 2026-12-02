@@ -31,6 +31,7 @@ module Courier
         @client.request(
           method: :get,
           path: ["translations/%1$s/%2$s", domain, locale],
+          headers: {"accept" => "text/plain"},
           model: String,
           options: options
         )
@@ -64,6 +65,7 @@ module Courier
         @client.request(
           method: :put,
           path: ["translations/%1$s/%2$s", domain, locale],
+          headers: {"content-type" => "text/plain"},
           body: parsed[:body],
           model: NilClass,
           options: options

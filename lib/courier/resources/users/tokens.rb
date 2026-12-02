@@ -114,24 +114,29 @@ module Courier
           )
         end
 
-        # Registers several device tokens for a user in one call, overwriting any stored
-        # token with a matching value.
+        # Replaces a user's device tokens with the list you send. Every stored token that
+        # isn't in the list is deleted. To add or update one token and keep the rest, use
+        # `PUT /users/{user_id}/tokens/{token}`.
         #
-        # @overload add_multiple(user_id, request_options: {})
+        # @overload add_multiple(user_id, tokens:, request_options: {})
         #
         # @param user_id [String] The user's ID. This can be any uniquely identifiable string.
+        #
+        # @param tokens [Array<Courier::Models::Users::UserToken>] Every device token the user should have after this call.
         #
         # @param request_options [Courier::RequestOptions, Hash{Symbol=>Object}, nil]
         #
         # @return [nil]
         #
         # @see Courier::Models::Users::TokenAddMultipleParams
-        def add_multiple(user_id, params = {})
+        def add_multiple(user_id, params)
+          parsed, options = Courier::Users::TokenAddMultipleParams.dump_request(params)
           @client.request(
             method: :put,
             path: ["users/%1$s/tokens", user_id],
+            body: parsed,
             model: NilClass,
-            options: params[:request_options]
+            options: options
           )
         end
 
