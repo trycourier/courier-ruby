@@ -15,7 +15,7 @@ module Courier
         sig { returns(String) }
         attr_accessor :token
 
-        sig { returns(Courier::Users::UserToken::ProviderKey::TaggedSymbol) }
+        sig { returns(Courier::Users::UserToken::ProviderKey::OrSymbol) }
         attr_accessor :provider_key
 
         # Information about the device the token came from.
@@ -93,8 +93,7 @@ module Courier
           override.returns(
             {
               token: String,
-              provider_key:
-                Courier::Users::UserToken::ProviderKey::TaggedSymbol,
+              provider_key: Courier::Users::UserToken::ProviderKey::OrSymbol,
               device: T.nilable(Courier::Users::UserToken::Device),
               expiry_date:
                 T.nilable(Courier::Users::UserToken::ExpiryDate::Variants),

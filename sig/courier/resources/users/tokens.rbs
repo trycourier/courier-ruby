@@ -28,6 +28,7 @@ module Courier
 
         def add_multiple: (
           String user_id,
+          tokens: ::Array[Courier::Users::UserToken],
           ?request_options: Courier::request_opts
         ) -> nil
 

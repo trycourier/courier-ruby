@@ -31,13 +31,13 @@ module Courier
       sig { returns(T.nilable(T::Hash[Symbol, T.anything])) }
       attr_accessor :profile
 
-      # User ID (legacy field, use profile or to.user_id instead)
+      # The user's ID. With `message.event`, this is who the message goes to. With
+      # `message.message`, the message goes to `to`.
       sig { returns(T.nilable(String)) }
       attr_accessor :recipient
 
-      # Optional recipient information. Note: For email provider routing, use
-      # `profile.email` instead of `to.email`. The `to` field is primarily used for
-      # recipient identification and data merging.
+      # Who the message goes to with `message.message`. For email routing, put the
+      # address in `profile.email`, not `to.email`.
       sig { returns(T.nilable(Courier::UserRecipient)) }
       attr_reader :to
 
@@ -61,11 +61,11 @@ module Courier
         # for provider routing to determine if the message can be delivered. The email
         # address should be provided here rather than in `to.email`.
         profile: nil,
-        # User ID (legacy field, use profile or to.user_id instead)
+        # The user's ID. With `message.event`, this is who the message goes to. With
+        # `message.message`, the message goes to `to`.
         recipient: nil,
-        # Optional recipient information. Note: For email provider routing, use
-        # `profile.email` instead of `to.email`. The `to` field is primarily used for
-        # recipient identification and data merging.
+        # Who the message goes to with `message.message`. For email routing, put the
+        # address in `profile.email`, not `to.email`.
         to: nil
       )
       end

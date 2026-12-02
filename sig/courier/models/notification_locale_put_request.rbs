@@ -25,14 +25,65 @@ module Courier
         state: Courier::Models::notification_template_state
       }
 
-      type element = { id: String }
+      type element =
+        {
+          id: String,
+          content: String,
+          elements: ::Array[::Hash[Symbol, top]],
+          href: String,
+          raw: ::Hash[Symbol, top],
+          src: String,
+          title: String
+        }
 
       class Element < Courier::Internal::Type::BaseModel
         attr_accessor id: String
 
-        def initialize: (id: String) -> void
+        attr_reader content: String?
 
-        def to_hash: -> { id: String }
+        def content=: (String) -> String
+
+        attr_reader elements: ::Array[::Hash[Symbol, top]]?
+
+        def elements=: (
+          ::Array[::Hash[Symbol, top]]
+        ) -> ::Array[::Hash[Symbol, top]]
+
+        attr_reader href: String?
+
+        def href=: (String) -> String
+
+        attr_reader raw: ::Hash[Symbol, top]?
+
+        def raw=: (::Hash[Symbol, top]) -> ::Hash[Symbol, top]
+
+        attr_reader src: String?
+
+        def src=: (String) -> String
+
+        attr_reader title: String?
+
+        def title=: (String) -> String
+
+        def initialize: (
+          id: String,
+          ?content: String,
+          ?elements: ::Array[::Hash[Symbol, top]],
+          ?href: String,
+          ?raw: ::Hash[Symbol, top],
+          ?src: String,
+          ?title: String
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          content: String,
+          elements: ::Array[::Hash[Symbol, top]],
+          href: String,
+          raw: ::Hash[Symbol, top],
+          src: String,
+          title: String
+        }
       end
     end
   end

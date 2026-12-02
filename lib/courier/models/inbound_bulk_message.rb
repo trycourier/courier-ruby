@@ -4,9 +4,8 @@ module Courier
   module Models
     class InboundBulkMessage < Courier::Internal::Type::BaseModel
       # @!attribute event
-      #   Event ID or Notification ID (required). Can be either a Notification ID (e.g.,
-      #   "FRH3QXM9E34W4RKP7MRC8NZ1T8V8") or a custom Event ID (e.g., "welcome-email")
-      #   mapped to a notification.
+      #   An event ID mapped to a template (for example `welcome-email`), or a template
+      #   ID. Ignored when `message` is set.
       #
       #   @return [String]
       required :event, String
@@ -17,8 +16,10 @@ module Courier
       optional :brand, String, nil?: true
 
       # @!attribute content
-      #   Elemental content (optional, for V2 format). When provided, this will be used
-      #   instead of the notification associated with the `event` field.
+      #   @deprecated
+      #
+      #   Ignored. To send Elemental content, put it in `message.content` instead of
+      #   setting `event`.
       #
       #   @return [Courier::Models::ElementalContentSugar, Courier::Models::ElementalContent, nil]
       optional :content, union: -> { Courier::InboundBulkMessage::Content }, nil?: true
@@ -35,44 +36,56 @@ module Courier
                Courier::Internal::Type::HashOf[Courier::Internal::Type::HashOf[Courier::Internal::Type::Unknown]],
                nil?: true
 
+      # @!attribute message
+      #   A send-style message to send to each user's `to`. When set, the job sends this
+      #   and ignores `event`.
+      #
+      #   @return [Courier::Models::InboundBulkMessage::Message, nil]
+      optional :message, -> { Courier::InboundBulkMessage::Message }
+
       # @!attribute override
       #
       #   @return [Hash{Symbol=>Object}, nil]
       optional :override, Courier::Internal::Type::HashOf[Courier::Internal::Type::Unknown], nil?: true
 
       # @!attribute template
-      #   Notification ID or template ID (optional, for V2 format). When provided, this
-      #   will be used instead of the notification associated with the `event` field.
+      #   @deprecated
+      #
+      #   Ignored. To send a template, put it in `message.template` instead of setting
+      #   `event`.
       #
       #   @return [String, nil]
       optional :template, String, nil?: true
 
-      # @!method initialize(event:, brand: nil, content: nil, data: nil, locale: nil, override: nil, template: nil)
+      # @!method initialize(event:, brand: nil, content: nil, data: nil, locale: nil, message: nil, override: nil, template: nil)
       #   Some parameter documentations has been truncated, see
       #   {Courier::Models::InboundBulkMessage} for more details.
       #
-      #   Bulk message definition. Supports two formats:
+      #   The message every user in the job gets. By default the job sends the template
+      #   that `event` maps to, to each user's `recipient`. Set `message` instead to send
+      #   a send-style message (a `template` or `content`) to each user's `to`. `event` is
+      #   still required then, but ignored.
       #
-      #   - V1 format: Requires `event` field (event ID or notification ID)
-      #   - V2 format: Optionally use `template` (notification ID) or `content` (Elemental
-      #     content) in addition to `event`
-      #
-      #   @param event [String] Event ID or Notification ID (required). Can be either a
+      #   @param event [String] An event ID mapped to a template (for example `welcome-email`), or a template ID
       #
       #   @param brand [String, nil]
       #
-      #   @param content [Courier::Models::ElementalContentSugar, Courier::Models::ElementalContent, nil] Elemental content (optional, for V2 format). When provided, this will be used
+      #   @param content [Courier::Models::ElementalContentSugar, Courier::Models::ElementalContent, nil] Ignored. To send Elemental content, put it in `message.content` instead of setti
       #
       #   @param data [Hash{Symbol=>Object}, nil]
       #
       #   @param locale [Hash{Symbol=>Hash{Symbol=>Object}}, nil]
       #
+      #   @param message [Courier::Models::InboundBulkMessage::Message] A send-style message to send to each user's `to`. When set, the job sends this a
+      #
       #   @param override [Hash{Symbol=>Object}, nil]
       #
-      #   @param template [String, nil] Notification ID or template ID (optional, for V2 format). When provided,
+      #   @param template [String, nil] Ignored. To send a template, put it in `message.template` instead of setting `ev
 
-      # Elemental content (optional, for V2 format). When provided, this will be used
-      # instead of the notification associated with the `event` field.
+      # @deprecated
+      #
+      # Ignored. To send Elemental content, put it in `message.content` instead of
+      # setting `event`.
       #
       # @see Courier::Models::InboundBulkMessage#content
       module Content
@@ -85,6 +98,116 @@ module Courier
 
         # @!method self.variants
         #   @return [Array(Courier::Models::ElementalContentSugar, Courier::Models::ElementalContent)]
+      end
+
+      # @see Courier::Models::InboundBulkMessage#message
+      class Message < Courier::Internal::Type::BaseModel
+        # @!attribute brand_id
+        #
+        #   @return [String, nil]
+        optional :brand_id, String
+
+        # @!attribute channels
+        #
+        #   @return [Hash{Symbol=>Courier::Models::Channel}, nil]
+        optional :channels, -> { Courier::Internal::Type::HashOf[Courier::Channel] }
+
+        # @!attribute content
+        #   Elemental content to send instead of a template.
+        #
+        #   @return [Courier::Models::ElementalContentSugar, Courier::Models::ElementalContent, nil]
+        optional :content, union: -> { Courier::InboundBulkMessage::Message::Content }
+
+        # @!attribute data
+        #   Data for every user, merged with each user's own `data`.
+        #
+        #   @return [Hash{Symbol=>Object}, nil]
+        optional :data, Courier::Internal::Type::HashOf[Courier::Internal::Type::Unknown]
+
+        # @!attribute metadata
+        #
+        #   @return [Courier::Models::InboundBulkMessage::Message::Metadata, nil]
+        optional :metadata, -> { Courier::InboundBulkMessage::Message::Metadata }
+
+        # @!attribute providers
+        #
+        #   @return [Hash{Symbol=>Courier::Models::MessageProvidersType}, nil]
+        optional :providers, -> { Courier::Internal::Type::HashOf[Courier::MessageProvidersType] }
+
+        # @!attribute routing
+        #
+        #   @return [Courier::Models::MessageRouting, nil]
+        optional :routing, -> { Courier::MessageRouting }
+
+        # @!attribute template
+        #   Template ID or alias to send.
+        #
+        #   @return [String, nil]
+        optional :template, String
+
+        # @!method initialize(brand_id: nil, channels: nil, content: nil, data: nil, metadata: nil, providers: nil, routing: nil, template: nil)
+        #   A send-style message to send to each user's `to`. When set, the job sends this
+        #   and ignores `event`.
+        #
+        #   @param brand_id [String]
+        #
+        #   @param channels [Hash{Symbol=>Courier::Models::Channel}]
+        #
+        #   @param content [Courier::Models::ElementalContentSugar, Courier::Models::ElementalContent] Elemental content to send instead of a template.
+        #
+        #   @param data [Hash{Symbol=>Object}] Data for every user, merged with each user's own `data`.
+        #
+        #   @param metadata [Courier::Models::InboundBulkMessage::Message::Metadata]
+        #
+        #   @param providers [Hash{Symbol=>Courier::Models::MessageProvidersType}]
+        #
+        #   @param routing [Courier::Models::MessageRouting]
+        #
+        #   @param template [String] Template ID or alias to send.
+
+        # Elemental content to send instead of a template.
+        #
+        # @see Courier::Models::InboundBulkMessage::Message#content
+        module Content
+          extend Courier::Internal::Type::Union
+
+          # Syntactic sugar to provide a fast shorthand for Courier Elemental Blocks.
+          variant -> { Courier::ElementalContentSugar }
+
+          variant -> { Courier::ElementalContent }
+
+          # @!method self.variants
+          #   @return [Array(Courier::Models::ElementalContentSugar, Courier::Models::ElementalContent)]
+        end
+
+        # @see Courier::Models::InboundBulkMessage::Message#metadata
+        class Metadata < Courier::Internal::Type::BaseModel
+          # @!attribute event
+          #
+          #   @return [String, nil]
+          optional :event, String, nil?: true
+
+          # @!attribute tags
+          #
+          #   @return [Array<String>, nil]
+          optional :tags, Courier::Internal::Type::ArrayOf[String], nil?: true
+
+          # @!attribute trace_id
+          #
+          #   @return [String, nil]
+          optional :trace_id, String, nil?: true
+
+          # @!attribute utm
+          #
+          #   @return [Courier::Models::Utm, nil]
+          optional :utm, -> { Courier::Utm }, nil?: true
+
+          # @!method initialize(event: nil, tags: nil, trace_id: nil, utm: nil)
+          #   @param event [String, nil]
+          #   @param tags [Array<String>, nil]
+          #   @param trace_id [String, nil]
+          #   @param utm [Courier::Models::Utm, nil]
+        end
       end
     end
   end
