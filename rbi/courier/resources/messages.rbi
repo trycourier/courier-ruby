@@ -64,8 +64,7 @@ module Courier
         # twilio, slack, msteams, etc. Allows multiple values to be set in query
         # parameters.
         provider: nil,
-        # A unique identifier representing the recipient associated with the requested
-        # profile.
+        # The recipient's user id or email address. Matches either.
         recipient: nil,
         # An indicator of the current status of the message. Allows multiple values to be
         # set in query parameters.

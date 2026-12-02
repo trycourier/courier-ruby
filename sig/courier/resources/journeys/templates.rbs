@@ -16,6 +16,7 @@ module Courier
         def retrieve: (
           String notification_id,
           template_id: String,
+          ?version: String,
           ?request_options: Courier::request_opts
         ) -> Courier::JourneyTemplateGetResponse
 

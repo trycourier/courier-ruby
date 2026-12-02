@@ -6,8 +6,8 @@ module Courier
       # Read and write a single user's notification preferences, per topic and per
       # channel.
       class Preferences
-        # Returns a user's preference overrides with paging, one entry per subscription
-        # topic they have set a choice for.
+        # Returns every subscription topic for a user, with paging: the user's own choice
+        # where they have set one, and the topic's default otherwise.
         sig do
           params(
             user_id: String,

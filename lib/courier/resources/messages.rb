@@ -53,7 +53,7 @@ module Courier
       #
       # @param provider [Array<String, nil>] The key assocated to the provider you want to filter on. E.g., sendgrid, inbox,
       #
-      # @param recipient [String, nil] A unique identifier representing the recipient associated with the requested pro
+      # @param recipient [String, nil] The recipient's user id or email address. Matches either.
       #
       # @param status [Array<String, nil>] An indicator of the current status of the message. Allows multiple values to be
       #

@@ -19,7 +19,11 @@ module Courier
       # {Courier::Models::JourneyCreateParams} for more details.
       #
       # Creates a journey from a set of nodes, in draft state unless you pass a
-      # published state. Send nodes cannot be included until their templates exist.
+      # published state. The top-level `nodes` list needs exactly one trigger node and
+      # must end with an exit node (an early exit inside a branch path is fine). Don't
+      # send node ids: the server generates them, and a request that includes one is
+      # rejected. Send nodes can't be included until their templates exist, so create
+      # the journey, add its templates, then replace the journey with the send nodes.
       #
       # @overload create(name:, nodes:, cancelation_token: nil, enabled: nil, state: nil, idempotency_key: nil, x_idempotency_expiration: nil, request_options: {})
       #
