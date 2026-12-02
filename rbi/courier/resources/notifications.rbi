@@ -102,8 +102,9 @@ module Courier
       )
       end
 
-      # Archives a notification template, preventing new sends from referencing it. The
-      # template stays retrievable for its version history.
+      # Archives a notification template, preventing new sends from referencing it. An
+      # archived template can't be retrieved afterwards: `GET /notifications/{id}`
+      # returns 404.
       sig do
         params(
           id: String,

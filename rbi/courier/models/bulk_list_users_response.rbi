@@ -49,6 +49,11 @@ module Courier
             )
           end
 
+        # Whether this user's message was handed to the send pipeline, not whether it was
+        # delivered. PENDING: not processed yet. ENQUEUED: the message was created, and
+        # this is final for the bulk record, so read delivery status from
+        # `GET /messages/{message_id}` with the user's `messageId`. ERROR: the message
+        # couldn't be created.
         sig do
           returns(
             Courier::Models::BulkListUsersResponse::Item::Status::TaggedSymbol
@@ -66,7 +71,15 @@ module Courier
             message_id: T.nilable(String)
           ).returns(T.attached_class)
         end
-        def self.new(status:, message_id: nil)
+        def self.new(
+          # Whether this user's message was handed to the send pipeline, not whether it was
+          # delivered. PENDING: not processed yet. ENQUEUED: the message was created, and
+          # this is final for the bulk record, so read delivery status from
+          # `GET /messages/{message_id}` with the user's `messageId`. ERROR: the message
+          # couldn't be created.
+          status:,
+          message_id: nil
+        )
         end
 
         sig do
@@ -81,6 +94,11 @@ module Courier
         def to_hash
         end
 
+        # Whether this user's message was handed to the send pipeline, not whether it was
+        # delivered. PENDING: not processed yet. ENQUEUED: the message was created, and
+        # this is final for the bulk record, so read delivery status from
+        # `GET /messages/{message_id}` with the user's `messageId`. ERROR: the message
+        # couldn't be created.
         module Status
           extend Courier::Internal::Type::Enum
 

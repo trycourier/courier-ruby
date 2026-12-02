@@ -54,14 +54,20 @@ module Courier
           )
         end
 
+        # Some parameter documentations has been truncated, see
+        # {Courier::Models::Journeys::TemplateRetrieveParams} for more details.
+        #
         # Returns a journey's own notification template with its name, brand, subscription
-        # topic, and content. Defaults to the published version.
+        # topic, and content. Defaults to the published version. Pass `version: draft` for
+        # a template that was never published.
         #
-        # @overload retrieve(notification_id, template_id:, request_options: {})
+        # @overload retrieve(notification_id, template_id:, version: nil, request_options: {})
         #
-        # @param notification_id [String] Notification template id
+        # @param notification_id [String] Path param: Notification template id
         #
-        # @param template_id [String] Journey id
+        # @param template_id [String] Path param: Journey id
+        #
+        # @param version [String] Query param: Version to retrieve. One of "draft", "published", or a version stri
         #
         # @param request_options [Courier::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -70,6 +76,7 @@ module Courier
         # @see Courier::Models::Journeys::TemplateRetrieveParams
         def retrieve(notification_id, params)
           parsed, options = Courier::Journeys::TemplateRetrieveParams.dump_request(params)
+          query = Courier::Internal::Util.encode_query_params(parsed)
           template_id =
             parsed.delete(:template_id) do
               raise ArgumentError.new("missing required path argument #{_1}")
@@ -77,6 +84,7 @@ module Courier
           @client.request(
             method: :get,
             path: ["journeys/%1$s/templates/%2$s", template_id, notification_id],
+            query: query,
             model: Courier::JourneyTemplateGetResponse,
             options: options
           )

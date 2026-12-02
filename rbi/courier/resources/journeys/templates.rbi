@@ -56,19 +56,25 @@ module Courier
         end
 
         # Returns a journey's own notification template with its name, brand, subscription
-        # topic, and content. Defaults to the published version.
+        # topic, and content. Defaults to the published version. Pass `version: draft` for
+        # a template that was never published.
         sig do
           params(
             notification_id: String,
             template_id: String,
+            version: String,
             request_options: Courier::RequestOptions::OrHash
           ).returns(Courier::JourneyTemplateGetResponse)
         end
         def retrieve(
-          # Notification template id
+          # Path param: Notification template id
           notification_id,
-          # Journey id
+          # Path param: Journey id
           template_id:,
+          # Query param: Version to retrieve. One of "draft", "published", or a version
+          # string like "v001". Defaults to "published", so a template that was never
+          # published needs "draft".
+          version: nil,
           request_options: {}
         )
         end

@@ -21,14 +21,32 @@ module Courier
         sig { returns(String) }
         attr_accessor :notification_id
 
+        # Version to retrieve. One of "draft", "published", or a version string like
+        # "v001". Defaults to "published", so a template that was never published needs
+        # "draft".
+        sig { returns(T.nilable(String)) }
+        attr_reader :version
+
+        sig { params(version: String).void }
+        attr_writer :version
+
         sig do
           params(
             template_id: String,
             notification_id: String,
+            version: String,
             request_options: Courier::RequestOptions::OrHash
           ).returns(T.attached_class)
         end
-        def self.new(template_id:, notification_id:, request_options: {})
+        def self.new(
+          template_id:,
+          notification_id:,
+          # Version to retrieve. One of "draft", "published", or a version string like
+          # "v001". Defaults to "published", so a template that was never published needs
+          # "draft".
+          version: nil,
+          request_options: {}
+        )
         end
 
         sig do
@@ -36,6 +54,7 @@ module Courier
             {
               template_id: String,
               notification_id: String,
+              version: String,
               request_options: Courier::RequestOptions
             }
           )
