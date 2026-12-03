@@ -49,8 +49,9 @@ module Courier
       attr_writer :granularity
 
       # The length of the window, counted back from now, as an ISO 8601 duration
-      # (`P30D`, `P12W`, `PT12H`). Defaults to `P30D`, and is ignored when `start` and
-      # `end` are supplied. A malformed or non-positive duration returns `400`.
+      # (`P30D`, `P12W`, `PT12H`). Leave it out when you send `start` and `end`:
+      # combining them returns `400`. With none of the three, the window is the last 30
+      # days. A malformed or non-positive duration returns `400`.
       sig { returns(T.nilable(String)) }
       attr_reader :lookback
 
@@ -90,8 +91,9 @@ module Courier
         # 1000-bucket limit on a single response.
         granularity: nil,
         # The length of the window, counted back from now, as an ISO 8601 duration
-        # (`P30D`, `P12W`, `PT12H`). Defaults to `P30D`, and is ignored when `start` and
-        # `end` are supplied. A malformed or non-positive duration returns `400`.
+        # (`P30D`, `P12W`, `PT12H`). Leave it out when you send `start` and `end`:
+        # combining them returns `400`. With none of the three, the window is the last 30
+        # days. A malformed or non-positive duration returns `400`.
         lookback: nil,
         # The inclusive start of the window, as an ISO 8601 timestamp with an offset
         # (`2026-04-01T00:00:00Z`). Must be supplied together with `end` and be earlier
