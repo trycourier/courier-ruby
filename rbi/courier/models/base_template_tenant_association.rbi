@@ -27,7 +27,8 @@ module Courier
       sig { returns(String) }
       attr_accessor :updated_at
 
-      # The version of the template
+      # The version of the template: "v" followed by an ISO 8601 timestamp (e.g.,
+      # "v2026-11-20T15:04:05.123Z").
       sig { returns(String) }
       attr_accessor :version
 
@@ -49,7 +50,8 @@ module Courier
         published_at:,
         # The timestamp at which the template was last updated
         updated_at:,
-        # The version of the template
+        # The version of the template: "v" followed by an ISO 8601 timestamp (e.g.,
+        # "v2026-11-20T15:04:05.123Z").
         version:
       )
       end

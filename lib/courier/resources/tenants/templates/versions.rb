@@ -10,12 +10,12 @@ module Courier
           # Some parameter documentations has been truncated, see
           # {Courier::Models::Tenants::Templates::VersionRetrieveParams} for more details.
           #
-          # Returns one version of a tenant template, addressed by version number or by
-          # latest, with its content and publish timestamp.
+          # Returns one version of a tenant template, addressed by its version string or by
+          # `latest` or `published`, with its content and publish timestamp.
           #
           # @overload retrieve(version, tenant_id:, template_id:, request_options: {})
           #
-          # @param version [String] Version of the template to retrieve. Accepts "latest", "published", or a specifi
+          # @param version [String] Version of the template to retrieve. Accepts "latest", "published", or a version
           #
           # @param tenant_id [String] Id of the tenant for which to retrieve the template.
           #

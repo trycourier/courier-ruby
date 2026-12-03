@@ -28,12 +28,16 @@ module Courier
       required :updated_at, String
 
       # @!attribute version
-      #   The version of the template
+      #   The version of the template: "v" followed by an ISO 8601 timestamp (e.g.,
+      #   "v2026-11-20T15:04:05.123Z").
       #
       #   @return [String]
       required :version, String
 
       # @!method initialize(id:, created_at:, published_at:, updated_at:, version:)
+      #   Some parameter documentations has been truncated, see
+      #   {Courier::Models::BaseTemplateTenantAssociation} for more details.
+      #
       #   @param id [String] The template's id
       #
       #   @param created_at [String] The timestamp at which the template was created
@@ -42,7 +46,7 @@ module Courier
       #
       #   @param updated_at [String] The timestamp at which the template was last updated
       #
-      #   @param version [String] The version of the template
+      #   @param version [String] The version of the template: "v" followed by an ISO 8601 timestamp (e.g., "v2026
     end
   end
 end
