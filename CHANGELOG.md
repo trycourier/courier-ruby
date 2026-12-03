@@ -1,5 +1,19 @@
 # Changelog
 
+## [7.4.2](https://github.com/trycourier/courier-ruby/compare/v7.4.1...v7.4.2) (2026-12-03)
+
+
+### Chores
+
+* **api:** regenerate SDK ([#209](https://github.com/trycourier/courier-ruby/issues/209)) ([1e1e519](https://github.com/trycourier/courier-ruby/commit/1e1e519630ed26ca3854e29ac5982b45e9918225))
+
+
+### Documentation
+
+* **api:** say profile preferences are the legacy store and a replace keeps them [C-22760] ([#212](https://github.com/trycourier/courier-ruby/issues/212)) ([dfd7d28](https://github.com/trycourier/courier-ruby/commit/dfd7d28972687552cfd23c135af311d2491ceac1))
+* **api:** say replaces start from the draft and rollbacks replace it; real tenant template versions [C-22756] ([#211](https://github.com/trycourier/courier-ruby/issues/211)) ([4d3a62a](https://github.com/trycourier/courier-ruby/commit/4d3a62a2fb69cc64a19d50e4c916d734461d4b17))
+* **api:** say template name and tags aren't versioned, and tenant template reads report v0 [C-22756] ([#213](https://github.com/trycourier/courier-ruby/issues/213)) ([f0db77f](https://github.com/trycourier/courier-ruby/commit/f0db77ffbe191d21c869ae6f406f384c853c13ef))
+
 ## [7.4.1](https://github.com/trycourier/courier-ruby/compare/v7.4.0...v7.4.1) (2026-12-03)
 
 
