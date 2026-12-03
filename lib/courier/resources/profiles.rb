@@ -48,8 +48,10 @@ module Courier
       # Some parameter documentations has been truncated, see
       # {Courier::Models::ProfileRetrieveParams} for more details.
       #
-      # Returns a user's stored profile and preferences, including the email address,
-      # phone number, and push tokens Courier can reach them on.
+      # Returns a user's stored profile, including the email address, phone number, and
+      # push tokens Courier can reach them on. `preferences` holds the legacy
+      # per-notification and per-category preferences, which sends still apply. For
+      # subscription topic preferences, use `GET /users/{user_id}/preferences`.
       #
       # @overload retrieve(user_id, request_options: {})
       #
@@ -125,7 +127,9 @@ module Courier
       # {Courier::Models::ProfileReplaceParams} for more details.
       #
       # Overwrites a user profile in full, removing any key absent from the request
-      # body. Use the patch endpoint when changing a single field.
+      # body. Use the patch endpoint when changing a single field. The legacy
+      # `preferences` are kept apart from `profile` on the user's record, so a replace
+      # leaves them unchanged.
       #
       # @overload replace(user_id, profile:, request_options: {})
       #
