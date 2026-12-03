@@ -4,7 +4,7 @@ module Courier
   module Models
     class NotificationContentPutRequest < Courier::Internal::Type::BaseModel
       # @!attribute content
-      #   Elemental content payload. The server defaults `version` when omitted.
+      #   Elemental content payload. It replaces the template's draft content.
       #
       #   @return [Courier::Models::NotificationContentPutRequest::Content]
       required :content, -> { Courier::NotificationContentPutRequest::Content }
@@ -18,7 +18,7 @@ module Courier
       # @!method initialize(content:, state: nil)
       #   Request body for replacing the elemental content of a notification template.
       #
-      #   @param content [Courier::Models::NotificationContentPutRequest::Content] Elemental content payload. The server defaults `version` when omitted.
+      #   @param content [Courier::Models::NotificationContentPutRequest::Content] Elemental content payload. It replaces the template's draft content.
       #
       #   @param state [Symbol, Courier::Models::NotificationTemplateState] Template state. Defaults to `DRAFT`.
 
@@ -30,21 +30,21 @@ module Courier
         required :elements, -> { Courier::Internal::Type::ArrayOf[union: Courier::ElementalNode] }
 
         # @!attribute version
-        #   Content version identifier (e.g., `2022-01-01`). Optional; server defaults when
-        #   omitted.
+        #   The Elemental content version. Use `2022-01-01`. A request without it is
+        #   rejected.
         #
-        #   @return [String, nil]
-        optional :version, String
+        #   @return [String]
+        required :version, String
 
-        # @!method initialize(elements:, version: nil)
+        # @!method initialize(elements:, version:)
         #   Some parameter documentations has been truncated, see
         #   {Courier::Models::NotificationContentPutRequest::Content} for more details.
         #
-        #   Elemental content payload. The server defaults `version` when omitted.
+        #   Elemental content payload. It replaces the template's draft content.
         #
         #   @param elements [Array<Courier::Models::ElementalTextNodeWithType, Courier::Models::ElementalMetaNodeWithType, Courier::Models::ElementalChannelNodeWithType, Courier::Models::ElementalImageNodeWithType, Courier::Models::ElementalActionNodeWithType, Courier::Models::ElementalDividerNodeWithType, Courier::Models::ElementalQuoteNodeWithType, Courier::Models::ElementalHTMLNodeWithType>]
         #
-        #   @param version [String] Content version identifier (e.g., `2022-01-01`). Optional; server defaults when
+        #   @param version [String] The Elemental content version. Use `2022-01-01`. A request without it is rejecte
       end
     end
   end

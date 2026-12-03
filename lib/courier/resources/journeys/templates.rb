@@ -227,7 +227,7 @@ module Courier
         #
         # @param template_id [String] Path param: Journey id
         #
-        # @param content [Courier::Models::NotificationContentPutRequest::Content] Body param: Elemental content payload. The server defaults `version` when omitte
+        # @param content [Courier::Models::NotificationContentPutRequest::Content] Body param: Elemental content payload. It replaces the template's draft content.
         #
         # @param state [Symbol, Courier::Models::NotificationTemplateState] Body param: Template state. Defaults to `DRAFT`.
         #

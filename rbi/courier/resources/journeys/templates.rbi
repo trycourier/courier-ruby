@@ -187,8 +187,7 @@ module Courier
           notification_id,
           # Path param: Journey id
           template_id:,
-          # Body param: Elemental content payload. The server defaults `version` when
-          # omitted.
+          # Body param: Elemental content payload. It replaces the template's draft content.
           content:,
           # Body param: Template state. Defaults to `DRAFT`.
           state: nil,

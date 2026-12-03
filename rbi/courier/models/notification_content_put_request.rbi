@@ -11,7 +11,7 @@ module Courier
           )
         end
 
-      # Elemental content payload. The server defaults `version` when omitted.
+      # Elemental content payload. It replaces the template's draft content.
       sig { returns(Courier::NotificationContentPutRequest::Content) }
       attr_reader :content
 
@@ -37,7 +37,7 @@ module Courier
         ).returns(T.attached_class)
       end
       def self.new(
-        # Elemental content payload. The server defaults `version` when omitted.
+        # Elemental content payload. It replaces the template's draft content.
         content:,
         # Template state. Defaults to `DRAFT`.
         state: nil
@@ -82,15 +82,12 @@ module Courier
         end
         attr_accessor :elements
 
-        # Content version identifier (e.g., `2022-01-01`). Optional; server defaults when
-        # omitted.
-        sig { returns(T.nilable(String)) }
-        attr_reader :version
+        # The Elemental content version. Use `2022-01-01`. A request without it is
+        # rejected.
+        sig { returns(String) }
+        attr_accessor :version
 
-        sig { params(version: String).void }
-        attr_writer :version
-
-        # Elemental content payload. The server defaults `version` when omitted.
+        # Elemental content payload. It replaces the template's draft content.
         sig do
           params(
             elements:
@@ -111,9 +108,9 @@ module Courier
         end
         def self.new(
           elements:,
-          # Content version identifier (e.g., `2022-01-01`). Optional; server defaults when
-          # omitted.
-          version: nil
+          # The Elemental content version. Use `2022-01-01`. A request without it is
+          # rejected.
+          version:
         )
         end
 
