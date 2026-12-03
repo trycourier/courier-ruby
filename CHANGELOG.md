@@ -1,5 +1,24 @@
 # Changelog
 
+## [7.4.0](https://github.com/trycourier/courier-ruby/compare/v7.3.0...v7.4.0) (2026-12-03)
+
+
+### Features
+
+* **api:** journey template versions, optional recipient _type, accurate descriptions ([#205](https://github.com/trycourier/courier-ruby/issues/205)) ([ca3bfb0](https://github.com/trycourier/courier-ruby/commit/ca3bfb0da9c4c8248cc77dfdebb678a71dd9664a))
+
+
+### Bug Fixes
+
+* **api:** content replace requires version ([#206](https://github.com/trycourier/courier-ruby/issues/206)) ([d5026ca](https://github.com/trycourier/courier-ruby/commit/d5026ca03adc5db731769ecc6c28b3e2cba8627f))
+* **api:** correct request shapes the MCP end-to-end run found ([#204](https://github.com/trycourier/courier-ruby/issues/204)) ([5994beb](https://github.com/trycourier/courier-ruby/commit/5994beb6accdc70c4dd3f85cd5b7e360161ac881))
+* **api:** say what deleting a provider does to routing strategies ([#286](https://github.com/trycourier/courier-ruby/issues/286)) ([#203](https://github.com/trycourier/courier-ruby/issues/203)) ([8560279](https://github.com/trycourier/courier-ruby/commit/85602790fee80681d02ac039e86fcb5f6d5cce3d))
+
+
+### Chores
+
+* **api:** regenerate SDK ([#201](https://github.com/trycourier/courier-ruby/issues/201)) ([8711723](https://github.com/trycourier/courier-ruby/commit/87117231dc0b3c1719730cec907e5eef1dc304f6))
+
 ## [7.3.0](https://github.com/trycourier/courier-ruby/compare/v7.2.0...v7.3.0) (2026-11-24)
 
 
