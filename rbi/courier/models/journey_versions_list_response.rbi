@@ -20,7 +20,7 @@ module Courier
       sig { returns(T::Array[Courier::JourneyVersionItem]) }
       attr_accessor :results
 
-      # Paged list of published journey versions, most recent first.
+      # A journey's published versions, most recent first, all in one page.
       sig do
         params(
           paging: Courier::Paging::OrHash,

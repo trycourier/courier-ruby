@@ -210,7 +210,7 @@ module Courier
       end
 
       # Lists a journey's published versions, most recent first, so you have a version
-      # id to roll back to. Paged by cursor.
+      # id to roll back to. Every version comes back in one page.
       #
       # @overload list_versions(template_id, request_options: {})
       #

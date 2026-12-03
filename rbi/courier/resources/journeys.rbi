@@ -221,7 +221,7 @@ module Courier
       end
 
       # Lists a journey's published versions, most recent first, so you have a version
-      # id to roll back to. Paged by cursor.
+      # id to roll back to. Every version comes back in one page.
       sig do
         params(
           template_id: String,

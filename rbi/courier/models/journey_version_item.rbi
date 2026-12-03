@@ -8,6 +8,8 @@ module Courier
           T.any(Courier::JourneyVersionItem, Courier::Internal::AnyHash)
         end
 
+      # When the journey was created, in epoch milliseconds. It's the same on every
+      # version, so use `published` for when this version went live.
       sig { returns(T.nilable(Integer)) }
       attr_accessor :created
 
@@ -17,9 +19,11 @@ module Courier
       sig { returns(String) }
       attr_accessor :name
 
+      # When this version was published, in epoch milliseconds.
       sig { returns(T.nilable(Integer)) }
       attr_accessor :published
 
+      # The version id, such as `v2`. Pass it to publish to roll back to this version.
       sig { returns(String) }
       attr_accessor :version
 
@@ -33,7 +37,17 @@ module Courier
           version: String
         ).returns(T.attached_class)
       end
-      def self.new(created:, creator:, name:, published:, version:)
+      def self.new(
+        # When the journey was created, in epoch milliseconds. It's the same on every
+        # version, so use `published` for when this version went live.
+        created:,
+        creator:,
+        name:,
+        # When this version was published, in epoch milliseconds.
+        published:,
+        # The version id, such as `v2`. Pass it to publish to roll back to this version.
+        version:
+      )
       end
 
       sig do
