@@ -265,7 +265,7 @@ module Courier
       #
       # @param id [String] Notification template ID (`nt_` prefix).
       #
-      # @param content [Courier::Models::NotificationContentPutRequest::Content] Elemental content payload. The server defaults `version` when omitted.
+      # @param content [Courier::Models::NotificationContentPutRequest::Content] Elemental content payload. It replaces the template's draft content.
       #
       # @param state [Symbol, Courier::Models::NotificationTemplateState] Template state. Defaults to `DRAFT`.
       #

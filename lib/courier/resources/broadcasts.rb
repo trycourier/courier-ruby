@@ -176,7 +176,7 @@ module Courier
       #
       # @param broadcast_id [String] The broadcast whose content you want to replace.
       #
-      # @param content [Courier::Models::NotificationContentPutRequest::Content] Elemental content payload. The server defaults `version` when omitted.
+      # @param content [Courier::Models::NotificationContentPutRequest::Content] Elemental content payload. It replaces the template's draft content.
       #
       # @param state [Symbol, Courier::Models::NotificationTemplateState] Template state. Defaults to `DRAFT`.
       #

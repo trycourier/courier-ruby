@@ -134,7 +134,7 @@ module Courier
       def put_content(
         # The broadcast whose content you want to replace.
         broadcast_id,
-        # Elemental content payload. The server defaults `version` when omitted.
+        # Elemental content payload. It replaces the template's draft content.
         content:,
         # Template state. Defaults to `DRAFT`.
         state: nil,

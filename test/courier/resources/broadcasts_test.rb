@@ -179,7 +179,8 @@ class Courier::Test::Resources::BroadcastsTest < Courier::Test::ResourceTest
   def test_put_content_required_params
     skip("Mock server tests are disabled")
 
-    response = @courier.broadcasts.put_content("broadcastId", content: {elements: [{}, {}]})
+    response =
+      @courier.broadcasts.put_content("broadcastId", content: {elements: [{}, {}], version: "2022-01-01"})
 
     assert_pattern do
       response => Courier::NotificationContentMutationResponse

@@ -242,7 +242,7 @@ module Courier
       def put_content(
         # Notification template ID (`nt_` prefix).
         id,
-        # Elemental content payload. The server defaults `version` when omitted.
+        # Elemental content payload. It replaces the template's draft content.
         content:,
         # Template state. Defaults to `DRAFT`.
         state: nil,

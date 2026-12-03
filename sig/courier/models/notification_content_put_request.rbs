@@ -31,13 +31,11 @@ module Courier
       class Content < Courier::Internal::Type::BaseModel
         attr_accessor elements: ::Array[Courier::Models::elemental_node]
 
-        attr_reader version: String?
-
-        def version=: (String) -> String
+        attr_accessor version: String
 
         def initialize: (
           elements: ::Array[Courier::Models::elemental_node],
-          ?version: String
+          version: String
         ) -> void
 
         def to_hash: -> {
