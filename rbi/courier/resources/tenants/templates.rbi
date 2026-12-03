@@ -83,8 +83,9 @@ module Courier
           template_id,
           # Path param: Id of the tenant that owns the template.
           tenant_id:,
-          # Body param: The version of the template to publish (e.g., "v1", "v2", "latest").
-          # If not provided, defaults to "latest".
+          # Body param: The version of the template to publish: "latest", or a version
+          # string, which is "v" followed by an ISO 8601 timestamp (e.g.,
+          # "v2026-11-20T15:04:05.123Z"). If not provided, defaults to "latest".
           version: nil,
           request_options: {}
         )

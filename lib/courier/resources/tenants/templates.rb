@@ -107,7 +107,7 @@ module Courier
         #
         # @param tenant_id [String] Path param: Id of the tenant that owns the template.
         #
-        # @param version [String] Body param: The version of the template to publish (e.g., "v1", "v2", "latest").
+        # @param version [String] Body param: The version of the template to publish: "latest", or a version strin
         #
         # @param request_options [Courier::RequestOptions, Hash{Symbol=>Object}, nil]
         #
