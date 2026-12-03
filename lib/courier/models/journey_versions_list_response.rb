@@ -15,7 +15,7 @@ module Courier
       required :results, -> { Courier::Internal::Type::ArrayOf[Courier::JourneyVersionItem] }
 
       # @!method initialize(paging:, results:)
-      #   Paged list of published journey versions, most recent first.
+      #   A journey's published versions, most recent first, all in one page.
       #
       #   @param paging [Courier::Models::Paging]
       #   @param results [Array<Courier::Models::JourneyVersionItem>]
