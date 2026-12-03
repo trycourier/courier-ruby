@@ -1,5 +1,17 @@
 # Changelog
 
+## [7.4.3](https://github.com/trycourier/courier-ruby/compare/v7.4.2...v7.4.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* **api:** metrics take lookback or start/end, not both, and lookback has no default ([#216](https://github.com/trycourier/courier-ruby/issues/216)) ([9e95ebe](https://github.com/trycourier/courier-ruby/commit/9e95ebe8d5d38ea442c557e0c54aa3ced6632f9e))
+
+
+### Chores
+
+* **api:** regenerate SDK ([#214](https://github.com/trycourier/courier-ruby/issues/214)) ([b60d0b3](https://github.com/trycourier/courier-ruby/commit/b60d0b3f0a4932fa36d0d0be339dfdc436e6692d))
+
 ## [7.4.2](https://github.com/trycourier/courier-ruby/compare/v7.4.1...v7.4.2) (2026-12-03)
 
 
