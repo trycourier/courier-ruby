@@ -28,8 +28,9 @@ module Courier
       required :updated_at, String
 
       # @!attribute version
-      #   The version of the template: "v" followed by an ISO 8601 timestamp (e.g.,
-      #   "v2026-11-20T15:04:05.123Z").
+      #   The template's version. Listing or reading the tenant's templates returns "v0",
+      #   the published version. Creating, replacing or publishing returns the version as
+      #   "v" followed by an ISO 8601 timestamp (e.g., "v2026-11-20T15:04:05.123Z").
       #
       #   @return [String]
       required :version, String
@@ -46,7 +47,7 @@ module Courier
       #
       #   @param updated_at [String] The timestamp at which the template was last updated
       #
-      #   @param version [String] The version of the template: "v" followed by an ISO 8601 timestamp (e.g., "v2026
+      #   @param version [String] The template's version. Listing or reading the tenant's templates returns "v0",
     end
   end
 end
