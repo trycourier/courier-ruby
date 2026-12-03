@@ -151,12 +151,12 @@ module Courier
       # there is no bucket-level total.
       #
       # Choose the window absolutely with `start` and `end`, or relatively with
-      # `lookback` (an ISO 8601 duration). `start` and `end` take precedence when both
-      # are supplied, and a request carrying neither defaults to `lookback=P30D`. The
-      # window is snapped outwards onto the `granularity` grid so every bucket it
-      # overlaps is returned whole, and the snapped boundaries come back as `start` and
-      # `end` — align a chart on those rather than on what was requested. Every boundary
-      # is UTC; there is no timezone support.
+      # `lookback` (an ISO 8601 duration), not both: a request carrying a `lookback` and
+      # a `start`/`end` pair returns `400`. A request carrying neither uses the last 30
+      # days (`lookback=P30D`). The window is snapped outwards onto the `granularity`
+      # grid so every bucket it overlaps is returned whole, and the snapped boundaries
+      # come back as `start` and `end` — align a chart on those rather than on what was
+      # requested. Every boundary is UTC; there is no timezone support.
       #
       # Every bucket in the window is returned, including the quiet ones, whose `data`
       # array is empty, so a series is directly plottable with no gap filling
