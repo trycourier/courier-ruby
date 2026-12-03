@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.4.1](https://github.com/trycourier/courier-ruby/compare/v7.4.0...v7.4.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **api:** say journey versions come back in one page, with the journey's created time ([#207](https://github.com/trycourier/courier-ruby/issues/207)) ([30a0c12](https://github.com/trycourier/courier-ruby/commit/30a0c124bd3722ba5fd02fc41fc4ba47ab0a1a2e))
+
 ## [7.4.0](https://github.com/trycourier/courier-ruby/compare/v7.3.0...v7.4.0) (2026-12-03)
 
 
