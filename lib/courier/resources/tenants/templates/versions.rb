@@ -15,7 +15,7 @@ module Courier
           #
           # @overload retrieve(version, tenant_id:, template_id:, request_options: {})
           #
-          # @param version [String] Version of the template to retrieve. Accepts "latest", "published", or a version
+          # @param version [String] Version of the template to retrieve: "latest", "published" (also "v0"), or a ver
           #
           # @param tenant_id [String] Id of the tenant for which to retrieve the template.
           #

@@ -18,10 +18,10 @@ module Courier
             ).returns(Courier::BaseTemplateTenantAssociation)
           end
           def retrieve(
-            # Version of the template to retrieve. Accepts "latest", "published", or a version
-            # string, which is "v" followed by an ISO 8601 timestamp (e.g.,
-            # "v2026-11-20T15:04:05.123Z"). Copy one from the `version` field that listing or
-            # reading the tenant's templates returns.
+            # Version of the template to retrieve: "latest", "published" (also "v0"), or a
+            # version string, which is "v" followed by an ISO 8601 timestamp (e.g.,
+            # "v2026-11-20T15:04:05.123Z"), as returned when you create, replace or publish
+            # the template.
             version,
             # Id of the tenant for which to retrieve the template.
             tenant_id:,
