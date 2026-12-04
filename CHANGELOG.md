@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.4.4](https://github.com/trycourier/courier-ruby/compare/v7.4.3...v7.4.4) (2026-12-04)
+
+
+### Bug Fixes
+
+* **agent-tools:** keep slash ids in one path segment, drop null and empty query values, refuse misplaced arguments ([#217](https://github.com/trycourier/courier-ruby/issues/217)) ([ae03928](https://github.com/trycourier/courier-ruby/commit/ae03928879a7620bc28758e72c856464c5501440))
+
 ## [7.4.3](https://github.com/trycourier/courier-ruby/compare/v7.4.2...v7.4.3) (2026-12-03)
 
 
