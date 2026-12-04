@@ -37,7 +37,7 @@ module Courier
       #
       # @overload list(archived: nil, cursor: nil, enqueued_after: nil, event: nil, list: nil, message_id: nil, notification: nil, provider: nil, recipient: nil, status: nil, tag: nil, tags: nil, tenant_id: nil, trace_id: nil, request_options: {})
       #
-      # @param archived [Boolean, nil] A boolean value that indicates whether archived messages should be included in t
+      # @param archived [Boolean, nil] Filters on archive state. `true` returns only archived messages, and `false` ret
       #
       # @param cursor [String, nil] A unique identifier that allows for fetching the next set of messages.
       #
