@@ -43,8 +43,8 @@ module Courier
         ).returns(Courier::Models::MessageListResponse)
       end
       def list(
-        # A boolean value that indicates whether archived messages should be included in
-        # the response.
+        # Filters on archive state. `true` returns only archived messages, and `false`
+        # returns only messages that are not archived. Leave it out to return both.
         archived: nil,
         # A unique identifier that allows for fetching the next set of messages.
         cursor: nil,

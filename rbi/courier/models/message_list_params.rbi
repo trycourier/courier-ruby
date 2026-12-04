@@ -11,8 +11,8 @@ module Courier
           T.any(Courier::MessageListParams, Courier::Internal::AnyHash)
         end
 
-      # A boolean value that indicates whether archived messages should be included in
-      # the response.
+      # Filters on archive state. `true` returns only archived messages, and `false`
+      # returns only messages that are not archived. Leave it out to return both.
       sig { returns(T.nilable(T::Boolean)) }
       attr_accessor :archived
 
@@ -104,8 +104,8 @@ module Courier
         ).returns(T.attached_class)
       end
       def self.new(
-        # A boolean value that indicates whether archived messages should be included in
-        # the response.
+        # Filters on archive state. `true` returns only archived messages, and `false`
+        # returns only messages that are not archived. Leave it out to return both.
         archived: nil,
         # A unique identifier that allows for fetching the next set of messages.
         cursor: nil,

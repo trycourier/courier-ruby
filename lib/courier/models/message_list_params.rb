@@ -8,8 +8,8 @@ module Courier
       include Courier::Internal::Type::RequestParameters
 
       # @!attribute archived
-      #   A boolean value that indicates whether archived messages should be included in
-      #   the response.
+      #   Filters on archive state. `true` returns only archived messages, and `false`
+      #   returns only messages that are not archived. Leave it out to return both.
       #
       #   @return [Boolean, nil]
       optional :archived, Courier::Internal::Type::Boolean, nil?: true
@@ -103,7 +103,7 @@ module Courier
       #   Some parameter documentations has been truncated, see
       #   {Courier::Models::MessageListParams} for more details.
       #
-      #   @param archived [Boolean, nil] A boolean value that indicates whether archived messages should be included in t
+      #   @param archived [Boolean, nil] Filters on archive state. `true` returns only archived messages, and `false` ret
       #
       #   @param cursor [String, nil] A unique identifier that allows for fetching the next set of messages.
       #
