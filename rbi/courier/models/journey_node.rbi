@@ -63,7 +63,7 @@ module Courier
         attr_accessor :type
 
         # ISO 8601 duration. Quiet window that releases the batch when it elapses with no
-        # new contributing events. Must be less than `max_wait_period`.
+        # new contributing events. Can't be longer than `max_wait_period`.
         sig { returns(String) }
         attr_accessor :wait_period
 
@@ -149,7 +149,7 @@ module Courier
           scope:,
           type:,
           # ISO 8601 duration. Quiet window that releases the batch when it elapses with no
-          # new contributing events. Must be less than `max_wait_period`.
+          # new contributing events. Can't be longer than `max_wait_period`.
           wait_period:,
           id: nil,
           # Optional partition key. Events with the same `category_key` are batched

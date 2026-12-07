@@ -39,7 +39,7 @@ module Courier
       #
       # @param idempotency_key [String] Header param: A unique key that makes this request idempotent. If Courier receiv
       #
-      # @param x_idempotency_expiration [String] Header param: How long the idempotency key remains valid, as a Unix epoch timest
+      # @param x_idempotency_expiration [String] Header param: How long to keep the idempotency key, in seconds, such as `604800`
       #
       # @param request_options [Courier::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -148,7 +148,7 @@ module Courier
       #
       # @param idempotency_key [String] Header param: A unique key that makes this request idempotent. If Courier receiv
       #
-      # @param x_idempotency_expiration [String] Header param: How long the idempotency key remains valid, as a Unix epoch timest
+      # @param x_idempotency_expiration [String] Header param: How long to keep the idempotency key, in seconds, such as `604800`
       #
       # @param request_options [Courier::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -188,7 +188,7 @@ module Courier
       #
       # @param idempotency_key [String] Header param: A unique key that makes this request idempotent. If Courier receiv
       #
-      # @param x_idempotency_expiration [String] Header param: How long the idempotency key remains valid, as a Unix epoch timest
+      # @param x_idempotency_expiration [String] Header param: How long to keep the idempotency key, in seconds, such as `604800`
       #
       # @param request_options [Courier::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -245,7 +245,7 @@ module Courier
       #
       # @param idempotency_key [String] Header param: A unique key that makes this request idempotent. If Courier receiv
       #
-      # @param x_idempotency_expiration [String] Header param: How long the idempotency key remains valid, as a Unix epoch timest
+      # @param x_idempotency_expiration [String] Header param: How long to keep the idempotency key, in seconds, such as `604800`
       #
       # @param request_options [Courier::RequestOptions, Hash{Symbol=>Object}, nil]
       #
