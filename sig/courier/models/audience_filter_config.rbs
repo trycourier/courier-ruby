@@ -3,38 +3,45 @@ module Courier
     type audience_filter_config =
       {
         filters: ::Array[Courier::FilterConfig],
-        operator: Courier::Models::AudienceFilterConfig::operator
+        operator: String,
+        path: String,
+        value: Courier::Models::filter_value
       }
 
     class AudienceFilterConfig < Courier::Internal::Type::BaseModel
-      attr_accessor filters: ::Array[Courier::FilterConfig]
+      attr_reader filters: ::Array[Courier::FilterConfig]?
 
-      attr_reader operator: Courier::Models::AudienceFilterConfig::operator?
+      def filters=: (
+        ::Array[Courier::FilterConfig]
+      ) -> ::Array[Courier::FilterConfig]
 
-      def operator=: (
-        Courier::Models::AudienceFilterConfig::operator
-      ) -> Courier::Models::AudienceFilterConfig::operator
+      attr_reader operator: String?
+
+      def operator=: (String) -> String
+
+      attr_reader path: String?
+
+      def path=: (String) -> String
+
+      attr_reader value: Courier::Models::filter_value?
+
+      def value=: (
+        Courier::Models::filter_value
+      ) -> Courier::Models::filter_value
 
       def initialize: (
-        filters: ::Array[Courier::FilterConfig],
-        ?operator: Courier::Models::AudienceFilterConfig::operator
+        ?filters: ::Array[Courier::FilterConfig],
+        ?operator: String,
+        ?path: String,
+        ?value: Courier::Models::filter_value
       ) -> void
 
       def to_hash: -> {
         filters: ::Array[Courier::FilterConfig],
-        operator: Courier::Models::AudienceFilterConfig::operator
+        operator: String,
+        path: String,
+        value: Courier::Models::filter_value
       }
-
-      type operator = :AND | :OR
-
-      module Operator
-        extend Courier::Internal::Type::Enum
-
-        AND: :AND
-        OR: :OR
-
-        def self?.values: -> ::Array[Courier::Models::AudienceFilterConfig::operator]
-      end
     end
   end
 end

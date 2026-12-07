@@ -231,6 +231,12 @@ module Courier
 
   ElementalImageNodeWithType = Courier::Models::ElementalImageNodeWithType
 
+  ElementalListItemNode = Courier::Models::ElementalListItemNode
+
+  ElementalListNode = Courier::Models::ElementalListNode
+
+  ElementalListNodeWithType = Courier::Models::ElementalListNodeWithType
+
   ElementalMetaNode = Courier::Models::ElementalMetaNode
 
   ElementalMetaNodeWithType = Courier::Models::ElementalMetaNodeWithType
@@ -242,6 +248,8 @@ module Courier
   ElementalQuoteNode = Courier::Models::ElementalQuoteNode
 
   ElementalQuoteNodeWithType = Courier::Models::ElementalQuoteNodeWithType
+
+  ElementalTextContent = Courier::Models::ElementalTextContent
 
   ElementalTextNode = Courier::Models::ElementalTextNode
 
@@ -260,6 +268,8 @@ module Courier
   FeedbackCreateParams = Courier::Models::FeedbackCreateParams
 
   FilterConfig = Courier::Models::FilterConfig
+
+  FilterValue = Courier::Models::FilterValue
 
   Icons = Courier::Models::Icons
 

@@ -40,6 +40,9 @@ module Courier
       # Creates or replaces a tenant from a name, parent, brand, properties, and default
       # preferences supplied in the request body.
       #
+      # This replaces the whole tenant: a field left out of the body is cleared. To
+      # change one field, retrieve the tenant first and send it back with your change.
+      #
       # @overload update(tenant_id, name:, brand_id: nil, default_preferences: nil, parent_tenant_id: nil, properties: nil, user_profile: nil, request_options: {})
       #
       # @param tenant_id [String] A unique identifier representing the tenant to be returned.

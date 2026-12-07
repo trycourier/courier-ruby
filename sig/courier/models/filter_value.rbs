@@ -1,0 +1,11 @@
+module Courier
+  module Models
+    type filter_value = String | Float | bool
+
+    module FilterValue
+      extend Courier::Internal::Type::Union
+
+      def self?.variants: -> ::Array[Courier::Models::filter_value]
+    end
+  end
+end

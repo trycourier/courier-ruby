@@ -99,6 +99,8 @@ module Courier
               {
                 action: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationDelayStep::action,
                 duration: String?,
+                if_: String?,
+                ref: String?,
                 until_: String?
               }
 
@@ -107,17 +109,25 @@ module Courier
 
               attr_accessor duration: String?
 
+              attr_accessor if_: String?
+
+              attr_accessor ref: String?
+
               attr_accessor until_: String?
 
               def initialize: (
                 action: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationDelayStep::action,
                 ?duration: String?,
+                ?if_: String?,
+                ?ref: String?,
                 ?until_: String?
               ) -> void
 
               def to_hash: -> {
                 action: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationDelayStep::action,
                 duration: String?,
+                if_: String?,
+                ref: String?,
                 until_: String?
               }
 
@@ -137,8 +147,13 @@ module Courier
                 action: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationSendStep::action,
                 brand: String?,
                 data: ::Hash[Symbol, top]?,
+                idempotency_expiry: String?,
+                idempotency_key: String?,
+                if_: String?,
+                override: ::Hash[Symbol, top]?,
                 profile: ::Hash[Symbol, top]?,
                 recipient: String?,
+                ref: String?,
                 template: String?
               }
 
@@ -149,9 +164,19 @@ module Courier
 
               attr_accessor data: ::Hash[Symbol, top]?
 
+              attr_accessor idempotency_expiry: String?
+
+              attr_accessor idempotency_key: String?
+
+              attr_accessor if_: String?
+
+              attr_accessor override: ::Hash[Symbol, top]?
+
               attr_accessor profile: ::Hash[Symbol, top]?
 
               attr_accessor recipient: String?
+
+              attr_accessor ref: String?
 
               attr_accessor template: String?
 
@@ -159,8 +184,13 @@ module Courier
                 action: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationSendStep::action,
                 ?brand: String?,
                 ?data: ::Hash[Symbol, top]?,
+                ?idempotency_expiry: String?,
+                ?idempotency_key: String?,
+                ?if_: String?,
+                ?override: ::Hash[Symbol, top]?,
                 ?profile: ::Hash[Symbol, top]?,
                 ?recipient: String?,
+                ?ref: String?,
                 ?template: String?
               ) -> void
 
@@ -168,8 +198,13 @@ module Courier
                 action: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationSendStep::action,
                 brand: String?,
                 data: ::Hash[Symbol, top]?,
+                idempotency_expiry: String?,
+                idempotency_key: String?,
+                if_: String?,
+                override: ::Hash[Symbol, top]?,
                 profile: ::Hash[Symbol, top]?,
                 recipient: String?,
+                ref: String?,
                 template: String?
               }
 
@@ -189,7 +224,15 @@ module Courier
                 action: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationSendListStep::action,
                 list: String,
                 brand: String?,
-                data: ::Hash[Symbol, top]?
+                data: ::Hash[Symbol, top]?,
+                data_source: Courier::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationSendListStep::DataSource?,
+                idempotency_expiry: String?,
+                idempotency_key: String?,
+                if_: String?,
+                override: ::Hash[Symbol, top]?,
+                ref: String?,
+                skip_condition: String?,
+                template: String?
               }
 
             class AutomationSendListStep < Courier::Internal::Type::BaseModel
@@ -201,18 +244,50 @@ module Courier
 
               attr_accessor data: ::Hash[Symbol, top]?
 
+              attr_accessor data_source: Courier::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationSendListStep::DataSource?
+
+              attr_accessor idempotency_expiry: String?
+
+              attr_accessor idempotency_key: String?
+
+              attr_accessor if_: String?
+
+              attr_accessor override: ::Hash[Symbol, top]?
+
+              attr_accessor ref: String?
+
+              attr_accessor skip_condition: String?
+
+              attr_accessor template: String?
+
               def initialize: (
                 action: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationSendListStep::action,
                 list: String,
                 ?brand: String?,
-                ?data: ::Hash[Symbol, top]?
+                ?data: ::Hash[Symbol, top]?,
+                ?data_source: Courier::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationSendListStep::DataSource?,
+                ?idempotency_expiry: String?,
+                ?idempotency_key: String?,
+                ?if_: String?,
+                ?override: ::Hash[Symbol, top]?,
+                ?ref: String?,
+                ?skip_condition: String?,
+                ?template: String?
               ) -> void
 
               def to_hash: -> {
                 action: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationSendListStep::action,
                 list: String,
                 brand: String?,
-                data: ::Hash[Symbol, top]?
+                data: ::Hash[Symbol, top]?,
+                data_source: Courier::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationSendListStep::DataSource?,
+                idempotency_expiry: String?,
+                idempotency_key: String?,
+                if_: String?,
+                override: ::Hash[Symbol, top]?,
+                ref: String?,
+                skip_condition: String?,
+                template: String?
               }
 
               type action = :"send-list"
@@ -224,14 +299,98 @@ module Courier
 
                 def self?.values: -> ::Array[Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationSendListStep::action]
               end
+
+              type data_source =
+                {
+                  merge_strategy: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationSendListStep::DataSource::merge_strategy,
+                  webhook: Courier::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationSendListStep::DataSource::Webhook
+                }
+
+              class DataSource < Courier::Internal::Type::BaseModel
+                attr_accessor merge_strategy: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationSendListStep::DataSource::merge_strategy
+
+                attr_accessor webhook: Courier::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationSendListStep::DataSource::Webhook
+
+                def initialize: (
+                  merge_strategy: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationSendListStep::DataSource::merge_strategy,
+                  webhook: Courier::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationSendListStep::DataSource::Webhook
+                ) -> void
+
+                def to_hash: -> {
+                  merge_strategy: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationSendListStep::DataSource::merge_strategy,
+                  webhook: Courier::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationSendListStep::DataSource::Webhook
+                }
+
+                type merge_strategy =
+                  :replace | :overwrite | :"soft-merge" | :none
+
+                module MergeStrategy
+                  extend Courier::Internal::Type::Enum
+
+                  REPLACE: :replace
+                  OVERWRITE: :overwrite
+                  SOFT_MERGE: :"soft-merge"
+                  NONE: :none
+
+                  def self?.values: -> ::Array[Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationSendListStep::DataSource::merge_strategy]
+                end
+
+                type webhook =
+                  {
+                    method_: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationSendListStep::DataSource::Webhook::method_,
+                    url: String,
+                    body: String?,
+                    headers: ::Hash[Symbol, String]?
+                  }
+
+                class Webhook < Courier::Internal::Type::BaseModel
+                  attr_accessor method_: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationSendListStep::DataSource::Webhook::method_
+
+                  attr_accessor url: String
+
+                  attr_accessor body: String?
+
+                  attr_accessor headers: ::Hash[Symbol, String]?
+
+                  def initialize: (
+                    method_: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationSendListStep::DataSource::Webhook::method_,
+                    url: String,
+                    ?body: String?,
+                    ?headers: ::Hash[Symbol, String]?
+                  ) -> void
+
+                  def to_hash: -> {
+                    method_: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationSendListStep::DataSource::Webhook::method_,
+                    url: String,
+                    body: String?,
+                    headers: ::Hash[Symbol, String]?
+                  }
+
+                  type method_ = :GET | :POST | :PUT | :PATCH | :DELETE
+
+                  module Method
+                    extend Courier::Internal::Type::Enum
+
+                    GET: :GET
+                    POST: :POST
+                    PUT: :PUT
+                    PATCH: :PATCH
+                    DELETE: :DELETE
+
+                    def self?.values: -> ::Array[Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationSendListStep::DataSource::Webhook::method_]
+                  end
+                end
+              end
             end
 
             type automation_update_profile_step =
               {
                 action: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationUpdateProfileStep::action,
                 profile: ::Hash[Symbol, top],
+                if_: String?,
                 merge: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationUpdateProfileStep::merge?,
-                recipient_id: String?
+                recipient_id: String?,
+                ref: String?
               }
 
             class AutomationUpdateProfileStep < Courier::Internal::Type::BaseModel
@@ -239,22 +398,30 @@ module Courier
 
               attr_accessor profile: ::Hash[Symbol, top]
 
+              attr_accessor if_: String?
+
               attr_accessor merge: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationUpdateProfileStep::merge?
 
               attr_accessor recipient_id: String?
 
+              attr_accessor ref: String?
+
               def initialize: (
                 action: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationUpdateProfileStep::action,
                 profile: ::Hash[Symbol, top],
+                ?if_: String?,
                 ?merge: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationUpdateProfileStep::merge?,
-                ?recipient_id: String?
+                ?recipient_id: String?,
+                ?ref: String?
               ) -> void
 
               def to_hash: -> {
                 action: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationUpdateProfileStep::action,
                 profile: ::Hash[Symbol, top],
+                if_: String?,
                 merge: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationUpdateProfileStep::merge?,
-                recipient_id: String?
+                recipient_id: String?,
+                ref: String?
               }
 
               type action = :"update-profile"
@@ -284,7 +451,9 @@ module Courier
             type automation_cancel_step =
               {
                 action: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationCancelStep::action,
-                cancelation_token: String
+                cancelation_token: String,
+                if_: String?,
+                ref: String?
               }
 
             class AutomationCancelStep < Courier::Internal::Type::BaseModel
@@ -292,14 +461,22 @@ module Courier
 
               attr_accessor cancelation_token: String
 
+              attr_accessor if_: String?
+
+              attr_accessor ref: String?
+
               def initialize: (
                 action: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationCancelStep::action,
-                cancelation_token: String
+                cancelation_token: String,
+                ?if_: String?,
+                ?ref: String?
               ) -> void
 
               def to_hash: -> {
                 action: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationCancelStep::action,
-                cancelation_token: String
+                cancelation_token: String,
+                if_: String?,
+                ref: String?
               }
 
               type action = :cancel
@@ -317,7 +494,9 @@ module Courier
               {
                 action: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationFetchDataStep::action,
                 webhook: Courier::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationFetchDataStep::Webhook,
-                merge_strategy: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationFetchDataStep::merge_strategy?
+                if_: String?,
+                merge_strategy: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationFetchDataStep::merge_strategy?,
+                ref: String?
               }
 
             class AutomationFetchDataStep < Courier::Internal::Type::BaseModel
@@ -325,18 +504,26 @@ module Courier
 
               attr_accessor webhook: Courier::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationFetchDataStep::Webhook
 
+              attr_accessor if_: String?
+
               attr_accessor merge_strategy: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationFetchDataStep::merge_strategy?
+
+              attr_accessor ref: String?
 
               def initialize: (
                 action: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationFetchDataStep::action,
                 webhook: Courier::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationFetchDataStep::Webhook,
-                ?merge_strategy: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationFetchDataStep::merge_strategy?
+                ?if_: String?,
+                ?merge_strategy: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationFetchDataStep::merge_strategy?,
+                ?ref: String?
               ) -> void
 
               def to_hash: -> {
                 action: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationFetchDataStep::action,
                 webhook: Courier::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationFetchDataStep::Webhook,
-                merge_strategy: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationFetchDataStep::merge_strategy?
+                if_: String?,
+                merge_strategy: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationFetchDataStep::merge_strategy?,
+                ref: String?
               }
 
               type action = :"fetch-data"
@@ -411,7 +598,9 @@ module Courier
             type automation_invoke_step =
               {
                 action: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationInvokeStep::action,
-                template: String
+                template: String,
+                if_: String?,
+                ref: String?
               }
 
             class AutomationInvokeStep < Courier::Internal::Type::BaseModel
@@ -419,14 +608,22 @@ module Courier
 
               attr_accessor template: String
 
+              attr_accessor if_: String?
+
+              attr_accessor ref: String?
+
               def initialize: (
                 action: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationInvokeStep::action,
-                template: String
+                template: String,
+                ?if_: String?,
+                ?ref: String?
               ) -> void
 
               def to_hash: -> {
                 action: Courier::Models::Automations::InvokeInvokeAdHocParams::Automation::Step::AutomationInvokeStep::action,
-                template: String
+                template: String,
+                if_: String?,
+                ref: String?
               }
 
               type action = :invoke

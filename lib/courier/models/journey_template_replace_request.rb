@@ -70,7 +70,7 @@ module Courier
         class Content < Courier::Internal::Type::BaseModel
           # @!attribute elements
           #
-          #   @return [Array<Courier::Models::ElementalTextNodeWithType, Courier::Models::ElementalMetaNodeWithType, Courier::Models::ElementalChannelNodeWithType, Courier::Models::ElementalImageNodeWithType, Courier::Models::ElementalActionNodeWithType, Courier::Models::ElementalDividerNodeWithType, Courier::Models::ElementalQuoteNodeWithType, Courier::Models::ElementalHTMLNodeWithType>]
+          #   @return [Array<Courier::Models::ElementalTextNodeWithType, Courier::Models::ElementalMetaNodeWithType, Courier::Models::ElementalChannelNodeWithType, Courier::Models::ElementalImageNodeWithType, Courier::Models::ElementalActionNodeWithType, Courier::Models::ElementalDividerNodeWithType, Courier::Models::ElementalQuoteNodeWithType, Courier::Models::ElementalListNodeWithType, Courier::Models::ElementalHTMLNodeWithType>]
           required :elements, -> { Courier::Internal::Type::ArrayOf[union: Courier::ElementalNode] }
 
           # @!attribute version
@@ -79,7 +79,7 @@ module Courier
           required :version, enum: -> { Courier::JourneyTemplateReplaceRequest::Notification::Content::Version }
 
           # @!method initialize(elements:, version:)
-          #   @param elements [Array<Courier::Models::ElementalTextNodeWithType, Courier::Models::ElementalMetaNodeWithType, Courier::Models::ElementalChannelNodeWithType, Courier::Models::ElementalImageNodeWithType, Courier::Models::ElementalActionNodeWithType, Courier::Models::ElementalDividerNodeWithType, Courier::Models::ElementalQuoteNodeWithType, Courier::Models::ElementalHTMLNodeWithType>]
+          #   @param elements [Array<Courier::Models::ElementalTextNodeWithType, Courier::Models::ElementalMetaNodeWithType, Courier::Models::ElementalChannelNodeWithType, Courier::Models::ElementalImageNodeWithType, Courier::Models::ElementalActionNodeWithType, Courier::Models::ElementalDividerNodeWithType, Courier::Models::ElementalQuoteNodeWithType, Courier::Models::ElementalListNodeWithType, Courier::Models::ElementalHTMLNodeWithType>]
           #   @param version [Symbol, Courier::Models::JourneyTemplateReplaceRequest::Notification::Content::Version]
 
           # @see Courier::Models::JourneyTemplateReplaceRequest::Notification::Content#version

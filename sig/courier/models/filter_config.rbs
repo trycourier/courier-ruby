@@ -5,7 +5,7 @@ module Courier
         operator: String,
         filters: ::Array[Courier::FilterConfig],
         path: String,
-        value: String
+        value: Courier::Models::filter_value
       }
 
     class FilterConfig < Courier::Internal::Type::BaseModel
@@ -21,22 +21,24 @@ module Courier
 
       def path=: (String) -> String
 
-      attr_reader value: String?
+      attr_reader value: Courier::Models::filter_value?
 
-      def value=: (String) -> String
+      def value=: (
+        Courier::Models::filter_value
+      ) -> Courier::Models::filter_value
 
       def initialize: (
         operator: String,
         ?filters: ::Array[Courier::FilterConfig],
         ?path: String,
-        ?value: String
+        ?value: Courier::Models::filter_value
       ) -> void
 
       def to_hash: -> {
         operator: String,
         filters: ::Array[Courier::FilterConfig],
         path: String,
-        value: String
+        value: Courier::Models::filter_value
       }
     end
   end

@@ -38,7 +38,8 @@ module Courier
         audience_id,
         # A description of the audience
         description: nil,
-        # Filter configuration for audience membership containing an array of filter rules
+        # The audience's filter: a group of rules (`operator` and `filters`), or a single
+        # condition (`operator`, `path` and `value`).
         filter: nil,
         # The name of the audience
         name: nil,

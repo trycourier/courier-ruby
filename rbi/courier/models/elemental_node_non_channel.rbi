@@ -18,7 +18,8 @@ module Courier
             Courier::ElementalNodeNonChannel::UnionMember3,
             Courier::ElementalNodeNonChannel::UnionMember4,
             Courier::ElementalNodeNonChannel::UnionMember5,
-            Courier::ElementalNodeNonChannel::UnionMember6
+            Courier::ElementalNodeNonChannel::UnionMember6,
+            Courier::ElementalNodeNonChannel::UnionMember7
           )
         end
 
@@ -476,7 +477,7 @@ module Courier
         end
       end
 
-      class UnionMember6 < Courier::Models::ElementalHTMLNode
+      class UnionMember6 < Courier::Models::ElementalListNode
         OrHash =
           T.type_alias do
             T.any(
@@ -501,9 +502,8 @@ module Courier
         end
         attr_writer :type
 
-        # Raw HTML string inside an Elemental document. When rendering a message, this
-        # node is turned into output only for the email channel; for other channels it
-        # produces no blocks.
+        # Renders an ordered (numbered) or unordered (bulleted) list. Each child is a
+        # `list-item`. Lists nest up to 5 levels deep.
         sig do
           params(
             type: Courier::ElementalNodeNonChannel::UnionMember6::Type::OrSymbol
@@ -535,9 +535,9 @@ module Courier
             end
           OrSymbol = T.type_alias { T.any(Symbol, String) }
 
-          HTML =
+          LIST =
             T.let(
-              :html,
+              :list,
               Courier::ElementalNodeNonChannel::UnionMember6::Type::TaggedSymbol
             )
 
@@ -545,6 +545,83 @@ module Courier
             override.returns(
               T::Array[
                 Courier::ElementalNodeNonChannel::UnionMember6::Type::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
+        end
+      end
+
+      class UnionMember7 < Courier::Models::ElementalHTMLNode
+        OrHash =
+          T.type_alias do
+            T.any(
+              Courier::ElementalNodeNonChannel::UnionMember7,
+              Courier::Internal::AnyHash
+            )
+          end
+
+        sig do
+          returns(
+            T.nilable(
+              Courier::ElementalNodeNonChannel::UnionMember7::Type::OrSymbol
+            )
+          )
+        end
+        attr_reader :type
+
+        sig do
+          params(
+            type: Courier::ElementalNodeNonChannel::UnionMember7::Type::OrSymbol
+          ).void
+        end
+        attr_writer :type
+
+        # Raw HTML string inside an Elemental document. When rendering a message, this
+        # node is turned into output only for the email channel; for other channels it
+        # produces no blocks.
+        sig do
+          params(
+            type: Courier::ElementalNodeNonChannel::UnionMember7::Type::OrSymbol
+          ).returns(T.attached_class)
+        end
+        def self.new(type: nil)
+        end
+
+        sig do
+          override.returns(
+            {
+              type:
+                Courier::ElementalNodeNonChannel::UnionMember7::Type::OrSymbol
+            }
+          )
+        end
+        def to_hash
+        end
+
+        module Type
+          extend Courier::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(
+                Symbol,
+                Courier::ElementalNodeNonChannel::UnionMember7::Type
+              )
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          HTML =
+            T.let(
+              :html,
+              Courier::ElementalNodeNonChannel::UnionMember7::Type::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                Courier::ElementalNodeNonChannel::UnionMember7::Type::TaggedSymbol
               ]
             )
           end

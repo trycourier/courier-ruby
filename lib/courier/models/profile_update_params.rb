@@ -27,29 +27,43 @@ module Courier
 
       class Patch < Courier::Internal::Type::BaseModel
         # @!attribute op
-        #   The operation to perform.
+        #   The operation to perform: `add`, `remove`, `replace`, `move`, `copy` or `test`.
         #
         #   @return [String]
         required :op, String
 
         # @!attribute path
-        #   The JSON path specifying the part of the profile to operate on.
+        #   The JSON Pointer to the part of the profile to operate on, such as `/email`.
         #
         #   @return [String]
         required :path, String
 
-        # @!attribute value
-        #   The value for the operation.
+        # @!attribute from
+        #   The JSON Pointer to copy or move from, for `move` and `copy`.
         #
-        #   @return [String]
-        required :value, String
+        #   @return [String, nil]
+        optional :from, String
 
-        # @!method initialize(op:, path:, value:)
-        #   @param op [String] The operation to perform.
+        # @!attribute value
+        #   The value for `add`, `replace` and `test`, as any JSON value: a string, number,
+        #   boolean, object, array or null. `remove`, `move` and `copy` take no value.
         #
-        #   @param path [String] The JSON path specifying the part of the profile to operate on.
+        #   @return [Object, nil]
+        optional :value, Courier::Internal::Type::Unknown
+
+        # @!method initialize(op:, path:, from: nil, value: nil)
+        #   Some parameter documentations has been truncated, see
+        #   {Courier::Models::ProfileUpdateParams::Patch} for more details.
         #
-        #   @param value [String] The value for the operation.
+        #   One JSON Patch (RFC 6902) operation.
+        #
+        #   @param op [String] The operation to perform: `add`, `remove`, `replace`, `move`, `copy` or `test`.
+        #
+        #   @param path [String] The JSON Pointer to the part of the profile to operate on, such as `/email`.
+        #
+        #   @param from [String] The JSON Pointer to copy or move from, for `move` and `copy`.
+        #
+        #   @param value [Object] The value for `add`, `replace` and `test`, as any JSON value: a string, number,
       end
     end
   end

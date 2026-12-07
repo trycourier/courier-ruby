@@ -54,34 +54,56 @@ module Courier
             )
           end
 
-        # The operation to perform.
+        # The operation to perform: `add`, `remove`, `replace`, `move`, `copy` or `test`.
         sig { returns(String) }
         attr_accessor :op
 
-        # The JSON path specifying the part of the profile to operate on.
+        # The JSON Pointer to the part of the profile to operate on, such as `/email`.
         sig { returns(String) }
         attr_accessor :path
 
-        # The value for the operation.
-        sig { returns(String) }
-        attr_accessor :value
+        # The JSON Pointer to copy or move from, for `move` and `copy`.
+        sig { returns(T.nilable(String)) }
+        attr_reader :from
 
+        sig { params(from: String).void }
+        attr_writer :from
+
+        # The value for `add`, `replace` and `test`, as any JSON value: a string, number,
+        # boolean, object, array or null. `remove`, `move` and `copy` take no value.
+        sig { returns(T.nilable(T.anything)) }
+        attr_reader :value
+
+        sig { params(value: T.anything).void }
+        attr_writer :value
+
+        # One JSON Patch (RFC 6902) operation.
         sig do
-          params(op: String, path: String, value: String).returns(
-            T.attached_class
-          )
+          params(
+            op: String,
+            path: String,
+            from: String,
+            value: T.anything
+          ).returns(T.attached_class)
         end
         def self.new(
-          # The operation to perform.
+          # The operation to perform: `add`, `remove`, `replace`, `move`, `copy` or `test`.
           op:,
-          # The JSON path specifying the part of the profile to operate on.
+          # The JSON Pointer to the part of the profile to operate on, such as `/email`.
           path:,
-          # The value for the operation.
-          value:
+          # The JSON Pointer to copy or move from, for `move` and `copy`.
+          from: nil,
+          # The value for `add`, `replace` and `test`, as any JSON value: a string, number,
+          # boolean, object, array or null. `remove`, `move` and `copy` take no value.
+          value: nil
         )
         end
 
-        sig { override.returns({ op: String, path: String, value: String }) }
+        sig do
+          override.returns(
+            { op: String, path: String, from: String, value: T.anything }
+          )
+        end
         def to_hash
         end
       end

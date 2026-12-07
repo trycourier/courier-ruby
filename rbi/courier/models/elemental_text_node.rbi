@@ -31,6 +31,12 @@ module Courier
       sig { params(content: String).void }
       attr_writer :content
 
+      # The text as inline runs (string, link and img), each with its own styling. Set
+      # this, `content`, or both. When both are set, Courier uses `elements` and ignores
+      # `content`.
+      sig { returns(T.nilable(T::Array[Courier::ElementalTextContent])) }
+      attr_accessor :elements
+
       # CSS px font size for this text block, e.g. `16px`. Overrides the size of the
       # `text_style` preset. Email only.
       sig { returns(T.nilable(String)) }
@@ -73,6 +79,7 @@ module Courier
           bold: T.nilable(String),
           color: T.nilable(String),
           content: String,
+          elements: T.nilable(T::Array[Courier::ElementalTextContent::OrHash]),
           font_size: T.nilable(String),
           format_: T.nilable(Courier::ElementalTextNode::Format::OrSymbol),
           italic: T.nilable(String),
@@ -93,6 +100,10 @@ module Courier
         # The text content displayed in the notification. Either this field must be
         # specified, or the elements field
         content: nil,
+        # The text as inline runs (string, link and img), each with its own styling. Set
+        # this, `content`, or both. When both are set, Courier uses `elements` and ignores
+        # `content`.
+        elements: nil,
         # CSS px font size for this text block, e.g. `16px`. Overrides the size of the
         # `text_style` preset. Email only.
         font_size: nil,
@@ -122,6 +133,7 @@ module Courier
             bold: T.nilable(String),
             color: T.nilable(String),
             content: String,
+            elements: T.nilable(T::Array[Courier::ElementalTextContent]),
             font_size: T.nilable(String),
             format_: T.nilable(Courier::ElementalTextNode::Format::OrSymbol),
             italic: T.nilable(String),

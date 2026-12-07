@@ -1,0 +1,130 @@
+# frozen_string_literal: true
+
+module Courier
+  module Models
+    class ElementalTextContent < Courier::Internal::Type::BaseModel
+      # @!attribute type
+      #
+      #   @return [Symbol, Courier::Models::ElementalTextContent::Type]
+      required :type, enum: -> { Courier::ElementalTextContent::Type }
+
+      # @!attribute alt_text
+      #   Alternate text for an `img`.
+      #
+      #   @return [String, nil]
+      optional :alt_text, String
+
+      # @!attribute bold
+      #
+      #   @return [Boolean, nil]
+      optional :bold, Courier::Internal::Type::Boolean
+
+      # @!attribute color
+      #   CSS color of the run's text.
+      #
+      #   @return [String, nil]
+      optional :color, String
+
+      # @!attribute content
+      #   The run's text. Required for `string` and `link`.
+      #
+      #   @return [String, nil]
+      optional :content, String
+
+      # @!attribute disable_tracking
+      #   Turns off click tracking for a `link` or `img`.
+      #
+      #   @return [Boolean, nil]
+      optional :disable_tracking, Courier::Internal::Type::Boolean
+
+      # @!attribute font_size
+      #   CSS font size of the run's text, such as `16px`.
+      #
+      #   @return [String, nil]
+      optional :font_size, String
+
+      # @!attribute highlight
+      #   CSS background color behind the run's text.
+      #
+      #   @return [String, nil]
+      optional :highlight, String
+
+      # @!attribute href
+      #   The URL a `link` (required) or an `img` opens.
+      #
+      #   @return [String, nil]
+      optional :href, String
+
+      # @!attribute italic
+      #
+      #   @return [Boolean, nil]
+      optional :italic, Courier::Internal::Type::Boolean
+
+      # @!attribute src
+      #   The image URL. Required for `img`.
+      #
+      #   @return [String, nil]
+      optional :src, String
+
+      # @!attribute strikethrough
+      #
+      #   @return [Boolean, nil]
+      optional :strikethrough, Courier::Internal::Type::Boolean
+
+      # @!attribute underline
+      #
+      #   @return [Boolean, nil]
+      optional :underline, Courier::Internal::Type::Boolean
+
+      # @!attribute width
+      #   CSS width for an `img`, such as `50px`.
+      #
+      #   @return [String, nil]
+      optional :width, String
+
+      # @!method initialize(type:, alt_text: nil, bold: nil, color: nil, content: nil, disable_tracking: nil, font_size: nil, highlight: nil, href: nil, italic: nil, src: nil, strikethrough: nil, underline: nil, width: nil)
+      #   One inline run of a text element: a `string` with `content`, a `link` with
+      #   `content` and `href`, or an `img` with `src`. Style fields apply to the run.
+      #
+      #   @param type [Symbol, Courier::Models::ElementalTextContent::Type]
+      #
+      #   @param alt_text [String] Alternate text for an `img`.
+      #
+      #   @param bold [Boolean]
+      #
+      #   @param color [String] CSS color of the run's text.
+      #
+      #   @param content [String] The run's text. Required for `string` and `link`.
+      #
+      #   @param disable_tracking [Boolean] Turns off click tracking for a `link` or `img`.
+      #
+      #   @param font_size [String] CSS font size of the run's text, such as `16px`.
+      #
+      #   @param highlight [String] CSS background color behind the run's text.
+      #
+      #   @param href [String] The URL a `link` (required) or an `img` opens.
+      #
+      #   @param italic [Boolean]
+      #
+      #   @param src [String] The image URL. Required for `img`.
+      #
+      #   @param strikethrough [Boolean]
+      #
+      #   @param underline [Boolean]
+      #
+      #   @param width [String] CSS width for an `img`, such as `50px`.
+
+      # @see Courier::Models::ElementalTextContent#type
+      module Type
+        extend Courier::Internal::Type::Enum
+
+        STRING = :string
+        LINK = :link
+        IMG = :img
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
+      end
+    end
+  end
+end
