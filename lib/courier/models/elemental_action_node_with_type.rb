@@ -5,10 +5,10 @@ module Courier
     class ElementalActionNodeWithType < Courier::Models::ElementalActionNode
       # @!attribute type
       #
-      #   @return [Symbol, Courier::Models::ElementalActionNodeWithType::Type, nil]
-      optional :type, enum: -> { Courier::ElementalActionNodeWithType::Type }
+      #   @return [Symbol, Courier::Models::ElementalActionNodeWithType::Type]
+      required :type, enum: -> { Courier::ElementalActionNodeWithType::Type }
 
-      # @!method initialize(type: nil)
+      # @!method initialize(type:)
       #   Allows the user to execute an action. Can be a button or a link.
       #
       #   @param type [Symbol, Courier::Models::ElementalActionNodeWithType::Type]

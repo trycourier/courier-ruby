@@ -5,10 +5,10 @@ module Courier
     class ElementalQuoteNodeWithType < Courier::Models::ElementalQuoteNode
       # @!attribute type
       #
-      #   @return [Symbol, Courier::Models::ElementalQuoteNodeWithType::Type, nil]
-      optional :type, enum: -> { Courier::ElementalQuoteNodeWithType::Type }
+      #   @return [Symbol, Courier::Models::ElementalQuoteNodeWithType::Type]
+      required :type, enum: -> { Courier::ElementalQuoteNodeWithType::Type }
 
-      # @!method initialize(type: nil)
+      # @!method initialize(type:)
       #   Renders a quote block.
       #
       #   @param type [Symbol, Courier::Models::ElementalQuoteNodeWithType::Type]

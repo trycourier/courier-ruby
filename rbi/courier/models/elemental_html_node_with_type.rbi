@@ -8,15 +8,8 @@ module Courier
           T.any(Courier::ElementalHTMLNodeWithType, Courier::Internal::AnyHash)
         end
 
-      sig do
-        returns(T.nilable(Courier::ElementalHTMLNodeWithType::Type::OrSymbol))
-      end
-      attr_reader :type
-
-      sig do
-        params(type: Courier::ElementalHTMLNodeWithType::Type::OrSymbol).void
-      end
-      attr_writer :type
+      sig { returns(Courier::ElementalHTMLNodeWithType::Type::OrSymbol) }
+      attr_accessor :type
 
       # Raw HTML string inside an Elemental document. When rendering a message, this
       # node is turned into output only for the email channel; for other channels it
@@ -26,7 +19,7 @@ module Courier
           type: Courier::ElementalHTMLNodeWithType::Type::OrSymbol
         ).returns(T.attached_class)
       end
-      def self.new(type: nil)
+      def self.new(type:)
       end
 
       sig do

@@ -4,14 +4,14 @@ module Courier
       { type: Courier::Models::ElementalDividerNodeWithType::type_ }
 
     class ElementalDividerNodeWithType < Courier::Models::ElementalDividerNode
-      def `type`: -> Courier::Models::ElementalDividerNodeWithType::type_?
+      def `type`: -> Courier::Models::ElementalDividerNodeWithType::type_
 
       def type=: (
         Courier::Models::ElementalDividerNodeWithType::type_ _
       ) -> Courier::Models::ElementalDividerNodeWithType::type_
 
       def initialize: (
-        ?type: Courier::Models::ElementalDividerNodeWithType::type_
+        type: Courier::Models::ElementalDividerNodeWithType::type_
       ) -> void
 
       def to_hash: -> {

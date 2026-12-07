@@ -5,10 +5,10 @@ module Courier
     class ElementalTextNodeWithType < Courier::Models::ElementalTextNode
       # @!attribute type
       #
-      #   @return [Symbol, Courier::Models::ElementalTextNodeWithType::Type, nil]
-      optional :type, enum: -> { Courier::ElementalTextNodeWithType::Type }
+      #   @return [Symbol, Courier::Models::ElementalTextNodeWithType::Type]
+      required :type, enum: -> { Courier::ElementalTextNodeWithType::Type }
 
-      # @!method initialize(type: nil)
+      # @!method initialize(type:)
       #   Represents a body of text to be rendered inside of the notification.
       #
       #   @param type [Symbol, Courier::Models::ElementalTextNodeWithType::Type]

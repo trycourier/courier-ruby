@@ -11,15 +11,8 @@ module Courier
           )
         end
 
-      sig do
-        returns(T.nilable(Courier::ElementalActionNodeWithType::Type::OrSymbol))
-      end
-      attr_reader :type
-
-      sig do
-        params(type: Courier::ElementalActionNodeWithType::Type::OrSymbol).void
-      end
-      attr_writer :type
+      sig { returns(Courier::ElementalActionNodeWithType::Type::OrSymbol) }
+      attr_accessor :type
 
       # Allows the user to execute an action. Can be a button or a link.
       sig do
@@ -27,7 +20,7 @@ module Courier
           type: Courier::ElementalActionNodeWithType::Type::OrSymbol
         ).returns(T.attached_class)
       end
-      def self.new(type: nil)
+      def self.new(type:)
       end
 
       sig do

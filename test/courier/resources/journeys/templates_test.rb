@@ -12,7 +12,7 @@ class Courier::Test::Resources::Journeys::TemplatesTest < Courier::Test::Resourc
         channel: "email",
         notification: {
           brand: {id: "id"},
-          content: {elements: [{}], version: :"2022-01-01"},
+          content: {elements: [{type: :channel}], version: :"2022-01-01"},
           name: "Welcome email",
           subscription: {topic_id: "topic_id"},
           tags: ["string"]
@@ -127,7 +127,7 @@ class Courier::Test::Resources::Journeys::TemplatesTest < Courier::Test::Resourc
       @courier.journeys.templates.put_content(
         "x",
         template_id: "x",
-        content: {elements: [{}], version: "2022-01-01"}
+        content: {elements: [{type: :channel}], version: "2022-01-01"}
       )
 
     assert_pattern do
@@ -178,7 +178,7 @@ class Courier::Test::Resources::Journeys::TemplatesTest < Courier::Test::Resourc
         template_id: "x",
         notification: {
           brand: {id: "id"},
-          content: {elements: [{}], version: :"2022-01-01"},
+          content: {elements: [{type: :text}], version: :"2022-01-01"},
           name: "name",
           subscription: {topic_id: "topic_id"},
           tags: ["string"]

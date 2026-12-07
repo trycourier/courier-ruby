@@ -5,10 +5,10 @@ module Courier
     class ElementalListNodeWithType < Courier::Models::ElementalListNode
       # @!attribute type
       #
-      #   @return [Symbol, Courier::Models::ElementalListNodeWithType::Type, nil]
-      optional :type, enum: -> { Courier::ElementalListNodeWithType::Type }
+      #   @return [Symbol, Courier::Models::ElementalListNodeWithType::Type]
+      required :type, enum: -> { Courier::ElementalListNodeWithType::Type }
 
-      # @!method initialize(type: nil)
+      # @!method initialize(type:)
       #   Renders an ordered (numbered) or unordered (bulleted) list. Each child is a
       #   `list-item`. Lists nest up to 5 levels deep.
       #
