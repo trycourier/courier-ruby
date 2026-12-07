@@ -33,7 +33,8 @@ module Courier
       required :updated_at, String
 
       # @!attribute filter
-      #   Filter configuration for audience membership containing an array of filter rules
+      #   The audience's filter: a group of rules (`operator` and `filters`), or a single
+      #   condition (`operator`, `path` and `value`).
       #
       #   @return [Courier::Models::AudienceFilterConfig, nil]
       optional :filter, -> { Courier::AudienceFilterConfig }, nil?: true
@@ -59,7 +60,7 @@ module Courier
       #
       #   @param updated_at [String]
       #
-      #   @param filter [Courier::Models::AudienceFilterConfig, nil] Filter configuration for audience membership containing an array of filter rules
+      #   @param filter [Courier::Models::AudienceFilterConfig, nil] The audience's filter: a group of rules (`operator` and `filters`), or a single
       #
       #   @param operator [Symbol, Courier::Models::Audience::Operator] The logical operator (AND/OR) combining the top-level `filter.filters`. Convenie
 

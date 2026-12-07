@@ -28,6 +28,14 @@ module Courier
       #   @return [String, nil]
       optional :content, String
 
+      # @!attribute elements
+      #   The text as inline runs (string, link and img), each with its own styling. Set
+      #   this, `content`, or both. When both are set, Courier uses `elements` and ignores
+      #   `content`.
+      #
+      #   @return [Array<Courier::Models::ElementalTextContent>, nil]
+      optional :elements, -> { Courier::Internal::Type::ArrayOf[Courier::ElementalTextContent] }, nil?: true
+
       # @!attribute font_size
       #   CSS px font size for this text block, e.g. `16px`. Overrides the size of the
       #   `text_style` preset. Email only.
@@ -79,7 +87,7 @@ module Courier
       #   @return [String, nil]
       optional :underline, String, nil?: true
 
-      # @!method initialize(align: nil, bold: nil, color: nil, content: nil, font_size: nil, format_: nil, italic: nil, line_height: nil, locales: nil, strikethrough: nil, text_style: nil, underline: nil)
+      # @!method initialize(align: nil, bold: nil, color: nil, content: nil, elements: nil, font_size: nil, format_: nil, italic: nil, line_height: nil, locales: nil, strikethrough: nil, text_style: nil, underline: nil)
       #   Some parameter documentations has been truncated, see
       #   {Courier::Models::ElementalTextNode} for more details.
       #
@@ -92,6 +100,8 @@ module Courier
       #   @param color [String, nil] Specifies the color of text. Can be any valid css color value
       #
       #   @param content [String] The text content displayed in the notification. Either this
+      #
+      #   @param elements [Array<Courier::Models::ElementalTextContent>, nil] The text as inline runs (string, link and img), each with its own styling. Set t
       #
       #   @param font_size [String, nil] CSS px font size for this text block, e.g. `16px`. Overrides the size of the `te
       #

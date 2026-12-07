@@ -30,13 +30,20 @@ module Courier
                 Courier::ElementalNodeNonChannel::UnionMember3,
                 Courier::ElementalNodeNonChannel::UnionMember4,
                 Courier::ElementalNodeNonChannel::UnionMember5,
-                Courier::ElementalNodeNonChannel::UnionMember6
+                Courier::ElementalNodeNonChannel::UnionMember6,
+                Courier::ElementalNodeNonChannel::UnionMember7
               )
             ]
           )
         )
       end
       attr_accessor :elements
+
+      # Email only. The CSS `font-family` stack for the rendered email, such as
+      # `Roboto, Arial, sans-serif`. Google Fonts are loaded automatically. Defaults to
+      # `Helvetica, Arial, sans-serif`.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :font_family
 
       # Email only. Document-level base font size (CSS px, e.g. `16px`) for body content
       # — text, quote, list and action button labels. Heading styles (`h1`/`h2`/`h3`)
@@ -48,6 +55,12 @@ module Courier
       # `24px` or `1.5`) applied to all body content unless overridden per block.
       sig { returns(T.nilable(String)) }
       attr_accessor :line_height
+
+      # Region specific content. See
+      # [locales docs](https://www.courier.com/docs/platform/content/elemental/locales/)
+      # for more details.
+      sig { returns(T.nilable(T::Hash[Symbol, Courier::LocaleItem])) }
+      attr_accessor :locales
 
       # Email only. Document-level body padding applied once around the email body, as a
       # CSS px shorthand (1–4 values), e.g. `48px 64px`.
@@ -82,12 +95,15 @@ module Courier
                   Courier::ElementalNodeNonChannel::UnionMember3::OrHash,
                   Courier::ElementalNodeNonChannel::UnionMember4::OrHash,
                   Courier::ElementalNodeNonChannel::UnionMember5::OrHash,
-                  Courier::ElementalNodeNonChannel::UnionMember6::OrHash
+                  Courier::ElementalNodeNonChannel::UnionMember6::OrHash,
+                  Courier::ElementalNodeNonChannel::UnionMember7::OrHash
                 )
               ]
             ),
+          font_family: T.nilable(String),
           font_size: T.nilable(String),
           line_height: T.nilable(String),
+          locales: T.nilable(T::Hash[Symbol, Courier::LocaleItem::OrHash]),
           padding: T.nilable(String),
           raw: T.nilable(T::Hash[Symbol, T.anything])
         ).returns(T.attached_class)
@@ -100,6 +116,10 @@ module Courier
         # `elements` is `required`. Channel elements cannot nest, so these are any node
         # except another channel block.
         elements: nil,
+        # Email only. The CSS `font-family` stack for the rendered email, such as
+        # `Roboto, Arial, sans-serif`. Google Fonts are loaded automatically. Defaults to
+        # `Helvetica, Arial, sans-serif`.
+        font_family: nil,
         # Email only. Document-level base font size (CSS px, e.g. `16px`) for body content
         # — text, quote, list and action button labels. Heading styles (`h1`/`h2`/`h3`)
         # and `subtext` keep their preset sizes.
@@ -107,6 +127,10 @@ module Courier
         # Email only. Document-level line height (CSS px or unitless multiplier, e.g.
         # `24px` or `1.5`) applied to all body content unless overridden per block.
         line_height: nil,
+        # Region specific content. See
+        # [locales docs](https://www.courier.com/docs/platform/content/elemental/locales/)
+        # for more details.
+        locales: nil,
         # Email only. Document-level body padding applied once around the email body, as a
         # CSS px shorthand (1–4 values), e.g. `48px 64px`.
         padding: nil,
@@ -130,12 +154,15 @@ module Courier
                     Courier::ElementalNodeNonChannel::UnionMember3,
                     Courier::ElementalNodeNonChannel::UnionMember4,
                     Courier::ElementalNodeNonChannel::UnionMember5,
-                    Courier::ElementalNodeNonChannel::UnionMember6
+                    Courier::ElementalNodeNonChannel::UnionMember6,
+                    Courier::ElementalNodeNonChannel::UnionMember7
                   )
                 ]
               ),
+            font_family: T.nilable(String),
             font_size: T.nilable(String),
             line_height: T.nilable(String),
+            locales: T.nilable(T::Hash[Symbol, Courier::LocaleItem]),
             padding: T.nilable(String),
             raw: T.nilable(T::Hash[Symbol, T.anything])
           }

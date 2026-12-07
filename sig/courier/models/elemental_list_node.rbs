@@ -1,0 +1,86 @@
+module Courier
+  module Models
+    type elemental_list_node =
+      {
+        elements: ::Array[Courier::ElementalListItemNode],
+        list_type: Courier::Models::ElementalListNode::list_type,
+        font_size: String?,
+        img_href: String?,
+        img_src: String?,
+        line_height: String?,
+        locales: Courier::Models::locales?,
+        padding: String?
+      }
+
+    class ElementalListNode < Courier::Models::ElementalBaseNode
+      def elements: -> ::Array[Courier::ElementalListItemNode]
+
+      def elements=: (
+        ::Array[Courier::ElementalListItemNode] _
+      ) -> ::Array[Courier::ElementalListItemNode]
+
+      def list_type: -> Courier::Models::ElementalListNode::list_type
+
+      def list_type=: (
+        Courier::Models::ElementalListNode::list_type _
+      ) -> Courier::Models::ElementalListNode::list_type
+
+      def font_size: -> String?
+
+      def font_size=: (String? _) -> String?
+
+      def img_href: -> String?
+
+      def img_href=: (String? _) -> String?
+
+      def img_src: -> String?
+
+      def img_src=: (String? _) -> String?
+
+      def line_height: -> String?
+
+      def line_height=: (String? _) -> String?
+
+      def locales: -> Courier::Models::locales?
+
+      def locales=: (Courier::Models::locales? _) -> Courier::Models::locales?
+
+      def padding: -> String?
+
+      def padding=: (String? _) -> String?
+
+      def initialize: (
+        elements: ::Array[Courier::ElementalListItemNode],
+        list_type: Courier::Models::ElementalListNode::list_type,
+        ?font_size: String?,
+        ?img_href: String?,
+        ?img_src: String?,
+        ?line_height: String?,
+        ?locales: Courier::Models::locales?,
+        ?padding: String?
+      ) -> void
+
+      def to_hash: -> {
+        elements: ::Array[Courier::ElementalListItemNode],
+        list_type: Courier::Models::ElementalListNode::list_type,
+        font_size: String?,
+        img_href: String?,
+        img_src: String?,
+        line_height: String?,
+        locales: Courier::Models::locales?,
+        padding: String?
+      }
+
+      type list_type = :ordered | :unordered
+
+      module ListType
+        extend Courier::Internal::Type::Enum
+
+        ORDERED: :ordered
+        UNORDERED: :unordered
+
+        def self?.values: -> ::Array[Courier::Models::ElementalListNode::list_type]
+      end
+    end
+  end
+end

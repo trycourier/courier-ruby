@@ -22,6 +22,7 @@ module Courier
               Courier::ElementalActionNodeWithType,
               Courier::ElementalDividerNodeWithType,
               Courier::ElementalQuoteNodeWithType,
+              Courier::ElementalListNodeWithType,
               Courier::ElementalHTMLNodeWithType
             )
           ]
@@ -48,6 +49,7 @@ module Courier
                 Courier::ElementalActionNodeWithType::OrHash,
                 Courier::ElementalDividerNodeWithType::OrHash,
                 Courier::ElementalQuoteNodeWithType::OrHash,
+                Courier::ElementalListNodeWithType::OrHash,
                 Courier::ElementalHTMLNodeWithType::OrHash
               )
             ],
@@ -74,6 +76,7 @@ module Courier
                   Courier::ElementalActionNodeWithType,
                   Courier::ElementalDividerNodeWithType,
                   Courier::ElementalQuoteNodeWithType,
+                  Courier::ElementalListNodeWithType,
                   Courier::ElementalHTMLNodeWithType
                 )
               ],

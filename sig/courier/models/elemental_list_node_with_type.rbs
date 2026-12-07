@@ -1,0 +1,32 @@
+module Courier
+  module Models
+    type elemental_list_node_with_type =
+      { type: Courier::Models::ElementalListNodeWithType::type_ }
+
+    class ElementalListNodeWithType < Courier::Models::ElementalListNode
+      def `type`: -> Courier::Models::ElementalListNodeWithType::type_?
+
+      def type=: (
+        Courier::Models::ElementalListNodeWithType::type_ _
+      ) -> Courier::Models::ElementalListNodeWithType::type_
+
+      def initialize: (
+        ?type: Courier::Models::ElementalListNodeWithType::type_
+      ) -> void
+
+      def to_hash: -> {
+        type: Courier::Models::ElementalListNodeWithType::type_
+      }
+
+      type type_ = :list
+
+      module Type
+        extend Courier::Internal::Type::Enum
+
+        LIST: :list
+
+        def self?.values: -> ::Array[Courier::Models::ElementalListNodeWithType::type_]
+      end
+    end
+  end
+end

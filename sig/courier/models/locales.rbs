@@ -1,13 +1,45 @@
 module Courier
   module Models
-    type locale_item = { content: String }
+    type locale_item =
+      {
+        content: String?,
+        elements: ::Array[::Hash[Symbol, top]]?,
+        href: String?,
+        raw: ::Hash[Symbol, top]?,
+        src: String?,
+        title: String?
+      }
 
     class LocaleItem < Courier::Internal::Type::BaseModel
-      attr_accessor content: String
+      attr_accessor content: String?
 
-      def initialize: (content: String) -> void
+      attr_accessor elements: ::Array[::Hash[Symbol, top]]?
 
-      def to_hash: -> { content: String }
+      attr_accessor href: String?
+
+      attr_accessor raw: ::Hash[Symbol, top]?
+
+      attr_accessor src: String?
+
+      attr_accessor title: String?
+
+      def initialize: (
+        ?content: String?,
+        ?elements: ::Array[::Hash[Symbol, top]]?,
+        ?href: String?,
+        ?raw: ::Hash[Symbol, top]?,
+        ?src: String?,
+        ?title: String?
+      ) -> void
+
+      def to_hash: -> {
+        content: String?,
+        elements: ::Array[::Hash[Symbol, top]]?,
+        href: String?,
+        raw: ::Hash[Symbol, top]?,
+        src: String?,
+        title: String?
+      }
     end
 
     type locales = ::Hash[Symbol, Courier::LocaleItem]?

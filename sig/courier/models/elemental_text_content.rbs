@@ -1,0 +1,123 @@
+module Courier
+  module Models
+    type elemental_text_content =
+      {
+        type: Courier::Models::ElementalTextContent::type_,
+        alt_text: String,
+        bold: bool,
+        color: String,
+        content: String,
+        disable_tracking: bool,
+        font_size: String,
+        highlight: String,
+        href: String,
+        italic: bool,
+        src: String,
+        strikethrough: bool,
+        underline: bool,
+        width: String
+      }
+
+    class ElementalTextContent < Courier::Internal::Type::BaseModel
+      attr_accessor type: Courier::Models::ElementalTextContent::type_
+
+      attr_reader alt_text: String?
+
+      def alt_text=: (String) -> String
+
+      attr_reader bold: bool?
+
+      def bold=: (bool) -> bool
+
+      attr_reader color: String?
+
+      def color=: (String) -> String
+
+      attr_reader content: String?
+
+      def content=: (String) -> String
+
+      attr_reader disable_tracking: bool?
+
+      def disable_tracking=: (bool) -> bool
+
+      attr_reader font_size: String?
+
+      def font_size=: (String) -> String
+
+      attr_reader highlight: String?
+
+      def highlight=: (String) -> String
+
+      attr_reader href: String?
+
+      def href=: (String) -> String
+
+      attr_reader italic: bool?
+
+      def italic=: (bool) -> bool
+
+      attr_reader src: String?
+
+      def src=: (String) -> String
+
+      attr_reader strikethrough: bool?
+
+      def strikethrough=: (bool) -> bool
+
+      attr_reader underline: bool?
+
+      def underline=: (bool) -> bool
+
+      attr_reader width: String?
+
+      def width=: (String) -> String
+
+      def initialize: (
+        type: Courier::Models::ElementalTextContent::type_,
+        ?alt_text: String,
+        ?bold: bool,
+        ?color: String,
+        ?content: String,
+        ?disable_tracking: bool,
+        ?font_size: String,
+        ?highlight: String,
+        ?href: String,
+        ?italic: bool,
+        ?src: String,
+        ?strikethrough: bool,
+        ?underline: bool,
+        ?width: String
+      ) -> void
+
+      def to_hash: -> {
+        type: Courier::Models::ElementalTextContent::type_,
+        alt_text: String,
+        bold: bool,
+        color: String,
+        content: String,
+        disable_tracking: bool,
+        font_size: String,
+        highlight: String,
+        href: String,
+        italic: bool,
+        src: String,
+        strikethrough: bool,
+        underline: bool,
+        width: String
+      }
+
+      type type_ = :string | :link | :img
+
+      module Type
+        extend Courier::Internal::Type::Enum
+
+        STRING: :string
+        LINK: :link
+        IMG: :img
+
+        def self?.values: -> ::Array[Courier::Models::ElementalTextContent::type_]
+      end
+    end
+  end
+end

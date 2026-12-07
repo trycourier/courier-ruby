@@ -24,7 +24,8 @@ module Courier
       sig { returns(String) }
       attr_accessor :updated_at
 
-      # Filter configuration for audience membership containing an array of filter rules
+      # The audience's filter: a group of rules (`operator` and `filters`), or a single
+      # condition (`operator`, `path` and `value`).
       sig { returns(T.nilable(Courier::AudienceFilterConfig)) }
       attr_reader :filter
 
@@ -61,7 +62,8 @@ module Courier
         # The name of the audience
         name:,
         updated_at:,
-        # Filter configuration for audience membership containing an array of filter rules
+        # The audience's filter: a group of rules (`operator` and `filters`), or a single
+        # condition (`operator`, `path` and `value`).
         filter: nil,
         # The logical operator (AND/OR) combining the top-level `filter.filters`.
         # Convenience alias for `filter.operator`.

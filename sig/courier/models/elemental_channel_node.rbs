@@ -4,8 +4,10 @@ module Courier
       {
         channel: String,
         elements: ::Array[Courier::Models::elemental_node_non_channel]?,
+        font_family: String?,
         font_size: String?,
         line_height: String?,
+        locales: Courier::Models::locales?,
         padding: String?,
         raw: ::Hash[Symbol, top]?
       }
@@ -21,6 +23,10 @@ module Courier
         ::Array[Courier::Models::elemental_node_non_channel]? _
       ) -> ::Array[Courier::Models::elemental_node_non_channel]?
 
+      def font_family: -> String?
+
+      def font_family=: (String? _) -> String?
+
       def font_size: -> String?
 
       def font_size=: (String? _) -> String?
@@ -28,6 +34,10 @@ module Courier
       def line_height: -> String?
 
       def line_height=: (String? _) -> String?
+
+      def locales: -> Courier::Models::locales?
+
+      def locales=: (Courier::Models::locales? _) -> Courier::Models::locales?
 
       def padding: -> String?
 
@@ -40,8 +50,10 @@ module Courier
       def initialize: (
         ?channel: String,
         ?elements: ::Array[Courier::Models::elemental_node_non_channel]?,
+        ?font_family: String?,
         ?font_size: String?,
         ?line_height: String?,
+        ?locales: Courier::Models::locales?,
         ?padding: String?,
         ?raw: ::Hash[Symbol, top]?
       ) -> void
@@ -49,8 +61,10 @@ module Courier
       def to_hash: -> {
         channel: String,
         elements: ::Array[Courier::Models::elemental_node_non_channel]?,
+        font_family: String?,
         font_size: String?,
         line_height: String?,
+        locales: Courier::Models::locales?,
         padding: String?,
         raw: ::Hash[Symbol, top]?
       }

@@ -8,6 +8,7 @@ module Courier
       | Courier::ElementalNodeNonChannel::UnionMember4
       | Courier::ElementalNodeNonChannel::UnionMember5
       | Courier::ElementalNodeNonChannel::UnionMember6
+      | Courier::ElementalNodeNonChannel::UnionMember7
 
     module ElementalNodeNonChannel
       extend Courier::Internal::Type::Union
@@ -189,7 +190,7 @@ module Courier
       type union_member6 =
         { type: Courier::Models::ElementalNodeNonChannel::UnionMember6::type_ }
 
-      class UnionMember6 < Courier::Models::ElementalHTMLNode
+      class UnionMember6 < Courier::Models::ElementalListNode
         def `type`: -> Courier::Models::ElementalNodeNonChannel::UnionMember6::type_?
 
         def type=: (
@@ -204,6 +205,35 @@ module Courier
           type: Courier::Models::ElementalNodeNonChannel::UnionMember6::type_
         }
 
+        type type_ = :list
+
+        module Type
+          extend Courier::Internal::Type::Enum
+
+          LIST: :list
+
+          def self?.values: -> ::Array[Courier::Models::ElementalNodeNonChannel::UnionMember6::type_]
+        end
+      end
+
+      type union_member7 =
+        { type: Courier::Models::ElementalNodeNonChannel::UnionMember7::type_ }
+
+      class UnionMember7 < Courier::Models::ElementalHTMLNode
+        def `type`: -> Courier::Models::ElementalNodeNonChannel::UnionMember7::type_?
+
+        def type=: (
+          Courier::Models::ElementalNodeNonChannel::UnionMember7::type_ _
+        ) -> Courier::Models::ElementalNodeNonChannel::UnionMember7::type_
+
+        def initialize: (
+          ?type: Courier::Models::ElementalNodeNonChannel::UnionMember7::type_
+        ) -> void
+
+        def to_hash: -> {
+          type: Courier::Models::ElementalNodeNonChannel::UnionMember7::type_
+        }
+
         type type_ = :html
 
         module Type
@@ -211,7 +241,7 @@ module Courier
 
           HTML: :html
 
-          def self?.values: -> ::Array[Courier::Models::ElementalNodeNonChannel::UnionMember6::type_]
+          def self?.values: -> ::Array[Courier::Models::ElementalNodeNonChannel::UnionMember7::type_]
         end
       end
 

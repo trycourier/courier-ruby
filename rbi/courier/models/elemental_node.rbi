@@ -16,6 +16,7 @@ module Courier
             Courier::ElementalActionNodeWithType,
             Courier::ElementalDividerNodeWithType,
             Courier::ElementalQuoteNodeWithType,
+            Courier::ElementalListNodeWithType,
             Courier::ElementalHTMLNodeWithType
           )
         end

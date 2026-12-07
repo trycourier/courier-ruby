@@ -19,7 +19,8 @@ module Courier
       optional :description, String, nil?: true
 
       # @!attribute filter
-      #   Filter configuration for audience membership containing an array of filter rules
+      #   The audience's filter: a group of rules (`operator` and `filters`), or a single
+      #   condition (`operator`, `path` and `value`).
       #
       #   @return [Courier::Models::AudienceFilterConfig, nil]
       optional :filter, -> { Courier::AudienceFilterConfig }, nil?: true
@@ -46,7 +47,7 @@ module Courier
       #
       #   @param description [String, nil] A description of the audience
       #
-      #   @param filter [Courier::Models::AudienceFilterConfig, nil] Filter configuration for audience membership containing an array of filter rules
+      #   @param filter [Courier::Models::AudienceFilterConfig, nil] The audience's filter: a group of rules (`operator` and `filters`), or a single
       #
       #   @param name [String, nil] The name of the audience
       #

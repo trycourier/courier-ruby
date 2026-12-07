@@ -26,11 +26,13 @@ module Courier
       optional :path, String
 
       # @!attribute value
-      #   The value to compare against. Required for single filter conditions, not used
+      #   The value to compare against: a string, number or boolean. Send numbers and
+      #   booleans as JSON numbers and booleans, because `EQ` compares types too, so
+      #   `"true"` doesn't match `true`. Required for single filter conditions, not used
       #   for nested filter groups.
       #
-      #   @return [String, nil]
-      optional :value, String
+      #   @return [String, Float, Boolean, nil]
+      optional :value, union: -> { Courier::FilterValue }
 
       # @!method initialize(operator:, filters: nil, path: nil, value: nil)
       #   Some parameter documentations has been truncated, see
@@ -46,7 +48,7 @@ module Courier
       #
       #   @param path [String] The attribute path from the user profile to filter on. Required for single filt
       #
-      #   @param value [String] The value to compare against. Required for single filter conditions, not used f
+      #   @param value [String, Float, Boolean] The value to compare against: a string, number or boolean. Send numbers and bool
     end
   end
 end

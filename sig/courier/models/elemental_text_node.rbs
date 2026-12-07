@@ -6,6 +6,7 @@ module Courier
         bold: String?,
         color: String?,
         content: String,
+        elements: ::Array[Courier::ElementalTextContent]?,
         font_size: String?,
         format_: Courier::Models::ElementalTextNode::format_?,
         italic: String?,
@@ -34,6 +35,12 @@ module Courier
       def content: -> String?
 
       def content=: (String _) -> String
+
+      def elements: -> ::Array[Courier::ElementalTextContent]?
+
+      def elements=: (
+        ::Array[Courier::ElementalTextContent]? _
+      ) -> ::Array[Courier::ElementalTextContent]?
 
       def font_size: -> String?
 
@@ -76,6 +83,7 @@ module Courier
         ?bold: String?,
         ?color: String?,
         ?content: String,
+        ?elements: ::Array[Courier::ElementalTextContent]?,
         ?font_size: String?,
         ?format_: Courier::Models::ElementalTextNode::format_?,
         ?italic: String?,
@@ -91,6 +99,7 @@ module Courier
         bold: String?,
         color: String?,
         content: String,
+        elements: ::Array[Courier::ElementalTextContent]?,
         font_size: String?,
         format_: Courier::Models::ElementalTextNode::format_?,
         italic: String?,

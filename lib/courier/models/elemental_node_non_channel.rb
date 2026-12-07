@@ -27,8 +27,11 @@ module Courier
       # Renders a quote block.
       variant -> { Courier::ElementalNodeNonChannel::UnionMember5 }
 
-      # Raw HTML string inside an Elemental document. When rendering a message, this node is turned into output only for the email channel; for other channels it produces no blocks.
+      # Renders an ordered (numbered) or unordered (bulleted) list. Each child is a `list-item`. Lists nest up to 5 levels deep.
       variant -> { Courier::ElementalNodeNonChannel::UnionMember6 }
+
+      # Raw HTML string inside an Elemental document. When rendering a message, this node is turned into output only for the email channel; for other channels it produces no blocks.
+      variant -> { Courier::ElementalNodeNonChannel::UnionMember7 }
 
       class UnionMember0 < Courier::Models::ElementalTextNode
         # @!attribute type
@@ -160,18 +163,40 @@ module Courier
         end
       end
 
-      class UnionMember6 < Courier::Models::ElementalHTMLNode
+      class UnionMember6 < Courier::Models::ElementalListNode
         # @!attribute type
         #
         #   @return [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember6::Type, nil]
         optional :type, enum: -> { Courier::ElementalNodeNonChannel::UnionMember6::Type }
 
         # @!method initialize(type: nil)
+        #   Renders an ordered (numbered) or unordered (bulleted) list. Each child is a
+        #   `list-item`. Lists nest up to 5 levels deep.
+        #
+        #   @param type [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember6::Type]
+
+        module Type
+          extend Courier::Internal::Type::Enum
+
+          LIST = :list
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
+      end
+
+      class UnionMember7 < Courier::Models::ElementalHTMLNode
+        # @!attribute type
+        #
+        #   @return [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember7::Type, nil]
+        optional :type, enum: -> { Courier::ElementalNodeNonChannel::UnionMember7::Type }
+
+        # @!method initialize(type: nil)
         #   Raw HTML string inside an Elemental document. When rendering a message, this
         #   node is turned into output only for the email channel; for other channels it
         #   produces no blocks.
         #
-        #   @param type [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember6::Type]
+        #   @param type [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember7::Type]
 
         module Type
           extend Courier::Internal::Type::Enum
@@ -184,7 +209,7 @@ module Courier
       end
 
       # @!method self.variants
-      #   @return [Array(Courier::Models::ElementalNodeNonChannel::UnionMember0, Courier::Models::ElementalNodeNonChannel::UnionMember1, Courier::Models::ElementalNodeNonChannel::UnionMember2, Courier::Models::ElementalNodeNonChannel::UnionMember3, Courier::Models::ElementalNodeNonChannel::UnionMember4, Courier::Models::ElementalNodeNonChannel::UnionMember5, Courier::Models::ElementalNodeNonChannel::UnionMember6)]
+      #   @return [Array(Courier::Models::ElementalNodeNonChannel::UnionMember0, Courier::Models::ElementalNodeNonChannel::UnionMember1, Courier::Models::ElementalNodeNonChannel::UnionMember2, Courier::Models::ElementalNodeNonChannel::UnionMember3, Courier::Models::ElementalNodeNonChannel::UnionMember4, Courier::Models::ElementalNodeNonChannel::UnionMember5, Courier::Models::ElementalNodeNonChannel::UnionMember6, Courier::Models::ElementalNodeNonChannel::UnionMember7)]
     end
   end
 end

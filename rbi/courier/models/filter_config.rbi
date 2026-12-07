@@ -30,12 +30,14 @@ module Courier
       sig { params(path: String).void }
       attr_writer :path
 
-      # The value to compare against. Required for single filter conditions, not used
+      # The value to compare against: a string, number or boolean. Send numbers and
+      # booleans as JSON numbers and booleans, because `EQ` compares types too, so
+      # `"true"` doesn't match `true`. Required for single filter conditions, not used
       # for nested filter groups.
-      sig { returns(T.nilable(String)) }
+      sig { returns(T.nilable(Courier::FilterValue::Variants)) }
       attr_reader :value
 
-      sig { params(value: String).void }
+      sig { params(value: Courier::FilterValue::Variants).void }
       attr_writer :value
 
       # A filter rule that can be either a single condition (with path/value) or a
@@ -46,7 +48,7 @@ module Courier
           operator: String,
           filters: T::Array[Courier::FilterConfig],
           path: String,
-          value: String
+          value: Courier::FilterValue::Variants
         ).returns(T.attached_class)
       end
       def self.new(
@@ -60,7 +62,9 @@ module Courier
         # The attribute path from the user profile to filter on. Required for single
         # filter conditions, not used for nested filter groups.
         path: nil,
-        # The value to compare against. Required for single filter conditions, not used
+        # The value to compare against: a string, number or boolean. Send numbers and
+        # booleans as JSON numbers and booleans, because `EQ` compares types too, so
+        # `"true"` doesn't match `true`. Required for single filter conditions, not used
         # for nested filter groups.
         value: nil
       )
@@ -72,7 +76,7 @@ module Courier
             operator: String,
             filters: T::Array[Courier::FilterConfig],
             path: String,
-            value: String
+            value: Courier::FilterValue::Variants
           }
         )
       end

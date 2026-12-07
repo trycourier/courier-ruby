@@ -178,6 +178,7 @@ module Courier
                   Courier::ElementalActionNodeWithType::OrHash,
                   Courier::ElementalDividerNodeWithType::OrHash,
                   Courier::ElementalQuoteNodeWithType::OrHash,
+                  Courier::ElementalListNodeWithType::OrHash,
                   Courier::ElementalHTMLNodeWithType::OrHash
                 )
               ],

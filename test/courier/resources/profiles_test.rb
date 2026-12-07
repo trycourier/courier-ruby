@@ -39,8 +39,7 @@ class Courier::Test::Resources::ProfilesTest < Courier::Test::ResourceTest
   def test_update_required_params
     skip("Mock server tests are disabled")
 
-    response =
-      @courier.profiles.update("user_id", patch: [{op: "replace", path: "/email", value: "jdoe@example.com"}])
+    response = @courier.profiles.update("user_id", patch: [{op: "replace", path: "/email"}])
 
     assert_pattern do
       response => nil

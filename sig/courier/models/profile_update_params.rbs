@@ -24,18 +24,29 @@ module Courier
         request_options: Courier::RequestOptions
       }
 
-      type patch = { op: String, path: String, value: String }
+      type patch = { op: String, path: String, from: String, value: top }
 
       class Patch < Courier::Internal::Type::BaseModel
         attr_accessor op: String
 
         attr_accessor path: String
 
-        attr_accessor value: String
+        attr_reader from: String?
 
-        def initialize: (op: String, path: String, value: String) -> void
+        def from=: (String) -> String
 
-        def to_hash: -> { op: String, path: String, value: String }
+        attr_reader value: top?
+
+        def value=: (top) -> top
+
+        def initialize: (
+          op: String,
+          path: String,
+          ?from: String,
+          ?value: top
+        ) -> void
+
+        def to_hash: -> { op: String, path: String, from: String, value: top }
       end
     end
   end

@@ -1,0 +1,75 @@
+module Courier
+  module Models
+    type elemental_list_item_node =
+      {
+        elements: ::Array[::Hash[Symbol, top]],
+        type: Courier::Models::ElementalListItemNode::type_,
+        id: String?,
+        background_color: String?,
+        border_color: String?,
+        border_size: String?,
+        if_: String?,
+        locales: Courier::Models::locales?,
+        loop_: String?,
+        padding: String?
+      }
+
+    class ElementalListItemNode < Courier::Internal::Type::BaseModel
+      attr_accessor elements: ::Array[::Hash[Symbol, top]]
+
+      attr_accessor type: Courier::Models::ElementalListItemNode::type_
+
+      attr_accessor id: String?
+
+      attr_accessor background_color: String?
+
+      attr_accessor border_color: String?
+
+      attr_accessor border_size: String?
+
+      attr_accessor if_: String?
+
+      attr_accessor locales: Courier::Models::locales?
+
+      attr_accessor loop_: String?
+
+      attr_accessor padding: String?
+
+      def initialize: (
+        elements: ::Array[::Hash[Symbol, top]],
+        type: Courier::Models::ElementalListItemNode::type_,
+        ?id: String?,
+        ?background_color: String?,
+        ?border_color: String?,
+        ?border_size: String?,
+        ?if_: String?,
+        ?locales: Courier::Models::locales?,
+        ?loop_: String?,
+        ?padding: String?
+      ) -> void
+
+      def to_hash: -> {
+        elements: ::Array[::Hash[Symbol, top]],
+        type: Courier::Models::ElementalListItemNode::type_,
+        id: String?,
+        background_color: String?,
+        border_color: String?,
+        border_size: String?,
+        if_: String?,
+        locales: Courier::Models::locales?,
+        loop_: String?,
+        padding: String?
+      }
+
+      type type_ = :"list-item"
+
+      module Type
+        extend Courier::Internal::Type::Enum
+
+        LIST_ITEM: :"list-item"
+
+        def self?.values: -> ::Array[Courier::Models::ElementalListItemNode::type_]
+      end
+    end
+  end
+end

@@ -34,6 +34,10 @@ module Courier
       # Creates or replaces a list from a name and preferences. Subscribers are managed
       # through the separate subscriptions endpoints.
       #
+      # This replaces the list's name and preferences: a field left out of the body is
+      # cleared. To change one field, retrieve the list first and send it back with your
+      # change.
+      #
       # @overload update(list_id, name:, preferences: nil, request_options: {})
       #
       # @param list_id [String] A unique identifier representing the list you wish to retrieve.

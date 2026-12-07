@@ -15,10 +15,18 @@ module Courier
       #   `elements` is `required`. Channel elements cannot nest, so these are any node
       #   except another channel block.
       #
-      #   @return [Array<Courier::Models::ElementalNodeNonChannel::UnionMember0, Courier::Models::ElementalNodeNonChannel::UnionMember1, Courier::Models::ElementalNodeNonChannel::UnionMember2, Courier::Models::ElementalNodeNonChannel::UnionMember3, Courier::Models::ElementalNodeNonChannel::UnionMember4, Courier::Models::ElementalNodeNonChannel::UnionMember5, Courier::Models::ElementalNodeNonChannel::UnionMember6>, nil]
+      #   @return [Array<Courier::Models::ElementalNodeNonChannel::UnionMember0, Courier::Models::ElementalNodeNonChannel::UnionMember1, Courier::Models::ElementalNodeNonChannel::UnionMember2, Courier::Models::ElementalNodeNonChannel::UnionMember3, Courier::Models::ElementalNodeNonChannel::UnionMember4, Courier::Models::ElementalNodeNonChannel::UnionMember5, Courier::Models::ElementalNodeNonChannel::UnionMember6, Courier::Models::ElementalNodeNonChannel::UnionMember7>, nil]
       optional :elements,
                -> { Courier::Internal::Type::ArrayOf[union: Courier::ElementalNodeNonChannel] },
                nil?: true
+
+      # @!attribute font_family
+      #   Email only. The CSS `font-family` stack for the rendered email, such as
+      #   `Roboto, Arial, sans-serif`. Google Fonts are loaded automatically. Defaults to
+      #   `Helvetica, Arial, sans-serif`.
+      #
+      #   @return [String, nil]
+      optional :font_family, String, nil?: true
 
       # @!attribute font_size
       #   Email only. Document-level base font size (CSS px, e.g. `16px`) for body content
@@ -35,6 +43,14 @@ module Courier
       #   @return [String, nil]
       optional :line_height, String, nil?: true
 
+      # @!attribute locales
+      #   Region specific content. See
+      #   [locales docs](https://www.courier.com/docs/platform/content/elemental/locales/)
+      #   for more details.
+      #
+      #   @return [Hash{Symbol=>Courier::Models::LocaleItem}, nil]
+      optional :locales, -> { Courier::Internal::Type::HashOf[Courier::LocaleItem] }, nil?: true
+
       # @!attribute padding
       #   Email only. Document-level body padding applied once around the email body, as a
       #   CSS px shorthand (1–4 values), e.g. `48px 64px`.
@@ -49,7 +65,7 @@ module Courier
       #   @return [Hash{Symbol=>Object}, nil]
       optional :raw, Courier::Internal::Type::HashOf[Courier::Internal::Type::Unknown], nil?: true
 
-      # @!method initialize(channel: nil, elements: nil, font_size: nil, line_height: nil, padding: nil, raw: nil)
+      # @!method initialize(channel: nil, elements: nil, font_family: nil, font_size: nil, line_height: nil, locales: nil, padding: nil, raw: nil)
       #   Some parameter documentations has been truncated, see
       #   {Courier::Models::ElementalChannelNode} for more details.
       #
@@ -66,11 +82,15 @@ module Courier
       #
       #   @param channel [String] The channel the contents of this element should be applied to. Can be `email`, `
       #
-      #   @param elements [Array<Courier::Models::ElementalNodeNonChannel::UnionMember0, Courier::Models::ElementalNodeNonChannel::UnionMember1, Courier::Models::ElementalNodeNonChannel::UnionMember2, Courier::Models::ElementalNodeNonChannel::UnionMember3, Courier::Models::ElementalNodeNonChannel::UnionMember4, Courier::Models::ElementalNodeNonChannel::UnionMember5, Courier::Models::ElementalNodeNonChannel::UnionMember6>, nil] An array of elements to apply to the channel. If `raw` has not been
+      #   @param elements [Array<Courier::Models::ElementalNodeNonChannel::UnionMember0, Courier::Models::ElementalNodeNonChannel::UnionMember1, Courier::Models::ElementalNodeNonChannel::UnionMember2, Courier::Models::ElementalNodeNonChannel::UnionMember3, Courier::Models::ElementalNodeNonChannel::UnionMember4, Courier::Models::ElementalNodeNonChannel::UnionMember5, Courier::Models::ElementalNodeNonChannel::UnionMember6, Courier::Models::ElementalNodeNonChannel::UnionMember7>, nil] An array of elements to apply to the channel. If `raw` has not been
+      #
+      #   @param font_family [String, nil] Email only. The CSS `font-family` stack for the rendered email, such as `Roboto,
       #
       #   @param font_size [String, nil] Email only. Document-level base font size (CSS px, e.g. `16px`) for body content
       #
       #   @param line_height [String, nil] Email only. Document-level line height (CSS px or unitless multiplier, e.g. `24p
+      #
+      #   @param locales [Hash{Symbol=>Courier::Models::LocaleItem}, nil] Region specific content. See [locales docs](https://www.courier.com/docs/platfor
       #
       #   @param padding [String, nil] Email only. Document-level body padding applied once around the email body, as a
       #
