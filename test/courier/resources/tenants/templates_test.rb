@@ -16,7 +16,7 @@ class Courier::Test::Resources::Tenants::TemplatesTest < Courier::Test::Resource
       response => {
         id: String,
         created_at: String,
-        published_at: String,
+        published_at: String | nil,
         updated_at: String,
         version: String
       }

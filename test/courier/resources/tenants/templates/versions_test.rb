@@ -21,7 +21,7 @@ class Courier::Test::Resources::Tenants::Templates::VersionsTest < Courier::Test
       response => {
         id: String,
         created_at: String,
-        published_at: String,
+        published_at: String | nil,
         updated_at: String,
         version: String
       }

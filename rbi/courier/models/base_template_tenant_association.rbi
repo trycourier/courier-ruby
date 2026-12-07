@@ -19,8 +19,9 @@ module Courier
       sig { returns(String) }
       attr_accessor :created_at
 
-      # The timestamp at which the template was published
-      sig { returns(String) }
+      # The timestamp at which the template was published. Null when the template has
+      # never been published.
+      sig { returns(T.nilable(String)) }
       attr_accessor :published_at
 
       # The timestamp at which the template was last updated
@@ -28,7 +29,8 @@ module Courier
       attr_accessor :updated_at
 
       # The template's version. Listing or reading the tenant's templates returns "v0",
-      # the published version. Creating, replacing or publishing returns the version as
+      # the published version. A template that has never been published returns its
+      # draft version instead. Creating, replacing or publishing returns the version as
       # "v" followed by an ISO 8601 timestamp (e.g., "v2026-11-20T15:04:05.123Z").
       sig { returns(String) }
       attr_accessor :version
@@ -37,7 +39,7 @@ module Courier
         params(
           id: String,
           created_at: String,
-          published_at: String,
+          published_at: T.nilable(String),
           updated_at: String,
           version: String
         ).returns(T.attached_class)
@@ -47,12 +49,14 @@ module Courier
         id:,
         # The timestamp at which the template was created
         created_at:,
-        # The timestamp at which the template was published
+        # The timestamp at which the template was published. Null when the template has
+        # never been published.
         published_at:,
         # The timestamp at which the template was last updated
         updated_at:,
         # The template's version. Listing or reading the tenant's templates returns "v0",
-        # the published version. Creating, replacing or publishing returns the version as
+        # the published version. A template that has never been published returns its
+        # draft version instead. Creating, replacing or publishing returns the version as
         # "v" followed by an ISO 8601 timestamp (e.g., "v2026-11-20T15:04:05.123Z").
         version:
       )
@@ -63,7 +67,7 @@ module Courier
           {
             id: String,
             created_at: String,
-            published_at: String,
+            published_at: T.nilable(String),
             updated_at: String,
             version: String
           }
