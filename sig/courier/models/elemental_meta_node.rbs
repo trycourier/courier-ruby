@@ -1,15 +1,35 @@
 module Courier
   module Models
-    type elemental_meta_node = { title: String? }
+    type elemental_meta_node =
+      {
+        channels: ::Array[String]?,
+        loop_: String?,
+        ref: String?,
+        title: String?
+      }
 
-    class ElementalMetaNode < Courier::Models::ElementalBaseNode
-      def title: -> String?
+    class ElementalMetaNode < Courier::Internal::Type::BaseModel
+      attr_accessor channels: ::Array[String]?
 
-      def title=: (String? _) -> String?
+      attr_accessor loop_: String?
 
-      def initialize: (?title: String?) -> void
+      attr_accessor ref: String?
 
-      def to_hash: -> { title: String? }
+      attr_accessor title: String?
+
+      def initialize: (
+        ?channels: ::Array[String]?,
+        ?loop_: String?,
+        ?ref: String?,
+        ?title: String?
+      ) -> void
+
+      def to_hash: -> {
+        channels: ::Array[String]?,
+        loop_: String?,
+        ref: String?,
+        title: String?
+      }
     end
   end
 end

@@ -20,7 +20,9 @@ module Courier
 
       # The meta element contains information describing the notification that may be
       # used by a particular channel or provider. One important field is the title field
-      # which will be used as the title for channels that support it.
+      # which will be used as the title for channels that support it. Unlike other
+      # elements, meta does not support `if`. For a conditional subject, use Handlebars
+      # in `title`, for example `{{#if data.isUrgent}}Urgent{{else}}Update{{/if}}`.
       sig do
         params(
           type: Courier::ElementalMetaNodeWithType::Type::OrSymbol

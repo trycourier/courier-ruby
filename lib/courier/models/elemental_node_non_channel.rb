@@ -12,7 +12,7 @@ module Courier
       # Represents a body of text to be rendered inside of the notification.
       variant -> { Courier::ElementalNodeNonChannel::UnionMember0 }
 
-      # The meta element contains information describing the notification that may  be used by a particular channel or provider. One important field is the title  field which will be used as the title for channels that support it.
+      # The meta element contains information describing the notification that may  be used by a particular channel or provider. One important field is the title  field which will be used as the title for channels that support it. Unlike other elements, meta does not support `if`. For a conditional subject, use Handlebars in `title`, for example `{{#if data.isUrgent}}Urgent{{else}}Update{{/if}}`.
       variant -> { Courier::ElementalNodeNonChannel::UnionMember1 }
 
       # Used to embed an image into the notification.
@@ -60,7 +60,9 @@ module Courier
         # @!method initialize(type: nil)
         #   The meta element contains information describing the notification that may be
         #   used by a particular channel or provider. One important field is the title field
-        #   which will be used as the title for channels that support it.
+        #   which will be used as the title for channels that support it. Unlike other
+        #   elements, meta does not support `if`. For a conditional subject, use Handlebars
+        #   in `title`, for example `{{#if data.isUrgent}}Urgent{{else}}Update{{/if}}`.
         #
         #   @param type [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember1::Type]
 
