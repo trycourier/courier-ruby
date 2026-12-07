@@ -8,15 +8,8 @@ module Courier
           T.any(Courier::ElementalListNodeWithType, Courier::Internal::AnyHash)
         end
 
-      sig do
-        returns(T.nilable(Courier::ElementalListNodeWithType::Type::OrSymbol))
-      end
-      attr_reader :type
-
-      sig do
-        params(type: Courier::ElementalListNodeWithType::Type::OrSymbol).void
-      end
-      attr_writer :type
+      sig { returns(Courier::ElementalListNodeWithType::Type::OrSymbol) }
+      attr_accessor :type
 
       # Renders an ordered (numbered) or unordered (bulleted) list. Each child is a
       # `list-item`. Lists nest up to 5 levels deep.
@@ -25,7 +18,7 @@ module Courier
           type: Courier::ElementalListNodeWithType::Type::OrSymbol
         ).returns(T.attached_class)
       end
-      def self.new(type: nil)
+      def self.new(type:)
       end
 
       sig do

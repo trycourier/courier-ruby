@@ -4,14 +4,14 @@ module Courier
       { type: Courier::Models::ElementalMetaNodeWithType::type_ }
 
     class ElementalMetaNodeWithType < Courier::Models::ElementalMetaNode
-      def `type`: -> Courier::Models::ElementalMetaNodeWithType::type_?
+      def `type`: -> Courier::Models::ElementalMetaNodeWithType::type_
 
       def type=: (
         Courier::Models::ElementalMetaNodeWithType::type_ _
       ) -> Courier::Models::ElementalMetaNodeWithType::type_
 
       def initialize: (
-        ?type: Courier::Models::ElementalMetaNodeWithType::type_
+        type: Courier::Models::ElementalMetaNodeWithType::type_
       ) -> void
 
       def to_hash: -> {

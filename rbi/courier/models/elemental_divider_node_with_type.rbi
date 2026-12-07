@@ -11,17 +11,8 @@ module Courier
           )
         end
 
-      sig do
-        returns(
-          T.nilable(Courier::ElementalDividerNodeWithType::Type::OrSymbol)
-        )
-      end
-      attr_reader :type
-
-      sig do
-        params(type: Courier::ElementalDividerNodeWithType::Type::OrSymbol).void
-      end
-      attr_writer :type
+      sig { returns(Courier::ElementalDividerNodeWithType::Type::OrSymbol) }
+      attr_accessor :type
 
       # Renders a dividing line between elements.
       sig do
@@ -29,7 +20,7 @@ module Courier
           type: Courier::ElementalDividerNodeWithType::Type::OrSymbol
         ).returns(T.attached_class)
       end
-      def self.new(type: nil)
+      def self.new(type:)
       end
 
       sig do

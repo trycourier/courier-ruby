@@ -5,10 +5,10 @@ module Courier
     class ElementalImageNodeWithType < Courier::Models::ElementalImageNode
       # @!attribute type
       #
-      #   @return [Symbol, Courier::Models::ElementalImageNodeWithType::Type, nil]
-      optional :type, enum: -> { Courier::ElementalImageNodeWithType::Type }
+      #   @return [Symbol, Courier::Models::ElementalImageNodeWithType::Type]
+      required :type, enum: -> { Courier::ElementalImageNodeWithType::Type }
 
-      # @!method initialize(type: nil)
+      # @!method initialize(type:)
       #   Used to embed an image into the notification.
       #
       #   @param type [Symbol, Courier::Models::ElementalImageNodeWithType::Type]

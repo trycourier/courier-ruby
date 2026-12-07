@@ -5,10 +5,10 @@ module Courier
     class ElementalHTMLNodeWithType < Courier::Models::ElementalHTMLNode
       # @!attribute type
       #
-      #   @return [Symbol, Courier::Models::ElementalHTMLNodeWithType::Type, nil]
-      optional :type, enum: -> { Courier::ElementalHTMLNodeWithType::Type }
+      #   @return [Symbol, Courier::Models::ElementalHTMLNodeWithType::Type]
+      required :type, enum: -> { Courier::ElementalHTMLNodeWithType::Type }
 
-      # @!method initialize(type: nil)
+      # @!method initialize(type:)
       #   Raw HTML string inside an Elemental document. When rendering a message, this
       #   node is turned into output only for the email channel; for other channels it
       #   produces no blocks.

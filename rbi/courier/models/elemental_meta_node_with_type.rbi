@@ -8,15 +8,8 @@ module Courier
           T.any(Courier::ElementalMetaNodeWithType, Courier::Internal::AnyHash)
         end
 
-      sig do
-        returns(T.nilable(Courier::ElementalMetaNodeWithType::Type::OrSymbol))
-      end
-      attr_reader :type
-
-      sig do
-        params(type: Courier::ElementalMetaNodeWithType::Type::OrSymbol).void
-      end
-      attr_writer :type
+      sig { returns(Courier::ElementalMetaNodeWithType::Type::OrSymbol) }
+      attr_accessor :type
 
       # The meta element contains information describing the notification that may be
       # used by a particular channel or provider. One important field is the title field
@@ -28,7 +21,7 @@ module Courier
           type: Courier::ElementalMetaNodeWithType::Type::OrSymbol
         ).returns(T.attached_class)
       end
-      def self.new(type: nil)
+      def self.new(type:)
       end
 
       sig do

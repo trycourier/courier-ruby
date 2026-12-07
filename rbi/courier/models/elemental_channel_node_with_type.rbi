@@ -11,17 +11,8 @@ module Courier
           )
         end
 
-      sig do
-        returns(
-          T.nilable(Courier::ElementalChannelNodeWithType::Type::OrSymbol)
-        )
-      end
-      attr_reader :type
-
-      sig do
-        params(type: Courier::ElementalChannelNodeWithType::Type::OrSymbol).void
-      end
-      attr_writer :type
+      sig { returns(Courier::ElementalChannelNodeWithType::Type::OrSymbol) }
+      attr_accessor :type
 
       # The channel element allows a notification to be customized based on which
       # channel it is sent through. For example, you may want to display a detailed
@@ -38,7 +29,7 @@ module Courier
           type: Courier::ElementalChannelNodeWithType::Type::OrSymbol
         ).returns(T.attached_class)
       end
-      def self.new(type: nil)
+      def self.new(type:)
       end
 
       sig do

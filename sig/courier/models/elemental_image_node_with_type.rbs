@@ -4,14 +4,14 @@ module Courier
       { type: Courier::Models::ElementalImageNodeWithType::type_ }
 
     class ElementalImageNodeWithType < Courier::Models::ElementalImageNode
-      def `type`: -> Courier::Models::ElementalImageNodeWithType::type_?
+      def `type`: -> Courier::Models::ElementalImageNodeWithType::type_
 
       def type=: (
         Courier::Models::ElementalImageNodeWithType::type_ _
       ) -> Courier::Models::ElementalImageNodeWithType::type_
 
       def initialize: (
-        ?type: Courier::Models::ElementalImageNodeWithType::type_
+        type: Courier::Models::ElementalImageNodeWithType::type_
       ) -> void
 
       def to_hash: -> {

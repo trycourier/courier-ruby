@@ -8,15 +8,8 @@ module Courier
           T.any(Courier::ElementalQuoteNodeWithType, Courier::Internal::AnyHash)
         end
 
-      sig do
-        returns(T.nilable(Courier::ElementalQuoteNodeWithType::Type::OrSymbol))
-      end
-      attr_reader :type
-
-      sig do
-        params(type: Courier::ElementalQuoteNodeWithType::Type::OrSymbol).void
-      end
-      attr_writer :type
+      sig { returns(Courier::ElementalQuoteNodeWithType::Type::OrSymbol) }
+      attr_accessor :type
 
       # Renders a quote block.
       sig do
@@ -24,7 +17,7 @@ module Courier
           type: Courier::ElementalQuoteNodeWithType::Type::OrSymbol
         ).returns(T.attached_class)
       end
-      def self.new(type: nil)
+      def self.new(type:)
       end
 
       sig do

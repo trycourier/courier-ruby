@@ -17,14 +17,14 @@ module Courier
         { type: Courier::Models::ElementalNodeNonChannel::UnionMember0::type_ }
 
       class UnionMember0 < Courier::Models::ElementalTextNode
-        def `type`: -> Courier::Models::ElementalNodeNonChannel::UnionMember0::type_?
+        def `type`: -> Courier::Models::ElementalNodeNonChannel::UnionMember0::type_
 
         def type=: (
           Courier::Models::ElementalNodeNonChannel::UnionMember0::type_ _
         ) -> Courier::Models::ElementalNodeNonChannel::UnionMember0::type_
 
         def initialize: (
-          ?type: Courier::Models::ElementalNodeNonChannel::UnionMember0::type_
+          type: Courier::Models::ElementalNodeNonChannel::UnionMember0::type_
         ) -> void
 
         def to_hash: -> {
@@ -46,14 +46,14 @@ module Courier
         { type: Courier::Models::ElementalNodeNonChannel::UnionMember1::type_ }
 
       class UnionMember1 < Courier::Models::ElementalMetaNode
-        def `type`: -> Courier::Models::ElementalNodeNonChannel::UnionMember1::type_?
+        def `type`: -> Courier::Models::ElementalNodeNonChannel::UnionMember1::type_
 
         def type=: (
           Courier::Models::ElementalNodeNonChannel::UnionMember1::type_ _
         ) -> Courier::Models::ElementalNodeNonChannel::UnionMember1::type_
 
         def initialize: (
-          ?type: Courier::Models::ElementalNodeNonChannel::UnionMember1::type_
+          type: Courier::Models::ElementalNodeNonChannel::UnionMember1::type_
         ) -> void
 
         def to_hash: -> {
@@ -75,14 +75,14 @@ module Courier
         { type: Courier::Models::ElementalNodeNonChannel::UnionMember2::type_ }
 
       class UnionMember2 < Courier::Models::ElementalImageNode
-        def `type`: -> Courier::Models::ElementalNodeNonChannel::UnionMember2::type_?
+        def `type`: -> Courier::Models::ElementalNodeNonChannel::UnionMember2::type_
 
         def type=: (
           Courier::Models::ElementalNodeNonChannel::UnionMember2::type_ _
         ) -> Courier::Models::ElementalNodeNonChannel::UnionMember2::type_
 
         def initialize: (
-          ?type: Courier::Models::ElementalNodeNonChannel::UnionMember2::type_
+          type: Courier::Models::ElementalNodeNonChannel::UnionMember2::type_
         ) -> void
 
         def to_hash: -> {
@@ -104,14 +104,14 @@ module Courier
         { type: Courier::Models::ElementalNodeNonChannel::UnionMember3::type_ }
 
       class UnionMember3 < Courier::Models::ElementalActionNode
-        def `type`: -> Courier::Models::ElementalNodeNonChannel::UnionMember3::type_?
+        def `type`: -> Courier::Models::ElementalNodeNonChannel::UnionMember3::type_
 
         def type=: (
           Courier::Models::ElementalNodeNonChannel::UnionMember3::type_ _
         ) -> Courier::Models::ElementalNodeNonChannel::UnionMember3::type_
 
         def initialize: (
-          ?type: Courier::Models::ElementalNodeNonChannel::UnionMember3::type_
+          type: Courier::Models::ElementalNodeNonChannel::UnionMember3::type_
         ) -> void
 
         def to_hash: -> {
@@ -133,14 +133,14 @@ module Courier
         { type: Courier::Models::ElementalNodeNonChannel::UnionMember4::type_ }
 
       class UnionMember4 < Courier::Models::ElementalDividerNode
-        def `type`: -> Courier::Models::ElementalNodeNonChannel::UnionMember4::type_?
+        def `type`: -> Courier::Models::ElementalNodeNonChannel::UnionMember4::type_
 
         def type=: (
           Courier::Models::ElementalNodeNonChannel::UnionMember4::type_ _
         ) -> Courier::Models::ElementalNodeNonChannel::UnionMember4::type_
 
         def initialize: (
-          ?type: Courier::Models::ElementalNodeNonChannel::UnionMember4::type_
+          type: Courier::Models::ElementalNodeNonChannel::UnionMember4::type_
         ) -> void
 
         def to_hash: -> {
@@ -162,14 +162,14 @@ module Courier
         { type: Courier::Models::ElementalNodeNonChannel::UnionMember5::type_ }
 
       class UnionMember5 < Courier::Models::ElementalQuoteNode
-        def `type`: -> Courier::Models::ElementalNodeNonChannel::UnionMember5::type_?
+        def `type`: -> Courier::Models::ElementalNodeNonChannel::UnionMember5::type_
 
         def type=: (
           Courier::Models::ElementalNodeNonChannel::UnionMember5::type_ _
         ) -> Courier::Models::ElementalNodeNonChannel::UnionMember5::type_
 
         def initialize: (
-          ?type: Courier::Models::ElementalNodeNonChannel::UnionMember5::type_
+          type: Courier::Models::ElementalNodeNonChannel::UnionMember5::type_
         ) -> void
 
         def to_hash: -> {
@@ -191,14 +191,14 @@ module Courier
         { type: Courier::Models::ElementalNodeNonChannel::UnionMember6::type_ }
 
       class UnionMember6 < Courier::Models::ElementalListNode
-        def `type`: -> Courier::Models::ElementalNodeNonChannel::UnionMember6::type_?
+        def `type`: -> Courier::Models::ElementalNodeNonChannel::UnionMember6::type_
 
         def type=: (
           Courier::Models::ElementalNodeNonChannel::UnionMember6::type_ _
         ) -> Courier::Models::ElementalNodeNonChannel::UnionMember6::type_
 
         def initialize: (
-          ?type: Courier::Models::ElementalNodeNonChannel::UnionMember6::type_
+          type: Courier::Models::ElementalNodeNonChannel::UnionMember6::type_
         ) -> void
 
         def to_hash: -> {
@@ -220,14 +220,14 @@ module Courier
         { type: Courier::Models::ElementalNodeNonChannel::UnionMember7::type_ }
 
       class UnionMember7 < Courier::Models::ElementalHTMLNode
-        def `type`: -> Courier::Models::ElementalNodeNonChannel::UnionMember7::type_?
+        def `type`: -> Courier::Models::ElementalNodeNonChannel::UnionMember7::type_
 
         def type=: (
           Courier::Models::ElementalNodeNonChannel::UnionMember7::type_ _
         ) -> Courier::Models::ElementalNodeNonChannel::UnionMember7::type_
 
         def initialize: (
-          ?type: Courier::Models::ElementalNodeNonChannel::UnionMember7::type_
+          type: Courier::Models::ElementalNodeNonChannel::UnionMember7::type_
         ) -> void
 
         def to_hash: -> {

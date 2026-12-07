@@ -8,15 +8,8 @@ module Courier
           T.any(Courier::ElementalTextNodeWithType, Courier::Internal::AnyHash)
         end
 
-      sig do
-        returns(T.nilable(Courier::ElementalTextNodeWithType::Type::OrSymbol))
-      end
-      attr_reader :type
-
-      sig do
-        params(type: Courier::ElementalTextNodeWithType::Type::OrSymbol).void
-      end
-      attr_writer :type
+      sig { returns(Courier::ElementalTextNodeWithType::Type::OrSymbol) }
+      attr_accessor :type
 
       # Represents a body of text to be rendered inside of the notification.
       sig do
@@ -24,7 +17,7 @@ module Courier
           type: Courier::ElementalTextNodeWithType::Type::OrSymbol
         ).returns(T.attached_class)
       end
-      def self.new(type: nil)
+      def self.new(type:)
       end
 
       sig do

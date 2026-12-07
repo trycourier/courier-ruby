@@ -4,14 +4,14 @@ module Courier
       { type: Courier::Models::ElementalActionNodeWithType::type_ }
 
     class ElementalActionNodeWithType < Courier::Models::ElementalActionNode
-      def `type`: -> Courier::Models::ElementalActionNodeWithType::type_?
+      def `type`: -> Courier::Models::ElementalActionNodeWithType::type_
 
       def type=: (
         Courier::Models::ElementalActionNodeWithType::type_ _
       ) -> Courier::Models::ElementalActionNodeWithType::type_
 
       def initialize: (
-        ?type: Courier::Models::ElementalActionNodeWithType::type_
+        type: Courier::Models::ElementalActionNodeWithType::type_
       ) -> void
 
       def to_hash: -> {

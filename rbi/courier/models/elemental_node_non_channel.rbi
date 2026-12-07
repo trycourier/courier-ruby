@@ -34,19 +34,10 @@ module Courier
 
         sig do
           returns(
-            T.nilable(
-              Courier::ElementalNodeNonChannel::UnionMember0::Type::OrSymbol
-            )
+            Courier::ElementalNodeNonChannel::UnionMember0::Type::OrSymbol
           )
         end
-        attr_reader :type
-
-        sig do
-          params(
-            type: Courier::ElementalNodeNonChannel::UnionMember0::Type::OrSymbol
-          ).void
-        end
-        attr_writer :type
+        attr_accessor :type
 
         # Represents a body of text to be rendered inside of the notification.
         sig do
@@ -54,7 +45,7 @@ module Courier
             type: Courier::ElementalNodeNonChannel::UnionMember0::Type::OrSymbol
           ).returns(T.attached_class)
         end
-        def self.new(type: nil)
+        def self.new(type:)
         end
 
         sig do
@@ -109,19 +100,10 @@ module Courier
 
         sig do
           returns(
-            T.nilable(
-              Courier::ElementalNodeNonChannel::UnionMember1::Type::OrSymbol
-            )
+            Courier::ElementalNodeNonChannel::UnionMember1::Type::OrSymbol
           )
         end
-        attr_reader :type
-
-        sig do
-          params(
-            type: Courier::ElementalNodeNonChannel::UnionMember1::Type::OrSymbol
-          ).void
-        end
-        attr_writer :type
+        attr_accessor :type
 
         # The meta element contains information describing the notification that may be
         # used by a particular channel or provider. One important field is the title field
@@ -133,7 +115,7 @@ module Courier
             type: Courier::ElementalNodeNonChannel::UnionMember1::Type::OrSymbol
           ).returns(T.attached_class)
         end
-        def self.new(type: nil)
+        def self.new(type:)
         end
 
         sig do
@@ -188,19 +170,10 @@ module Courier
 
         sig do
           returns(
-            T.nilable(
-              Courier::ElementalNodeNonChannel::UnionMember2::Type::OrSymbol
-            )
+            Courier::ElementalNodeNonChannel::UnionMember2::Type::OrSymbol
           )
         end
-        attr_reader :type
-
-        sig do
-          params(
-            type: Courier::ElementalNodeNonChannel::UnionMember2::Type::OrSymbol
-          ).void
-        end
-        attr_writer :type
+        attr_accessor :type
 
         # Used to embed an image into the notification.
         sig do
@@ -208,7 +181,7 @@ module Courier
             type: Courier::ElementalNodeNonChannel::UnionMember2::Type::OrSymbol
           ).returns(T.attached_class)
         end
-        def self.new(type: nil)
+        def self.new(type:)
         end
 
         sig do
@@ -263,19 +236,10 @@ module Courier
 
         sig do
           returns(
-            T.nilable(
-              Courier::ElementalNodeNonChannel::UnionMember3::Type::OrSymbol
-            )
+            Courier::ElementalNodeNonChannel::UnionMember3::Type::OrSymbol
           )
         end
-        attr_reader :type
-
-        sig do
-          params(
-            type: Courier::ElementalNodeNonChannel::UnionMember3::Type::OrSymbol
-          ).void
-        end
-        attr_writer :type
+        attr_accessor :type
 
         # Allows the user to execute an action. Can be a button or a link.
         sig do
@@ -283,7 +247,7 @@ module Courier
             type: Courier::ElementalNodeNonChannel::UnionMember3::Type::OrSymbol
           ).returns(T.attached_class)
         end
-        def self.new(type: nil)
+        def self.new(type:)
         end
 
         sig do
@@ -338,19 +302,10 @@ module Courier
 
         sig do
           returns(
-            T.nilable(
-              Courier::ElementalNodeNonChannel::UnionMember4::Type::OrSymbol
-            )
+            Courier::ElementalNodeNonChannel::UnionMember4::Type::OrSymbol
           )
         end
-        attr_reader :type
-
-        sig do
-          params(
-            type: Courier::ElementalNodeNonChannel::UnionMember4::Type::OrSymbol
-          ).void
-        end
-        attr_writer :type
+        attr_accessor :type
 
         # Renders a dividing line between elements.
         sig do
@@ -358,7 +313,7 @@ module Courier
             type: Courier::ElementalNodeNonChannel::UnionMember4::Type::OrSymbol
           ).returns(T.attached_class)
         end
-        def self.new(type: nil)
+        def self.new(type:)
         end
 
         sig do
@@ -413,19 +368,10 @@ module Courier
 
         sig do
           returns(
-            T.nilable(
-              Courier::ElementalNodeNonChannel::UnionMember5::Type::OrSymbol
-            )
+            Courier::ElementalNodeNonChannel::UnionMember5::Type::OrSymbol
           )
         end
-        attr_reader :type
-
-        sig do
-          params(
-            type: Courier::ElementalNodeNonChannel::UnionMember5::Type::OrSymbol
-          ).void
-        end
-        attr_writer :type
+        attr_accessor :type
 
         # Renders a quote block.
         sig do
@@ -433,7 +379,7 @@ module Courier
             type: Courier::ElementalNodeNonChannel::UnionMember5::Type::OrSymbol
           ).returns(T.attached_class)
         end
-        def self.new(type: nil)
+        def self.new(type:)
         end
 
         sig do
@@ -488,19 +434,10 @@ module Courier
 
         sig do
           returns(
-            T.nilable(
-              Courier::ElementalNodeNonChannel::UnionMember6::Type::OrSymbol
-            )
+            Courier::ElementalNodeNonChannel::UnionMember6::Type::OrSymbol
           )
         end
-        attr_reader :type
-
-        sig do
-          params(
-            type: Courier::ElementalNodeNonChannel::UnionMember6::Type::OrSymbol
-          ).void
-        end
-        attr_writer :type
+        attr_accessor :type
 
         # Renders an ordered (numbered) or unordered (bulleted) list. Each child is a
         # `list-item`. Lists nest up to 5 levels deep.
@@ -509,7 +446,7 @@ module Courier
             type: Courier::ElementalNodeNonChannel::UnionMember6::Type::OrSymbol
           ).returns(T.attached_class)
         end
-        def self.new(type: nil)
+        def self.new(type:)
         end
 
         sig do
@@ -564,19 +501,10 @@ module Courier
 
         sig do
           returns(
-            T.nilable(
-              Courier::ElementalNodeNonChannel::UnionMember7::Type::OrSymbol
-            )
+            Courier::ElementalNodeNonChannel::UnionMember7::Type::OrSymbol
           )
         end
-        attr_reader :type
-
-        sig do
-          params(
-            type: Courier::ElementalNodeNonChannel::UnionMember7::Type::OrSymbol
-          ).void
-        end
-        attr_writer :type
+        attr_accessor :type
 
         # Raw HTML string inside an Elemental document. When rendering a message, this
         # node is turned into output only for the email channel; for other channels it
@@ -586,7 +514,7 @@ module Courier
             type: Courier::ElementalNodeNonChannel::UnionMember7::Type::OrSymbol
           ).returns(T.attached_class)
         end
-        def self.new(type: nil)
+        def self.new(type:)
         end
 
         sig do

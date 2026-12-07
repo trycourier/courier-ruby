@@ -5,10 +5,10 @@ module Courier
     class ElementalChannelNodeWithType < Courier::Models::ElementalChannelNode
       # @!attribute type
       #
-      #   @return [Symbol, Courier::Models::ElementalChannelNodeWithType::Type, nil]
-      optional :type, enum: -> { Courier::ElementalChannelNodeWithType::Type }
+      #   @return [Symbol, Courier::Models::ElementalChannelNodeWithType::Type]
+      required :type, enum: -> { Courier::ElementalChannelNodeWithType::Type }
 
-      # @!method initialize(type: nil)
+      # @!method initialize(type:)
       #   The channel element allows a notification to be customized based on which
       #   channel it is sent through. For example, you may want to display a detailed
       #   message when the notification is sent through email, and a more concise message

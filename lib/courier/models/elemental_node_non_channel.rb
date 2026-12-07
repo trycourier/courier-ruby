@@ -36,10 +36,10 @@ module Courier
       class UnionMember0 < Courier::Models::ElementalTextNode
         # @!attribute type
         #
-        #   @return [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember0::Type, nil]
-        optional :type, enum: -> { Courier::ElementalNodeNonChannel::UnionMember0::Type }
+        #   @return [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember0::Type]
+        required :type, enum: -> { Courier::ElementalNodeNonChannel::UnionMember0::Type }
 
-        # @!method initialize(type: nil)
+        # @!method initialize(type:)
         #   Represents a body of text to be rendered inside of the notification.
         #
         #   @param type [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember0::Type]
@@ -57,10 +57,10 @@ module Courier
       class UnionMember1 < Courier::Models::ElementalMetaNode
         # @!attribute type
         #
-        #   @return [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember1::Type, nil]
-        optional :type, enum: -> { Courier::ElementalNodeNonChannel::UnionMember1::Type }
+        #   @return [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember1::Type]
+        required :type, enum: -> { Courier::ElementalNodeNonChannel::UnionMember1::Type }
 
-        # @!method initialize(type: nil)
+        # @!method initialize(type:)
         #   The meta element contains information describing the notification that may be
         #   used by a particular channel or provider. One important field is the title field
         #   which will be used as the title for channels that support it. Unlike other
@@ -82,10 +82,10 @@ module Courier
       class UnionMember2 < Courier::Models::ElementalImageNode
         # @!attribute type
         #
-        #   @return [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember2::Type, nil]
-        optional :type, enum: -> { Courier::ElementalNodeNonChannel::UnionMember2::Type }
+        #   @return [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember2::Type]
+        required :type, enum: -> { Courier::ElementalNodeNonChannel::UnionMember2::Type }
 
-        # @!method initialize(type: nil)
+        # @!method initialize(type:)
         #   Used to embed an image into the notification.
         #
         #   @param type [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember2::Type]
@@ -103,10 +103,10 @@ module Courier
       class UnionMember3 < Courier::Models::ElementalActionNode
         # @!attribute type
         #
-        #   @return [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember3::Type, nil]
-        optional :type, enum: -> { Courier::ElementalNodeNonChannel::UnionMember3::Type }
+        #   @return [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember3::Type]
+        required :type, enum: -> { Courier::ElementalNodeNonChannel::UnionMember3::Type }
 
-        # @!method initialize(type: nil)
+        # @!method initialize(type:)
         #   Allows the user to execute an action. Can be a button or a link.
         #
         #   @param type [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember3::Type]
@@ -124,10 +124,10 @@ module Courier
       class UnionMember4 < Courier::Models::ElementalDividerNode
         # @!attribute type
         #
-        #   @return [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember4::Type, nil]
-        optional :type, enum: -> { Courier::ElementalNodeNonChannel::UnionMember4::Type }
+        #   @return [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember4::Type]
+        required :type, enum: -> { Courier::ElementalNodeNonChannel::UnionMember4::Type }
 
-        # @!method initialize(type: nil)
+        # @!method initialize(type:)
         #   Renders a dividing line between elements.
         #
         #   @param type [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember4::Type]
@@ -145,10 +145,10 @@ module Courier
       class UnionMember5 < Courier::Models::ElementalQuoteNode
         # @!attribute type
         #
-        #   @return [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember5::Type, nil]
-        optional :type, enum: -> { Courier::ElementalNodeNonChannel::UnionMember5::Type }
+        #   @return [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember5::Type]
+        required :type, enum: -> { Courier::ElementalNodeNonChannel::UnionMember5::Type }
 
-        # @!method initialize(type: nil)
+        # @!method initialize(type:)
         #   Renders a quote block.
         #
         #   @param type [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember5::Type]
@@ -166,10 +166,10 @@ module Courier
       class UnionMember6 < Courier::Models::ElementalListNode
         # @!attribute type
         #
-        #   @return [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember6::Type, nil]
-        optional :type, enum: -> { Courier::ElementalNodeNonChannel::UnionMember6::Type }
+        #   @return [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember6::Type]
+        required :type, enum: -> { Courier::ElementalNodeNonChannel::UnionMember6::Type }
 
-        # @!method initialize(type: nil)
+        # @!method initialize(type:)
         #   Renders an ordered (numbered) or unordered (bulleted) list. Each child is a
         #   `list-item`. Lists nest up to 5 levels deep.
         #
@@ -188,10 +188,10 @@ module Courier
       class UnionMember7 < Courier::Models::ElementalHTMLNode
         # @!attribute type
         #
-        #   @return [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember7::Type, nil]
-        optional :type, enum: -> { Courier::ElementalNodeNonChannel::UnionMember7::Type }
+        #   @return [Symbol, Courier::Models::ElementalNodeNonChannel::UnionMember7::Type]
+        required :type, enum: -> { Courier::ElementalNodeNonChannel::UnionMember7::Type }
 
-        # @!method initialize(type: nil)
+        # @!method initialize(type:)
         #   Raw HTML string inside an Elemental document. When rendering a message, this
         #   node is turned into output only for the email channel; for other channels it
         #   produces no blocks.
