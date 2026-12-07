@@ -16,10 +16,11 @@ module Courier
       required :created_at, String
 
       # @!attribute published_at
-      #   The timestamp at which the template was published
+      #   The timestamp at which the template was published. Null when the template has
+      #   never been published.
       #
-      #   @return [String]
-      required :published_at, String
+      #   @return [String, nil]
+      required :published_at, String, nil?: true
 
       # @!attribute updated_at
       #   The timestamp at which the template was last updated
@@ -29,7 +30,8 @@ module Courier
 
       # @!attribute version
       #   The template's version. Listing or reading the tenant's templates returns "v0",
-      #   the published version. Creating, replacing or publishing returns the version as
+      #   the published version. A template that has never been published returns its
+      #   draft version instead. Creating, replacing or publishing returns the version as
       #   "v" followed by an ISO 8601 timestamp (e.g., "v2026-11-20T15:04:05.123Z").
       #
       #   @return [String]
@@ -43,7 +45,7 @@ module Courier
       #
       #   @param created_at [String] The timestamp at which the template was created
       #
-      #   @param published_at [String] The timestamp at which the template was published
+      #   @param published_at [String, nil] The timestamp at which the template was published. Null when the template has ne
       #
       #   @param updated_at [String] The timestamp at which the template was last updated
       #
