@@ -87,7 +87,7 @@ module Courier
 
         # @!attribute wait_period
         #   ISO 8601 duration. Quiet window that releases the batch when it elapses with no
-        #   new contributing events. Must be less than `max_wait_period`.
+        #   new contributing events. Can't be longer than `max_wait_period`.
         #
         #   @return [String]
         required :wait_period, String

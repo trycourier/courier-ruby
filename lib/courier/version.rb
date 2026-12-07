@@ -1,5 +1,5 @@
 # frozen_string_literal: true
 
 module Courier
-  VERSION = "7.5.0"
+  VERSION = "7.4.3"
 end
