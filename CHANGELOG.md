@@ -1,5 +1,18 @@
 # Changelog
 
+## [7.5.1](https://github.com/trycourier/courier-ruby/compare/v7.5.0...v7.5.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **api:** require type on every Elemental node in requests ([#224](https://github.com/trycourier/courier-ruby/issues/224)) ([5ec28bf](https://github.com/trycourier/courier-ruby/commit/5ec28bfb52cbc0cd0b7c6bbc6854123bcb643c11))
+
+
+### Documentation
+
+* **api:** correct wait_period and x-idempotency-expiration descriptions ([#225](https://github.com/trycourier/courier-ruby/issues/225)) ([eb7d8ff](https://github.com/trycourier/courier-ruby/commit/eb7d8ffd3bb5d10207eaa9d78f3a65775e1a9811))
+* **api:** re-adding a list subscriber keeps their preferences ([#222](https://github.com/trycourier/courier-ruby/issues/222)) ([2f9b9cd](https://github.com/trycourier/courier-ruby/commit/2f9b9cd88f716cdacb2043a2a1d3e6b7b2417837))
+
 ## [7.5.0](https://github.com/trycourier/courier-ruby/compare/v7.4.3...v7.5.0) (2026-12-07)
 
 
