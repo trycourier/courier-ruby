@@ -36,7 +36,11 @@ module Courier
         # {Courier::Models::Lists::SubscriptionAddParams} for more details.
         #
         # Subscribes additional users to the list, without modifying existing
-        # subscriptions. If the list does not exist, it will be automatically created.
+        # subscriptions. A user who is already subscribed keeps their stored subscription
+        # preferences, and any preferences you send for them are merged into the stored
+        # ones: each notification you include is updated, and the others stay as they are.
+        # If the list does not exist, it will be automatically created. Returns 409 if the
+        # list is archived, or if a subscription keeps changing while it is being updated.
         #
         # @overload add(list_id, recipients:, idempotency_key: nil, x_idempotency_expiration: nil, request_options: {})
         #
