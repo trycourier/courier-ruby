@@ -1,5 +1,19 @@
 # Changelog
 
+## [7.5.0](https://github.com/trycourier/courier-ruby/compare/v7.4.3...v7.5.0) (2026-12-07)
+
+
+### Features
+
+* **api:** accept automation step conditions, Elemental text runs, typed audience values and JSON Patch values ([#221](https://github.com/trycourier/courier-ruby/issues/221)) ([5282a98](https://github.com/trycourier/courier-ruby/commit/5282a98b9d52312109950b4ce1e2e495cb2d8b8a))
+
+
+### Bug Fixes
+
+* **agent-tools:** keep slash ids in one path segment, drop null and empty query values, refuse misplaced arguments ([#217](https://github.com/trycourier/courier-ruby/issues/217)) ([ae03928](https://github.com/trycourier/courier-ruby/commit/ae03928879a7620bc28758e72c856464c5501440))
+* **api:** drop `if` from ElementalMetaNode [C-23114] ([#219](https://github.com/trycourier/courier-ruby/issues/219)) ([58b51a7](https://github.com/trycourier/courier-ruby/commit/58b51a7070189d149e441eccf3b511e0412583e0))
+* **api:** tenant template published_at is null for a never-published draft [C-23174] ([#220](https://github.com/trycourier/courier-ruby/issues/220)) ([0383e1b](https://github.com/trycourier/courier-ruby/commit/0383e1baf9d9ecf9e81702e739b265dfe2e0987f))
+
 ## [7.4.3](https://github.com/trycourier/courier-ruby/compare/v7.4.2...v7.4.3) (2026-12-03)
 
 
