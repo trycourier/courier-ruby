@@ -103,7 +103,7 @@ module Courier
         text_style: Courier::Models::text_style?
       }
 
-      type align = :left | :center | :right
+      type align = :left | :center | :right | :full
 
       module Align
         extend Courier::Internal::Type::Enum
@@ -111,6 +111,7 @@ module Courier
         LEFT: :left
         CENTER: :center
         RIGHT: :right
+        FULL: :full
 
         def self?.values: -> ::Array[Courier::Models::ElementalTextNode::align]
       end

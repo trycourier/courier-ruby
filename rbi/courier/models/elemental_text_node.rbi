@@ -151,6 +151,7 @@ module Courier
         LEFT = T.let(:left, Courier::ElementalTextNode::Align::TaggedSymbol)
         CENTER = T.let(:center, Courier::ElementalTextNode::Align::TaggedSymbol)
         RIGHT = T.let(:right, Courier::ElementalTextNode::Align::TaggedSymbol)
+        FULL = T.let(:full, Courier::ElementalTextNode::Align::TaggedSymbol)
 
         sig do
           override.returns(
