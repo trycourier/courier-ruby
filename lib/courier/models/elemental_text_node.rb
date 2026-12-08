@@ -118,6 +118,7 @@ module Courier
         LEFT = :left
         CENTER = :center
         RIGHT = :right
+        FULL = :full
 
         # @!method self.values
         #   @return [Array<Symbol>]
