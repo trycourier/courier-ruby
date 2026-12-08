@@ -9,7 +9,7 @@ Add the gem to your `Gemfile`:
 <!-- x-release-please-start-version -->
 
 ```ruby
-gem "trycourier", "~> 7.5.1"
+gem "trycourier", "~> 7.5.2"
 ```
 
 <!-- x-release-please-end -->
