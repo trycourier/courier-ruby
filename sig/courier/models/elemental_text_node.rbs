@@ -3,18 +3,17 @@ module Courier
     type elemental_text_node =
       {
         align: Courier::Models::ElementalTextNode::align,
-        bold: String?,
-        color: String?,
+        background_color: String?,
+        border_color: String?,
+        border_size: String?,
         content: String,
         elements: ::Array[Courier::ElementalTextContent]?,
         font_size: String?,
         format_: Courier::Models::ElementalTextNode::format_?,
-        italic: String?,
         line_height: String?,
         locales: Courier::Models::locales?,
-        strikethrough: String?,
-        text_style: Courier::Models::text_style?,
-        underline: String?
+        padding: String?,
+        text_style: Courier::Models::text_style?
       }
 
     class ElementalTextNode < Courier::Models::ElementalBaseNode
@@ -24,13 +23,17 @@ module Courier
         Courier::Models::ElementalTextNode::align _
       ) -> Courier::Models::ElementalTextNode::align
 
-      def bold: -> String?
+      def background_color: -> String?
 
-      def bold=: (String? _) -> String?
+      def background_color=: (String? _) -> String?
 
-      def color: -> String?
+      def border_color: -> String?
 
-      def color=: (String? _) -> String?
+      def border_color=: (String? _) -> String?
+
+      def border_size: -> String?
+
+      def border_size=: (String? _) -> String?
 
       def content: -> String?
 
@@ -52,10 +55,6 @@ module Courier
         Courier::Models::ElementalTextNode::format_? _
       ) -> Courier::Models::ElementalTextNode::format_?
 
-      def italic: -> String?
-
-      def italic=: (String? _) -> String?
-
       def line_height: -> String?
 
       def line_height=: (String? _) -> String?
@@ -64,9 +63,9 @@ module Courier
 
       def locales=: (Courier::Models::locales? _) -> Courier::Models::locales?
 
-      def strikethrough: -> String?
+      def padding: -> String?
 
-      def strikethrough=: (String? _) -> String?
+      def padding=: (String? _) -> String?
 
       def text_style: -> Courier::Models::text_style?
 
@@ -74,40 +73,34 @@ module Courier
         Courier::Models::text_style? _
       ) -> Courier::Models::text_style?
 
-      def underline: -> String?
-
-      def underline=: (String? _) -> String?
-
       def initialize: (
         ?align: Courier::Models::ElementalTextNode::align,
-        ?bold: String?,
-        ?color: String?,
+        ?background_color: String?,
+        ?border_color: String?,
+        ?border_size: String?,
         ?content: String,
         ?elements: ::Array[Courier::ElementalTextContent]?,
         ?font_size: String?,
         ?format_: Courier::Models::ElementalTextNode::format_?,
-        ?italic: String?,
         ?line_height: String?,
         ?locales: Courier::Models::locales?,
-        ?strikethrough: String?,
-        ?text_style: Courier::Models::text_style?,
-        ?underline: String?
+        ?padding: String?,
+        ?text_style: Courier::Models::text_style?
       ) -> void
 
       def to_hash: -> {
         align: Courier::Models::ElementalTextNode::align,
-        bold: String?,
-        color: String?,
+        background_color: String?,
+        border_color: String?,
+        border_size: String?,
         content: String,
         elements: ::Array[Courier::ElementalTextContent]?,
         font_size: String?,
         format_: Courier::Models::ElementalTextNode::format_?,
-        italic: String?,
         line_height: String?,
         locales: Courier::Models::locales?,
-        strikethrough: String?,
-        text_style: Courier::Models::text_style?,
-        underline: String?
+        padding: String?,
+        text_style: Courier::Models::text_style?
       }
 
       type align = :left | :center | :right

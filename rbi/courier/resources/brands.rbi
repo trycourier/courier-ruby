@@ -85,12 +85,16 @@ module Courier
       sig do
         params(
           cursor: T.nilable(String),
+          limit: Integer,
           request_options: Courier::RequestOptions::OrHash
         ).returns(Courier::Models::BrandListResponse)
       end
       def list(
         # A unique identifier that allows for fetching the next set of brands.
         cursor: nil,
+        # The number of brands to return per page. Defaults to 100, which is also the
+        # maximum.
+        limit: nil,
         request_options: {}
       )
       end

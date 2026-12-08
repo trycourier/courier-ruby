@@ -1,7 +1,13 @@
 module Courier
   module Models
     type notification_list_params =
-      { cursor: String?, event_id: String, notes: bool?, tags: String }
+      {
+        cursor: String?,
+        event_id: String,
+        limit: Integer,
+        notes: bool?,
+        tags: String
+      }
       & Courier::Internal::Type::request_parameters
 
     class NotificationListParams < Courier::Internal::Type::BaseModel
@@ -14,6 +20,10 @@ module Courier
 
       def event_id=: (String) -> String
 
+      attr_reader limit: Integer?
+
+      def limit=: (Integer) -> Integer
+
       attr_accessor notes: bool?
 
       attr_reader tags: String?
@@ -23,6 +33,7 @@ module Courier
       def initialize: (
         ?cursor: String?,
         ?event_id: String,
+        ?limit: Integer,
         ?notes: bool?,
         ?tags: String,
         ?request_options: Courier::request_opts
@@ -31,6 +42,7 @@ module Courier
       def to_hash: -> {
         cursor: String?,
         event_id: String,
+        limit: Integer,
         notes: bool?,
         tags: String,
         request_options: Courier::RequestOptions

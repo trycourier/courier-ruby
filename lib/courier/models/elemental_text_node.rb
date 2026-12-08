@@ -9,17 +9,23 @@ module Courier
       #   @return [Symbol, Courier::Models::ElementalTextNode::Align, nil]
       optional :align, enum: -> { Courier::ElementalTextNode::Align }
 
-      # @!attribute bold
-      #   Apply bold to the text
+      # @!attribute background_color
+      #   A background color for the text block. Any valid CSS color value.
       #
       #   @return [String, nil]
-      optional :bold, String, nil?: true
+      optional :background_color, String, nil?: true
 
-      # @!attribute color
-      #   Specifies the color of text. Can be any valid css color value
+      # @!attribute border_color
+      #   A border color for the text block. Any valid CSS color value.
       #
       #   @return [String, nil]
-      optional :color, String, nil?: true
+      optional :border_color, String, nil?: true
+
+      # @!attribute border_size
+      #   The border width for the text block, e.g. `1px`.
+      #
+      #   @return [String, nil]
+      optional :border_size, String, nil?: true
 
       # @!attribute content
       #   The text content displayed in the notification. Either this field must be
@@ -48,12 +54,6 @@ module Courier
       #   @return [Symbol, Courier::Models::ElementalTextNode::Format, nil]
       optional :format_, enum: -> { Courier::ElementalTextNode::Format }, api_name: :format, nil?: true
 
-      # @!attribute italic
-      #   Apply italics to the text
-      #
-      #   @return [String, nil]
-      optional :italic, String, nil?: true
-
       # @!attribute line_height
       #   CSS line height for this text block, as a px value or a unitless multiplier,
       #   e.g. `24px` or `1.5`. Email only.
@@ -69,11 +69,11 @@ module Courier
       #   @return [Hash{Symbol=>Courier::Models::LocaleItem}, nil]
       optional :locales, -> { Courier::Internal::Type::HashOf[Courier::LocaleItem] }, nil?: true
 
-      # @!attribute strikethrough
-      #   Apply a strike through the text
+      # @!attribute padding
+      #   CSS padding for the text block, e.g. `8px 16px`.
       #
       #   @return [String, nil]
-      optional :strikethrough, String, nil?: true
+      optional :padding, String, nil?: true
 
       # @!attribute text_style
       #   Allows the text to be rendered as a heading level.
@@ -81,13 +81,7 @@ module Courier
       #   @return [Symbol, Courier::Models::TextStyle, nil]
       optional :text_style, enum: -> { Courier::TextStyle }, nil?: true
 
-      # @!attribute underline
-      #   Apply an underline to the text
-      #
-      #   @return [String, nil]
-      optional :underline, String, nil?: true
-
-      # @!method initialize(align: nil, bold: nil, color: nil, content: nil, elements: nil, font_size: nil, format_: nil, italic: nil, line_height: nil, locales: nil, strikethrough: nil, text_style: nil, underline: nil)
+      # @!method initialize(align: nil, background_color: nil, border_color: nil, border_size: nil, content: nil, elements: nil, font_size: nil, format_: nil, line_height: nil, locales: nil, padding: nil, text_style: nil)
       #   Some parameter documentations has been truncated, see
       #   {Courier::Models::ElementalTextNode} for more details.
       #
@@ -95,9 +89,11 @@ module Courier
       #
       #   @param align [Symbol, Courier::Models::ElementalTextNode::Align] Text alignment.
       #
-      #   @param bold [String, nil] Apply bold to the text
+      #   @param background_color [String, nil] A background color for the text block. Any valid CSS color value.
       #
-      #   @param color [String, nil] Specifies the color of text. Can be any valid css color value
+      #   @param border_color [String, nil] A border color for the text block. Any valid CSS color value.
+      #
+      #   @param border_size [String, nil] The border width for the text block, e.g. `1px`.
       #
       #   @param content [String] The text content displayed in the notification. Either this
       #
@@ -107,17 +103,13 @@ module Courier
       #
       #   @param format_ [Symbol, Courier::Models::ElementalTextNode::Format, nil]
       #
-      #   @param italic [String, nil] Apply italics to the text
-      #
       #   @param line_height [String, nil] CSS line height for this text block, as a px value or a unitless multiplier, e.g
       #
       #   @param locales [Hash{Symbol=>Courier::Models::LocaleItem}, nil] Region specific content. See [locales docs](https://www.courier.com/docs/platfor
       #
-      #   @param strikethrough [String, nil] Apply a strike through the text
+      #   @param padding [String, nil] CSS padding for the text block, e.g. `8px 16px`.
       #
       #   @param text_style [Symbol, Courier::Models::TextStyle, nil] Allows the text to be rendered as a heading level.
-      #
-      #   @param underline [String, nil] Apply an underline to the text
 
       # Text alignment.
       module Align

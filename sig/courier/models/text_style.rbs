@@ -1,6 +1,6 @@
 module Courier
   module Models
-    type text_style = :text | :h1 | :h2 | :subtext
+    type text_style = :text | :h1 | :h2 | :h3 | :subtext
 
     module TextStyle
       extend Courier::Internal::Type::Enum
@@ -8,6 +8,7 @@ module Courier
       TEXT: :text
       H1: :h1
       H2: :h2
+      H3: :h3
       SUBTEXT: :subtext
 
       def self?.values: -> ::Array[Courier::Models::text_style]

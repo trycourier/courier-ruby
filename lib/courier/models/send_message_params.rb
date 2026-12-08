@@ -98,6 +98,9 @@ module Courier
         optional :routing, -> { Courier::SendMessageParams::Message::Routing }, nil?: true
 
         # @!attribute template
+        #   The template to send: a workspace template's id or alias. To send a tenant's own
+        #   version of a template, use `tenant/<template_id>` (the word `tenant` is literal)
+        #   and set the tenant in `context.tenant_id`.
         #
         #   @return [String, nil]
         optional :template, String, nil?: true
@@ -142,7 +145,7 @@ module Courier
         #
         #   @param routing [Courier::Models::SendMessageParams::Message::Routing, nil] Customize which channels/providers Courier may deliver the message through.
         #
-        #   @param template [String, nil]
+        #   @param template [String, nil] The template to send: a workspace template's id or alias. To send a tenant's own
         #
         #   @param timeout [Courier::Models::SendMessageParams::Message::Timeout, nil]
         #

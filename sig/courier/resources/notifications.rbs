@@ -22,6 +22,7 @@ module Courier
       def list: (
         ?cursor: String?,
         ?event_id: String,
+        ?limit: Integer,
         ?notes: bool?,
         ?tags: String,
         ?request_options: Courier::request_opts

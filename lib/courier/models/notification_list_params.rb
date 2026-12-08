@@ -19,6 +19,13 @@ module Courier
       #   @return [String, nil]
       optional :event_id, String
 
+      # @!attribute limit
+      #   The number of templates to return per page. Defaults to 25, with a maximum
+      #   of 100.
+      #
+      #   @return [Integer, nil]
+      optional :limit, Integer
+
       # @!attribute notes
       #   Include template notes in the response. Only applies to legacy templates.
       #
@@ -33,13 +40,15 @@ module Courier
       #   @return [String, nil]
       optional :tags, String
 
-      # @!method initialize(cursor: nil, event_id: nil, notes: nil, tags: nil, request_options: {})
+      # @!method initialize(cursor: nil, event_id: nil, limit: nil, notes: nil, tags: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Courier::Models::NotificationListParams} for more details.
       #
       #   @param cursor [String, nil] Opaque pagination cursor from a previous response. Omit for the first page.
       #
       #   @param event_id [String] Filter to templates linked to this event map ID.
+      #
+      #   @param limit [Integer] The number of templates to return per page. Defaults to 25, with a maximum of 10
       #
       #   @param notes [Boolean, nil] Include template notes in the response. Only applies to legacy templates.
       #

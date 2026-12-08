@@ -15,13 +15,17 @@ module Courier
       sig { params(align: Courier::ElementalTextNode::Align::OrSymbol).void }
       attr_writer :align
 
-      # Apply bold to the text
+      # A background color for the text block. Any valid CSS color value.
       sig { returns(T.nilable(String)) }
-      attr_accessor :bold
+      attr_accessor :background_color
 
-      # Specifies the color of text. Can be any valid css color value
+      # A border color for the text block. Any valid CSS color value.
       sig { returns(T.nilable(String)) }
-      attr_accessor :color
+      attr_accessor :border_color
+
+      # The border width for the text block, e.g. `1px`.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :border_size
 
       # The text content displayed in the notification. Either this field must be
       # specified, or the elements field
@@ -45,10 +49,6 @@ module Courier
       sig { returns(T.nilable(Courier::ElementalTextNode::Format::OrSymbol)) }
       attr_accessor :format_
 
-      # Apply italics to the text
-      sig { returns(T.nilable(String)) }
-      attr_accessor :italic
-
       # CSS line height for this text block, as a px value or a unitless multiplier,
       # e.g. `24px` or `1.5`. Email only.
       sig { returns(T.nilable(String)) }
@@ -60,43 +60,40 @@ module Courier
       sig { returns(T.nilable(T::Hash[Symbol, Courier::LocaleItem])) }
       attr_accessor :locales
 
-      # Apply a strike through the text
+      # CSS padding for the text block, e.g. `8px 16px`.
       sig { returns(T.nilable(String)) }
-      attr_accessor :strikethrough
+      attr_accessor :padding
 
       # Allows the text to be rendered as a heading level.
       sig { returns(T.nilable(Courier::TextStyle::OrSymbol)) }
       attr_accessor :text_style
 
-      # Apply an underline to the text
-      sig { returns(T.nilable(String)) }
-      attr_accessor :underline
-
       # Represents a body of text to be rendered inside of the notification.
       sig do
         params(
           align: Courier::ElementalTextNode::Align::OrSymbol,
-          bold: T.nilable(String),
-          color: T.nilable(String),
+          background_color: T.nilable(String),
+          border_color: T.nilable(String),
+          border_size: T.nilable(String),
           content: String,
           elements: T.nilable(T::Array[Courier::ElementalTextContent::OrHash]),
           font_size: T.nilable(String),
           format_: T.nilable(Courier::ElementalTextNode::Format::OrSymbol),
-          italic: T.nilable(String),
           line_height: T.nilable(String),
           locales: T.nilable(T::Hash[Symbol, Courier::LocaleItem::OrHash]),
-          strikethrough: T.nilable(String),
-          text_style: T.nilable(Courier::TextStyle::OrSymbol),
-          underline: T.nilable(String)
+          padding: T.nilable(String),
+          text_style: T.nilable(Courier::TextStyle::OrSymbol)
         ).returns(T.attached_class)
       end
       def self.new(
         # Text alignment.
         align: nil,
-        # Apply bold to the text
-        bold: nil,
-        # Specifies the color of text. Can be any valid css color value
-        color: nil,
+        # A background color for the text block. Any valid CSS color value.
+        background_color: nil,
+        # A border color for the text block. Any valid CSS color value.
+        border_color: nil,
+        # The border width for the text block, e.g. `1px`.
+        border_size: nil,
         # The text content displayed in the notification. Either this field must be
         # specified, or the elements field
         content: nil,
@@ -108,8 +105,6 @@ module Courier
         # `text_style` preset. Email only.
         font_size: nil,
         format_: nil,
-        # Apply italics to the text
-        italic: nil,
         # CSS line height for this text block, as a px value or a unitless multiplier,
         # e.g. `24px` or `1.5`. Email only.
         line_height: nil,
@@ -117,12 +112,10 @@ module Courier
         # [locales docs](https://www.courier.com/docs/platform/content/elemental/locales/)
         # for more details.
         locales: nil,
-        # Apply a strike through the text
-        strikethrough: nil,
+        # CSS padding for the text block, e.g. `8px 16px`.
+        padding: nil,
         # Allows the text to be rendered as a heading level.
-        text_style: nil,
-        # Apply an underline to the text
-        underline: nil
+        text_style: nil
       )
       end
 
@@ -130,18 +123,17 @@ module Courier
         override.returns(
           {
             align: Courier::ElementalTextNode::Align::OrSymbol,
-            bold: T.nilable(String),
-            color: T.nilable(String),
+            background_color: T.nilable(String),
+            border_color: T.nilable(String),
+            border_size: T.nilable(String),
             content: String,
             elements: T.nilable(T::Array[Courier::ElementalTextContent]),
             font_size: T.nilable(String),
             format_: T.nilable(Courier::ElementalTextNode::Format::OrSymbol),
-            italic: T.nilable(String),
             line_height: T.nilable(String),
             locales: T.nilable(T::Hash[Symbol, Courier::LocaleItem]),
-            strikethrough: T.nilable(String),
-            text_style: T.nilable(Courier::TextStyle::OrSymbol),
-            underline: T.nilable(String)
+            padding: T.nilable(String),
+            text_style: T.nilable(Courier::TextStyle::OrSymbol)
           }
         )
       end
