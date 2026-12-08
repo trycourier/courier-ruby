@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.5.2](https://github.com/trycourier/courier-ruby/compare/v7.5.1...v7.5.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* **api:** accept full alignment on text elements ([#228](https://github.com/trycourier/courier-ruby/issues/228)) ([c2e91fd](https://github.com/trycourier/courier-ruby/commit/c2e91fd8e25217b2442c8e385816b9d686e204f9))
+* **api:** match text element fields and list limits to what the API accepts ([#226](https://github.com/trycourier/courier-ruby/issues/226)) ([ee1f3e6](https://github.com/trycourier/courier-ruby/commit/ee1f3e63634da1dc857dcd2f94f3f921fdde03ab))
+
 ## [7.5.1](https://github.com/trycourier/courier-ruby/compare/v7.5.0...v7.5.1) (2026-12-07)
 
 
