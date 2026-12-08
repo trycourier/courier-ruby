@@ -93,11 +93,13 @@ module Courier
       # Lists the workspace's notification templates. Each carries a name, tags, brand,
       # routing, and its draft or published state.
       #
-      # @overload list(cursor: nil, event_id: nil, notes: nil, tags: nil, request_options: {})
+      # @overload list(cursor: nil, event_id: nil, limit: nil, notes: nil, tags: nil, request_options: {})
       #
       # @param cursor [String, nil] Opaque pagination cursor from a previous response. Omit for the first page.
       #
       # @param event_id [String] Filter to templates linked to this event map ID.
+      #
+      # @param limit [Integer] The number of templates to return per page. Defaults to 25, with a maximum of 10
       #
       # @param notes [Boolean, nil] Include template notes in the response. Only applies to legacy templates.
       #

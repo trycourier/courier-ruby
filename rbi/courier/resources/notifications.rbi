@@ -82,6 +82,7 @@ module Courier
         params(
           cursor: T.nilable(String),
           event_id: String,
+          limit: Integer,
           notes: T.nilable(T::Boolean),
           tags: String,
           request_options: Courier::RequestOptions::OrHash
@@ -92,6 +93,9 @@ module Courier
         cursor: nil,
         # Filter to templates linked to this event map ID.
         event_id: nil,
+        # The number of templates to return per page. Defaults to 25, with a maximum
+        # of 100.
+        limit: nil,
         # Include template notes in the response. Only applies to legacy templates.
         notes: nil,
         # Comma-delimited list of tag names. Only templates carrying all of the listed

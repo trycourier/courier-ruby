@@ -22,6 +22,14 @@ module Courier
       sig { params(event_id: String).void }
       attr_writer :event_id
 
+      # The number of templates to return per page. Defaults to 25, with a maximum
+      # of 100.
+      sig { returns(T.nilable(Integer)) }
+      attr_reader :limit
+
+      sig { params(limit: Integer).void }
+      attr_writer :limit
+
       # Include template notes in the response. Only applies to legacy templates.
       sig { returns(T.nilable(T::Boolean)) }
       attr_accessor :notes
@@ -39,6 +47,7 @@ module Courier
         params(
           cursor: T.nilable(String),
           event_id: String,
+          limit: Integer,
           notes: T.nilable(T::Boolean),
           tags: String,
           request_options: Courier::RequestOptions::OrHash
@@ -49,6 +58,9 @@ module Courier
         cursor: nil,
         # Filter to templates linked to this event map ID.
         event_id: nil,
+        # The number of templates to return per page. Defaults to 25, with a maximum
+        # of 100.
+        limit: nil,
         # Include template notes in the response. Only applies to legacy templates.
         notes: nil,
         # Comma-delimited list of tag names. Only templates carrying all of the listed
@@ -64,6 +76,7 @@ module Courier
           {
             cursor: T.nilable(String),
             event_id: String,
+            limit: Integer,
             notes: T.nilable(T::Boolean),
             tags: String,
             request_options: Courier::RequestOptions

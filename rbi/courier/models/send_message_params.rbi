@@ -176,6 +176,9 @@ module Courier
         end
         attr_writer :routing
 
+        # The template to send: a workspace template's id or alias. To send a tenant's own
+        # version of a template, use `tenant/<template_id>` (the word `tenant` is literal)
+        # and set the tenant in `context.tenant_id`.
         sig { returns(T.nilable(String)) }
         attr_accessor :template
 
@@ -295,6 +298,9 @@ module Courier
           providers: nil,
           # Customize which channels/providers Courier may deliver the message through.
           routing: nil,
+          # The template to send: a workspace template's id or alias. To send a tenant's own
+          # version of a template, use `tenant/<template_id>` (the word `tenant` is literal)
+          # and set the tenant in `context.tenant_id`.
           template: nil,
           timeout: nil,
           # The recipient or a list of recipients of the message

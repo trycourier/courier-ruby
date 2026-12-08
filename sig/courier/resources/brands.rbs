@@ -26,6 +26,7 @@ module Courier
 
       def list: (
         ?cursor: String?,
+        ?limit: Integer,
         ?request_options: Courier::request_opts
       ) -> Courier::Models::BrandListResponse
 

@@ -6,7 +6,9 @@ module Courier
     # rendered output, and cancel, resend, or archive them.
     class Messages
       # Returns a sent message's status, recipient, event, and per-provider delivery
-      # detail, with timestamps for enqueued, sent, delivered, opened, and clicked.
+      # detail, with timestamps for enqueued, sent, delivered, opened, and clicked. A
+      # message held by `delay` returns 404 until it is sent. To stop one, pass the
+      # `requestId` the send returned to the cancel endpoint.
       sig do
         params(
           message_id: String,
