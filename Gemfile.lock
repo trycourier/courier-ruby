@@ -11,7 +11,7 @@ GIT
 PATH
   remote: .
   specs:
-    trycourier (7.5.1)
+    trycourier (7.5.2)
       connection_pool
 
 GEM

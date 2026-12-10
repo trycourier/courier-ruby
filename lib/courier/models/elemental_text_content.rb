@@ -14,6 +14,13 @@ module Courier
       #   @return [String, nil]
       optional :alt_text, String
 
+      # @!attribute background_color
+      #   CSS background color behind the run's text, such as `#FFF59D`. Use a hex,
+      #   `rgb()`, `hsl()`, or named color. Applies to email.
+      #
+      #   @return [String, nil]
+      optional :background_color, String
+
       # @!attribute bold
       #
       #   @return [Boolean, nil]
@@ -82,13 +89,18 @@ module Courier
       #   @return [String, nil]
       optional :width, String
 
-      # @!method initialize(type:, alt_text: nil, bold: nil, color: nil, content: nil, disable_tracking: nil, font_size: nil, highlight: nil, href: nil, italic: nil, src: nil, strikethrough: nil, underline: nil, width: nil)
+      # @!method initialize(type:, alt_text: nil, background_color: nil, bold: nil, color: nil, content: nil, disable_tracking: nil, font_size: nil, highlight: nil, href: nil, italic: nil, src: nil, strikethrough: nil, underline: nil, width: nil)
+      #   Some parameter documentations has been truncated, see
+      #   {Courier::Models::ElementalTextContent} for more details.
+      #
       #   One inline run of a text element: a `string` with `content`, a `link` with
       #   `content` and `href`, or an `img` with `src`. Style fields apply to the run.
       #
       #   @param type [Symbol, Courier::Models::ElementalTextContent::Type]
       #
       #   @param alt_text [String] Alternate text for an `img`.
+      #
+      #   @param background_color [String] CSS background color behind the run's text, such as `#FFF59D`. Use a hex, `rgb()
       #
       #   @param bold [Boolean]
       #

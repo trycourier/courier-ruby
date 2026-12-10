@@ -4,6 +4,7 @@ module Courier
       {
         type: Courier::Models::ElementalTextContent::type_,
         alt_text: String,
+        background_color: String,
         bold: bool,
         color: String,
         content: String,
@@ -24,6 +25,10 @@ module Courier
       attr_reader alt_text: String?
 
       def alt_text=: (String) -> String
+
+      attr_reader background_color: String?
+
+      def background_color=: (String) -> String
 
       attr_reader bold: bool?
 
@@ -76,6 +81,7 @@ module Courier
       def initialize: (
         type: Courier::Models::ElementalTextContent::type_,
         ?alt_text: String,
+        ?background_color: String,
         ?bold: bool,
         ?color: String,
         ?content: String,
@@ -93,6 +99,7 @@ module Courier
       def to_hash: -> {
         type: Courier::Models::ElementalTextContent::type_,
         alt_text: String,
+        background_color: String,
         bold: bool,
         color: String,
         content: String,
