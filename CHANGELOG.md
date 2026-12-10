@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.6.0](https://github.com/trycourier/courier-ruby/compare/v7.5.2...v7.6.0) (2026-12-10)
+
+
+### Features
+
+* **api:** add background_color to Elemental text runs ([#229](https://github.com/trycourier/courier-ruby/issues/229)) ([7193adf](https://github.com/trycourier/courier-ruby/commit/7193adfb015c8456a3bcfc36f6720c7f0bb37c47))
+
 ## [7.5.2](https://github.com/trycourier/courier-ruby/compare/v7.5.1...v7.5.2) (2026-12-08)
 
 
