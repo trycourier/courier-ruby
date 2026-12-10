@@ -18,6 +18,14 @@ module Courier
       sig { params(alt_text: String).void }
       attr_writer :alt_text
 
+      # CSS background color behind the run's text, such as `#FFF59D`. Use a hex,
+      # `rgb()`, `hsl()`, or named color. Applies to email.
+      sig { returns(T.nilable(String)) }
+      attr_reader :background_color
+
+      sig { params(background_color: String).void }
+      attr_writer :background_color
+
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :bold
 
@@ -104,6 +112,7 @@ module Courier
         params(
           type: Courier::ElementalTextContent::Type::OrSymbol,
           alt_text: String,
+          background_color: String,
           bold: T::Boolean,
           color: String,
           content: String,
@@ -122,6 +131,9 @@ module Courier
         type:,
         # Alternate text for an `img`.
         alt_text: nil,
+        # CSS background color behind the run's text, such as `#FFF59D`. Use a hex,
+        # `rgb()`, `hsl()`, or named color. Applies to email.
+        background_color: nil,
         bold: nil,
         # CSS color of the run's text.
         color: nil,
@@ -150,6 +162,7 @@ module Courier
           {
             type: Courier::ElementalTextContent::Type::OrSymbol,
             alt_text: String,
+            background_color: String,
             bold: T::Boolean,
             color: String,
             content: String,
