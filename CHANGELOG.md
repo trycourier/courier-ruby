@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.6.1](https://github.com/trycourier/courier-ruby/compare/v7.6.0...v7.6.1) (2026-12-11)
+
+
+### Documentation
+
+* **api:** describe Handlebars variables by content scope on Elemental fields ([#231](https://github.com/trycourier/courier-ruby/issues/231)) ([86ffc68](https://github.com/trycourier/courier-ruby/commit/86ffc68049bef430dffddb20f07cfbbfd6b8d305))
+
 ## [7.6.0](https://github.com/trycourier/courier-ruby/compare/v7.5.2...v7.6.0) (2026-12-10)
 
 
