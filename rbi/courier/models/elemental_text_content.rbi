@@ -39,7 +39,14 @@ module Courier
       sig { params(color: String).void }
       attr_writer :color
 
-      # The run's text. Required for `string` and `link`.
+      # The run's text. Required for `string` and `link`. Supports Handlebars. How a
+      # variable resolves depends on the content's `scope`. Under `strict`, which every
+      # notification template uses, write `{{data.name}}`, `{{profile.email}}`,
+      # `{{tenant.name}}`, or `{{$.item.name}}` inside a `loop`, because a bare
+      # `{{name}}` renders as an empty string. Under `default`, which inline
+      # `message.content` and tenant templates use when `scope` is left out, `{{name}}`
+      # reads the send's `data` and `{{data.name}}` renders as an empty string. Block
+      # helpers such as `{{#if ...}}` and partials work under both.
       sig { returns(T.nilable(String)) }
       attr_reader :content
 
@@ -67,7 +74,8 @@ module Courier
       sig { params(highlight: String).void }
       attr_writer :highlight
 
-      # The URL a `link` (required) or an `img` opens.
+      # The URL a `link` (required) or an `img` opens. Supports Handlebars, resolved the
+      # same way as `content`.
       sig { returns(T.nilable(String)) }
       attr_reader :href
 
@@ -137,7 +145,14 @@ module Courier
         bold: nil,
         # CSS color of the run's text.
         color: nil,
-        # The run's text. Required for `string` and `link`.
+        # The run's text. Required for `string` and `link`. Supports Handlebars. How a
+        # variable resolves depends on the content's `scope`. Under `strict`, which every
+        # notification template uses, write `{{data.name}}`, `{{profile.email}}`,
+        # `{{tenant.name}}`, or `{{$.item.name}}` inside a `loop`, because a bare
+        # `{{name}}` renders as an empty string. Under `default`, which inline
+        # `message.content` and tenant templates use when `scope` is left out, `{{name}}`
+        # reads the send's `data` and `{{data.name}}` renders as an empty string. Block
+        # helpers such as `{{#if ...}}` and partials work under both.
         content: nil,
         # Turns off click tracking for a `link` or `img`.
         disable_tracking: nil,
@@ -145,7 +160,8 @@ module Courier
         font_size: nil,
         # CSS background color behind the run's text.
         highlight: nil,
-        # The URL a `link` (required) or an `img` opens.
+        # The URL a `link` (required) or an `img` opens. Supports Handlebars, resolved the
+        # same way as `content`.
         href: nil,
         italic: nil,
         # The image URL. Required for `img`.

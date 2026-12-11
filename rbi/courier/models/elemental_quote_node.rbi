@@ -8,7 +8,14 @@ module Courier
           T.any(Courier::ElementalQuoteNode, Courier::Internal::AnyHash)
         end
 
-      # The text value of the quote.
+      # The text value of the quote. Supports Handlebars. How a variable resolves
+      # depends on the content's `scope`. Under `strict`, which every notification
+      # template uses, write `{{data.name}}`, `{{profile.email}}`, `{{tenant.name}}`, or
+      # `{{$.item.name}}` inside a `loop`, because a bare `{{name}}` renders as an empty
+      # string. Under `default`, which inline `message.content` and tenant templates use
+      # when `scope` is left out, `{{name}}` reads the send's `data` and `{{data.name}}`
+      # renders as an empty string. Block helpers such as `{{#if ...}}` and partials
+      # work under both.
       sig { returns(String) }
       attr_accessor :content
 
@@ -55,7 +62,14 @@ module Courier
         ).returns(T.attached_class)
       end
       def self.new(
-        # The text value of the quote.
+        # The text value of the quote. Supports Handlebars. How a variable resolves
+        # depends on the content's `scope`. Under `strict`, which every notification
+        # template uses, write `{{data.name}}`, `{{profile.email}}`, `{{tenant.name}}`, or
+        # `{{$.item.name}}` inside a `loop`, because a bare `{{name}}` renders as an empty
+        # string. Under `default`, which inline `message.content` and tenant templates use
+        # when `scope` is left out, `{{name}}` reads the send's `data` and `{{data.name}}`
+        # renders as an empty string. Block helpers such as `{{#if ...}}` and partials
+        # work under both.
         content:,
         # Alignment of the quote.
         align: nil,

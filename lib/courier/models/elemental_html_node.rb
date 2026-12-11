@@ -4,7 +4,14 @@ module Courier
   module Models
     class ElementalHTMLNode < Courier::Models::ElementalBaseNode
       # @!attribute content
-      #   Raw HTML string to render inside the notification.
+      #   Raw HTML string to render inside the notification. Supports Handlebars. How a
+      #   variable resolves depends on the content's `scope`. Under `strict`, which every
+      #   notification template uses, write `{{data.name}}`, `{{profile.email}}`,
+      #   `{{tenant.name}}`, or `{{$.item.name}}` inside a `loop`, because a bare
+      #   `{{name}}` renders as an empty string. Under `default`, which inline
+      #   `message.content` and tenant templates use when `scope` is left out, `{{name}}`
+      #   reads the send's `data` and `{{data.name}}` renders as an empty string. Block
+      #   helpers such as `{{#if ...}}` and partials work under both.
       #
       #   @return [String]
       required :content, String
@@ -25,7 +32,7 @@ module Courier
       #   node is turned into output only for the email channel; for other channels it
       #   produces no blocks.
       #
-      #   @param content [String] Raw HTML string to render inside the notification.
+      #   @param content [String] Raw HTML string to render inside the notification. Supports Handlebars. How a va
       #
       #   @param locales [Hash{Symbol=>Courier::Models::LocaleItem}, nil] Region specific content. See [locales docs](https://www.courier.com/docs/platfor
     end

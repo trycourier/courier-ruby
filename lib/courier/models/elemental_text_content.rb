@@ -33,7 +33,14 @@ module Courier
       optional :color, String
 
       # @!attribute content
-      #   The run's text. Required for `string` and `link`.
+      #   The run's text. Required for `string` and `link`. Supports Handlebars. How a
+      #   variable resolves depends on the content's `scope`. Under `strict`, which every
+      #   notification template uses, write `{{data.name}}`, `{{profile.email}}`,
+      #   `{{tenant.name}}`, or `{{$.item.name}}` inside a `loop`, because a bare
+      #   `{{name}}` renders as an empty string. Under `default`, which inline
+      #   `message.content` and tenant templates use when `scope` is left out, `{{name}}`
+      #   reads the send's `data` and `{{data.name}}` renders as an empty string. Block
+      #   helpers such as `{{#if ...}}` and partials work under both.
       #
       #   @return [String, nil]
       optional :content, String
@@ -57,7 +64,8 @@ module Courier
       optional :highlight, String
 
       # @!attribute href
-      #   The URL a `link` (required) or an `img` opens.
+      #   The URL a `link` (required) or an `img` opens. Supports Handlebars, resolved the
+      #   same way as `content`.
       #
       #   @return [String, nil]
       optional :href, String
@@ -106,7 +114,7 @@ module Courier
       #
       #   @param color [String] CSS color of the run's text.
       #
-      #   @param content [String] The run's text. Required for `string` and `link`.
+      #   @param content [String] The run's text. Required for `string` and `link`. Supports Handlebars. How a var
       #
       #   @param disable_tracking [Boolean] Turns off click tracking for a `link` or `img`.
       #
@@ -114,7 +122,7 @@ module Courier
       #
       #   @param highlight [String] CSS background color behind the run's text.
       #
-      #   @param href [String] The URL a `link` (required) or an `img` opens.
+      #   @param href [String] The URL a `link` (required) or an `img` opens. Supports Handlebars, resolved the
       #
       #   @param italic [Boolean]
       #
