@@ -21,7 +21,9 @@ module Courier
       #   `{{data.name}}` renders as an empty string. Templates saved in Design Studio are
       #   `strict`. When omitted, the content is `default`. A write that replaces a
       #   template's content resets it to `default` unless the request sends `scope`
-      #   again.
+      #   again. Under `default`, the `tenant` namespace and built-in values such as
+      #   `{{recipient}}` aren't on the root either, so `{{tenant.name}}` renders empty.
+      #   Reach the tenant with `{{path "tenant.name"}}` there.
       #
       #   @return [Symbol, Courier::Models::ElementalContent::Scope, nil]
       optional :scope, enum: -> { Courier::ElementalContent::Scope }
@@ -42,7 +44,9 @@ module Courier
       # `{{data.name}}` renders as an empty string. Templates saved in Design Studio are
       # `strict`. When omitted, the content is `default`. A write that replaces a
       # template's content resets it to `default` unless the request sends `scope`
-      # again.
+      # again. Under `default`, the `tenant` namespace and built-in values such as
+      # `{{recipient}}` aren't on the root either, so `{{tenant.name}}` renders empty.
+      # Reach the tenant with `{{path "tenant.name"}}` there.
       #
       # @see Courier::Models::ElementalContent#scope
       module Scope

@@ -8,11 +8,19 @@ module Courier
           T.any(Courier::ElementalActionNode, Courier::Internal::AnyHash)
         end
 
-      # The text content of the action shown to the user.
+      # The text content of the action shown to the user. Supports Handlebars. How a
+      # variable resolves depends on the content's `scope`. Under `strict`, which every
+      # notification template uses, write `{{data.name}}`, `{{profile.email}}`,
+      # `{{tenant.name}}`, or `{{$.item.name}}` inside a `loop`, because a bare
+      # `{{name}}` renders as an empty string. Under `default`, which inline
+      # `message.content` and tenant templates use when `scope` is left out, `{{name}}`
+      # reads the send's `data` and `{{data.name}}` renders as an empty string. Block
+      # helpers such as `{{#if ...}}` and partials work under both.
       sig { returns(String) }
       attr_accessor :content
 
-      # The target URL of the action.
+      # The target URL of the action. Supports Handlebars, resolved the same way as
+      # `content`.
       sig { returns(String) }
       attr_accessor :href
 
@@ -90,9 +98,17 @@ module Courier
         ).returns(T.attached_class)
       end
       def self.new(
-        # The text content of the action shown to the user.
+        # The text content of the action shown to the user. Supports Handlebars. How a
+        # variable resolves depends on the content's `scope`. Under `strict`, which every
+        # notification template uses, write `{{data.name}}`, `{{profile.email}}`,
+        # `{{tenant.name}}`, or `{{$.item.name}}` inside a `loop`, because a bare
+        # `{{name}}` renders as an empty string. Under `default`, which inline
+        # `message.content` and tenant templates use when `scope` is left out, `{{name}}`
+        # reads the send's `data` and `{{data.name}}` renders as an empty string. Block
+        # helpers such as `{{#if ...}}` and partials work under both.
         content:,
-        # The target URL of the action.
+        # The target URL of the action. Supports Handlebars, resolved the same way as
+        # `content`.
         href:,
         # A unique id used to identify the action when it is executed.
         action_id: nil,

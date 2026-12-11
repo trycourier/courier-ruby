@@ -29,7 +29,14 @@ module Courier
 
       # @!attribute content
       #   The text content displayed in the notification. Either this field must be
-      #   specified, or the elements field
+      #   specified, or the elements field. Supports Handlebars. How a variable resolves
+      #   depends on the content's `scope`. Under `strict`, which every notification
+      #   template uses, write `{{data.name}}`, `{{profile.email}}`, `{{tenant.name}}`, or
+      #   `{{$.item.name}}` inside a `loop`, because a bare `{{name}}` renders as an empty
+      #   string. Under `default`, which inline `message.content` and tenant templates use
+      #   when `scope` is left out, `{{name}}` reads the send's `data` and `{{data.name}}`
+      #   renders as an empty string. Block helpers such as `{{#if ...}}` and partials
+      #   work under both.
       #
       #   @return [String, nil]
       optional :content, String
@@ -95,7 +102,7 @@ module Courier
       #
       #   @param border_size [String, nil] The border width for the text block, e.g. `1px`.
       #
-      #   @param content [String] The text content displayed in the notification. Either this
+      #   @param content [String] The text content displayed in the notification. Either this field must be specif
       #
       #   @param elements [Array<Courier::Models::ElementalTextContent>, nil] The text as inline runs (string, link and img), each with its own styling. Set t
       #
