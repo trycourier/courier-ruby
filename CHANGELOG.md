@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.6.2](https://github.com/trycourier/courier-ruby/compare/v7.6.1...v7.6.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* **api:** document the 409 when another save changed the draft [C-23367] ([#233](https://github.com/trycourier/courier-ruby/issues/233)) ([dee0d75](https://github.com/trycourier/courier-ruby/commit/dee0d758d6cc4d7c88fde63b1f6e9313b9f042a0))
+
 ## [7.6.1](https://github.com/trycourier/courier-ruby/compare/v7.6.0...v7.6.1) (2026-12-11)
 
 
