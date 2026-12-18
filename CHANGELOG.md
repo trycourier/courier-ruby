@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.6.3](https://github.com/trycourier/courier-ruby/compare/v7.6.2...v7.6.3) (2026-12-18)
+
+
+### Documentation
+
+* **api:** list GPT-6.3 Astra in JourneyAINode model ids [C-23640] ([#235](https://github.com/trycourier/courier-ruby/issues/235)) ([1bc5368](https://github.com/trycourier/courier-ruby/commit/1bc5368a086ddfaf871fb213d6d9c417846faad8))
+* **readme:** use request_id in the Quick Start ([#237](https://github.com/trycourier/courier-ruby/issues/237)) ([27348fa](https://github.com/trycourier/courier-ruby/commit/27348fa61b2dd5fe4e5be20915f95c41494fd134))
+
 ## [7.6.2](https://github.com/trycourier/courier-ruby/compare/v7.6.1...v7.6.2) (2026-12-15)
 
 
