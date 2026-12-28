@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.6.6](https://github.com/trycourier/courier-ruby/compare/v7.6.5...v7.6.6) (2026-12-28)
+
+
+### Documentation
+
+* **api:** remove the provider title from the API reference ([#242](https://github.com/trycourier/courier-ruby/issues/242)) ([af5dc51](https://github.com/trycourier/courier-ruby/commit/af5dc51fdeacda2e478051f566b153c2bacc3e83))
+
 ## [7.6.5](https://github.com/trycourier/courier-ruby/compare/v7.6.4...v7.6.5) (2026-12-28)
 
 
