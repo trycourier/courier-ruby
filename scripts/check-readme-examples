@@ -1,0 +1,429 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Checks the Ruby code examples in README.md (and AGENTS.md, if present).
+#
+#   ./scripts/check-readme-examples [FILE ...]
+#
+# Every ```ruby fenced block is syntax-checked, then run against an in-process
+# mock of the Courier API. Blocks in one file run in order in a shared scope, so
+# a block can use a `courier` client defined by an earlier one.
+#
+# The mock never touches the network and never sees a real key:
+#   - COURIER_API_KEY is overwritten with a dummy value and COURIER_BASE_URL
+#     points at a fake host.
+#   - WebMock answers every HTTP request in-process and blocks real connections.
+#   - Before a request is sent, the params passed to the SDK method are checked
+#     against the SDK's own generated params model: a missing required param, an
+#     unknown or misspelled key, or a wrongly typed value fails the check (what a
+#     spec-validating mock server would reject with a 422).
+#   - The response is built from the method's response model with every required
+#     field filled in, so reading `response.request_id` etc. works.
+#   A wrong method or accessor name fails naturally with a NoMethodError.
+#
+# Opt-outs:
+#   <!-- readme-check: skip -->  on the line before a fence skips that block
+#                                entirely (pseudo-code, framework snippets).
+#                                Text after "skip" is printed as the reason.
+#   Gemfile snippets (only `gem` / `source` lines) are syntax-checked, not run.
+#
+# This script is maintained by hand. It is not part of the generated SDK.
+
+ROOT = File.expand_path("..", __dir__)
+ENV["BUNDLE_GEMFILE"] ||= File.join(ROOT, "Gemfile")
+Dir.chdir(ROOT)
+
+require "bundler/setup"
+require "json"
+require "stringio"
+require "webmock"
+require "courier"
+
+MOCK_BASE_URL = "http://courier-api-mock.invalid"
+DEFAULT_FILES = %w[README.md AGENTS.md].freeze
+
+# Never a real key, whatever the environment holds.
+ENV["COURIER_API_KEY"] = "readme-check-dummy-key"
+ENV["COURIER_BASE_URL"] = MOCK_BASE_URL
+
+module ReadmeCheck
+  T = Courier::Internal::Type
+  OMIT = Courier::Internal::OMIT
+
+  class InvalidParams < StandardError; end
+
+  Block = Struct.new(:file, :line, :code, :skip_reason, keyword_init: true) do
+    def skip? = !skip_reason.nil?
+    def location = "#{file}:#{line}"
+  end
+
+  FENCE_OPEN = /\A(?<indent>[ \t]*)(?<fence>`{3,}|~{3,})[ \t]*(?<lang>[\w+-]*)/
+  SKIP_MARKER = /\A\s*<!--\s*readme-check:\s*skip\b\s*(?<reason>.*?)\s*-->\s*\z/
+
+  @requests = []
+
+  class << self
+    attr_reader :requests
+
+    # ---- extracting blocks ---------------------------------------------------
+
+    def extract_blocks(path)
+      lines = File.readlines(path, chomp: true, encoding: "UTF-8")
+      blocks = []
+      i = 0
+      while i < lines.length
+        open = FENCE_OPEN.match(lines[i])
+        unless open
+          i += 1
+          next
+        end
+
+        fence = open[:fence]
+        close = /\A[ \t]*#{Regexp.escape(fence[0])}{#{fence.length},}[ \t]*\z/
+        first = i + 1
+        last = first
+        last += 1 while last < lines.length && !close.match?(lines[last])
+
+        if %w[ruby rb].include?(open[:lang].downcase)
+          prev = i - 1
+          prev -= 1 while prev >= 0 && lines[prev].strip.empty?
+          marker = prev >= 0 ? SKIP_MARKER.match(lines[prev]) : nil
+          reason = marker && (marker[:reason].empty? ? "no reason given" : marker[:reason])
+          code = lines[first...last].map { _1.delete_prefix(open[:indent]) }.join("\n")
+          blocks << Block.new(file: path, line: first + 1, code: "#{code}\n", skip_reason: reason)
+        end
+
+        i = last + 1
+      end
+      blocks
+    end
+
+    def gemfile_snippet?(code)
+      lines = code.lines.map(&:strip).reject { _1.empty? || _1.start_with?("#") }
+      !lines.empty? && lines.all? { _1.match?(/\A(gem|source)\b/) }
+    end
+
+    def syntax_error(block)
+      RubyVM::InstructionSequence.compile(block.code, block.file, block.file, block.line)
+      nil
+    rescue SyntaxError => e
+      e.message
+    end
+
+    # ---- validating request params against the SDK's models -----------------
+
+    def check(type, value, path, skip: [])
+      if type.is_a?(Class) && type <= T::BaseModel
+        check_model(type, value, path, skip)
+      elsif type.is_a?(T::Union)
+        check_union(type, value, path)
+      elsif type.is_a?(T::Enum)
+        val = value.is_a?(String) ? value.to_sym : value
+        return [] if type.values.include?(val)
+
+        ["`#{path}` is #{value.inspect}, expected one of #{type.values.map(&:inspect).join(', ')}"]
+      elsif type.is_a?(T::ArrayOf)
+        return [mismatch(path, "an Array", value)] unless value.is_a?(Array)
+
+        item = type.send(:item_type)
+        value.each_with_index.flat_map { |v, idx| v.nil? ? [] : check(item, v, "#{path}[#{idx}]") }
+      elsif type.is_a?(T::HashOf)
+        return [mismatch(path, "a Hash", value)] unless value.is_a?(Hash)
+
+        item = type.send(:item_type)
+        value.flat_map { |k, v| v.nil? ? [] : check(item, v, "#{path}[#{k.inspect}]") }
+      elsif type == T::Boolean
+        [true, false].include?(value) ? [] : [mismatch(path, "true or false", value)]
+      elsif type == String
+        value.is_a?(String) || value.is_a?(Symbol) ? [] : [mismatch(path, "a String", value)]
+      elsif type == Integer
+        value.is_a?(Integer) ? [] : [mismatch(path, "an Integer", value)]
+      elsif type == Float
+        value.is_a?(Numeric) ? [] : [mismatch(path, "a Number", value)]
+      elsif type.is_a?(Symbol)
+        value.to_s == type.to_s ? [] : [mismatch(path, type.inspect, value)]
+      else
+        # Unknown, FileInput, Time, Date and anything else: accept as given.
+        []
+      end
+    end
+
+    def check_model(model, value, path, skip)
+      return [] if value.is_a?(model)
+      return [mismatch(path, "a Hash", value)] unless value.is_a?(Hash)
+
+      given = value.transform_keys { _1.is_a?(String) ? _1.to_sym : _1 }
+      fields = model.fields
+      errors = []
+
+      fields.each do |name, field|
+        next if field[:mode] == :coerce || skip.include?(name)
+
+        key = join(path, name)
+        if !given.key?(name)
+          errors << "missing required param `#{key}`" if field[:required] && field[:const] == OMIT
+        elsif given[name].nil?
+          errors << "`#{key}` can't be nil" if field[:required] && !field[:nilable]
+        else
+          errors.concat(check(field[:type], given[name], key))
+        end
+      end
+
+      (given.keys - fields.keys).each do |name|
+        errors << "unknown param `#{join(path, name)}` (#{model.name} has no such field)"
+      end
+      errors
+    end
+
+    def check_union(union, value, path)
+      variant =
+        begin
+          union.send(:resolve_variant, value)
+        rescue StandardError
+          nil
+        end
+      return check(variant, value, path) if variant
+
+      results = union.variants.map { check(_1, value, path) }
+      return [] if results.any?(&:empty?)
+
+      closest = results.min_by(&:length)
+      [
+        "`#{path.empty? ? 'params' : path}` matches none of the shapes #{union.name} accepts; " \
+        "closest: #{closest.join('; ')}"
+      ]
+    end
+
+    def mismatch(path, expected, value) = "`#{path}` should be #{expected}, got #{value.inspect}"
+
+    def join(path, name) = path.empty? ? name.to_s : "#{path}.#{name}"
+
+    # ---- building mock responses from the SDK's models ----------------------
+
+    def fake(type, name = nil, depth = 0)
+      return nil if depth > 8
+
+      if type.is_a?(Class) && type <= T::BaseModel
+        type.fields.each_with_object({}) do |(field_name, field), acc|
+          next unless field[:required] && field[:mode] != :dump
+
+          const = field[:const]
+          acc[field[:api_name]] = const == OMIT ? fake(field[:type], field_name, depth + 1) : const
+        end
+      elsif type.is_a?(T::Union)
+        fake(type.variants.first, name, depth + 1)
+      elsif type.is_a?(T::Enum)
+        type.values.first
+      elsif type.is_a?(T::ArrayOf)
+        item = fake(type.send(:item_type), name, depth + 1)
+        item.nil? ? [] : [item]
+      elsif type.is_a?(T::HashOf)
+        {}
+      elsif type == String
+        "mock-#{name || 'value'}"
+      elsif type == Integer
+        0
+      elsif type == Float
+        0.0
+      elsif type == T::Boolean
+        true
+      elsif type == Time
+        "1970-01-01T00:00:00Z"
+      elsif type == Date
+        "1970-01-01"
+      elsif type.is_a?(Symbol)
+        type.to_s
+      end
+    end
+
+    # ---- wiring the mock into the SDK ---------------------------------------
+
+    def install!
+      install_http_mock!
+      wrap_resource_methods!
+      hook_params_validation!
+    end
+
+    def install_http_mock!
+      WebMock.enable!
+      WebMock.disable_net_connect!
+
+      WebMock.stub_request(:any, /.*/).to_return do |request|
+        model = Thread.current.thread_variable_get(:readme_check_model)
+        body = fake(model)
+        ReadmeCheck.requests << "#{request.method.to_s.upcase} #{request.uri.path}"
+        {
+          status: 200,
+          headers: {"content-type" => "application/json"},
+          body: body.nil? ? "" : JSON.generate(body)
+        }
+      end
+
+      Courier::Internal::Transport::BaseClient.prepend(
+        Module.new do
+          def request(req)
+            Thread.current.thread_variable_set(:readme_check_model, req[:model])
+            super
+          end
+        end
+      )
+    end
+
+    # Records which SDK method is being called, and which of its arguments are
+    # positional path params (those are not part of the params hash).
+    def wrap_resource_methods!
+      each_resource_class(Courier::Resources) do |klass|
+        wrapper = Module.new
+        klass.public_instance_methods(false).each do |meth|
+          positional =
+            klass.instance_method(meth).parameters.filter_map do |kind, param|
+              param if [:req, :opt].include?(kind) && param != :params
+            end
+          call = {label: "#{klass.name.delete_prefix('Courier::Resources::')}##{meth}", path_params: positional}
+
+          wrapper.send(:define_method, meth) do |*args, **kwargs, &blk|
+            outer = Thread.current.thread_variable_get(:readme_check_call)
+            Thread.current.thread_variable_set(:readme_check_call, call)
+            super(*args, **kwargs, &blk)
+          ensure
+            Thread.current.thread_variable_set(:readme_check_call, outer)
+          end
+        end
+        klass.prepend(wrapper)
+      end
+    end
+
+    def each_resource_class(mod, seen = {}, &)
+      mod.constants.sort.each do |const|
+        value = mod.const_get(const)
+        next unless value.is_a?(Module) && value.name&.start_with?("Courier::Resources::") && !seen[value]
+
+        seen[value] = true
+        yield(value) if value.is_a?(Class)
+        each_resource_class(value, seen, &)
+      end
+    end
+
+    def hook_params_validation!
+      check = Module.new do
+        def dump_request(params)
+          call = Thread.current.thread_variable_get(:readme_check_call) || {}
+          errors = ReadmeCheck.check(self, params || {}, "", skip: call.fetch(:path_params, []))
+          unless errors.empty?
+            raise ReadmeCheck::InvalidParams,
+                  "#{call.fetch(:label, name)} was called with invalid params:\n  - #{errors.join("\n  - ")}"
+          end
+          super
+        end
+      end
+
+      converter = Courier::Internal::Type::RequestParameters::Converter
+      ObjectSpace.each_object(Class).each do |klass|
+        klass.singleton_class.prepend(check) if klass.singleton_class.include?(converter)
+      end
+    end
+
+    # ---- running ------------------------------------------------------------
+
+    def run(files)
+      failures = []
+      counts = Hash.new(0)
+
+      files.each do |file|
+        unless File.exist?(file)
+          raise "#{file} not found" if file == "README.md"
+
+          puts("==> #{file}: not present, skipped")
+          next
+        end
+
+        blocks = extract_blocks(file)
+        puts("==> #{file}: #{blocks.length} ruby block(s)")
+        scope = Object.new.instance_eval { binding }
+        broken = nil
+
+        blocks.each do |block|
+          counts[:blocks] += 1
+          if block.skip?
+            counts[:skipped] += 1
+            puts("  #{block.location}  skipped: #{block.skip_reason}")
+            next
+          end
+
+          if (error = syntax_error(block))
+            broken = block
+            line = error[/#{Regexp.escape(block.file)}:(\d+)/, 1]&.to_i || block.line
+            failures << report(block, "SyntaxError", error, line)
+            next
+          end
+
+          if gemfile_snippet?(block.code)
+            puts("  #{block.location}  Gemfile snippet: syntax OK, not run")
+            next
+          end
+
+          if broken
+            puts("  #{block.location}  syntax OK, not run (an earlier block in #{file} failed)")
+            next
+          end
+
+          counts[:run] += 1
+          requests.clear
+          output, error = capture_output { scope.eval(block.code, block.file, block.line) }
+          if error
+            broken = block
+            failures << report(block, error.class.name, error.message, error_line(block, error))
+          else
+            calls = requests.empty? ? "no API calls" : requests.join(", ")
+            puts("  #{block.location}  syntax OK, ran OK (#{calls})")
+          end
+          output.each_line { puts("      | #{_1}") }
+        end
+      end
+
+      puts
+      puts(
+        "#{counts[:blocks]} block(s) found, #{counts[:run]} run, #{counts[:skipped]} skipped, " \
+        "#{failures.length} failed"
+      )
+      failures.empty?
+    end
+
+    def capture_output
+      out = StringIO.new
+      original = $stdout
+      $stdout = out
+      error = nil
+      begin
+        yield
+      rescue StandardError, ScriptError, SystemExit => e
+        error = e
+      ensure
+        $stdout = original
+      end
+      [out.string, error]
+    end
+
+    def error_line(block, error)
+      frame = error.backtrace_locations&.find { _1.path == block.file }
+      frame&.lineno || block.line
+    end
+
+    def report(block, kind, message, line = block.line)
+      puts("  #{block.file}:#{line}  FAILED (block starting at line #{block.line})")
+      prefix = "#{kind}: "
+      message.each_line.with_index do |text, idx|
+        puts("      #{idx.zero? ? prefix : ' ' * prefix.length}#{text.chomp}")
+      end
+      if ENV["GITHUB_ACTIONS"]
+        text = "README example failed: #{message}".gsub("%", "%25").gsub("\r", "").gsub("\n", "%0A")
+        puts("::error file=#{block.file},line=#{line}::#{text}")
+      end
+      block
+    end
+  end
+end
+
+ReadmeCheck.install!
+files = ARGV.empty? ? DEFAULT_FILES : ARGV
+exit(ReadmeCheck.run(files) ? 0 : 1)
