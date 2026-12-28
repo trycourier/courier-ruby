@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.6.5](https://github.com/trycourier/courier-ruby/compare/v7.6.4...v7.6.5) (2026-12-28)
+
+
+### Chores
+
+* **api:** regenerate SDK ([#240](https://github.com/trycourier/courier-ruby/issues/240)) ([87da9fd](https://github.com/trycourier/courier-ruby/commit/87da9fd04a0d611bfa671398d30b06a333083037))
+
 ## [7.6.4](https://github.com/trycourier/courier-ruby/compare/v7.6.3...v7.6.4) (2026-12-28)
 
 
