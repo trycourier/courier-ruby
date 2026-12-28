@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.6.4](https://github.com/trycourier/courier-ruby/compare/v7.6.3...v7.6.4) (2026-12-28)
+
+
+### Chores
+
+* **deps-dev:** bump yard from 0.9.37 to 0.9.44 ([#126](https://github.com/trycourier/courier-ruby/issues/126)) ([f565d24](https://github.com/trycourier/courier-ruby/commit/f565d24ae468081354ff906c12e307012be96757))
+
 ## [7.6.3](https://github.com/trycourier/courier-ruby/compare/v7.6.2...v7.6.3) (2026-12-18)
 
 
