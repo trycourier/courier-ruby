@@ -15,11 +15,11 @@ module Courier
       attr_accessor :id
 
       # Operations to apply, in order. Paths address the provider as it is returned:
-      # `/title`, `/alias`, `/provider`, and `/settings/<key>` with the snake_case
-      # setting keys, including nested paths such as `/settings/rate_limit/rate`. If any
-      # operation fails, for example a `test`, nothing is saved and the request returns
-      # a 400. The result can't change `provider`, remove `title`, or add other
-      # top-level fields. Removing `/alias` clears it.
+      # `/alias`, `/provider`, and `/settings/<key>` with the snake_case setting keys,
+      # including nested paths such as `/settings/rate_limit/rate`. If any operation
+      # fails, for example a `test`, nothing is saved and the request returns a 400. The
+      # result can't change `provider` or add other top-level fields. Removing `/alias`
+      # clears it.
       sig { returns(T::Array[Courier::ProviderPatchParams::Patch]) }
       attr_accessor :patch
 
@@ -33,11 +33,11 @@ module Courier
       def self.new(
         id:,
         # Operations to apply, in order. Paths address the provider as it is returned:
-        # `/title`, `/alias`, `/provider`, and `/settings/<key>` with the snake_case
-        # setting keys, including nested paths such as `/settings/rate_limit/rate`. If any
-        # operation fails, for example a `test`, nothing is saved and the request returns
-        # a 400. The result can't change `provider`, remove `title`, or add other
-        # top-level fields. Removing `/alias` clears it.
+        # `/alias`, `/provider`, and `/settings/<key>` with the snake_case setting keys,
+        # including nested paths such as `/settings/rate_limit/rate`. If any operation
+        # fails, for example a `test`, nothing is saved and the request returns a 400. The
+        # result can't change `provider` or add other top-level fields. Removing `/alias`
+        # clears it.
         patch:,
         request_options: {}
       )

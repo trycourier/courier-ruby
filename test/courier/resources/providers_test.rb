@@ -102,7 +102,7 @@ class Courier::Test::Resources::ProvidersTest < Courier::Test::ResourceTest
     response =
       @courier.providers.patch(
         "id",
-        patch: [{op: :replace, path: "/title"}, {op: :replace, path: "/settings/api_key"}]
+        patch: [{op: :replace, path: "/alias"}, {op: :replace, path: "/settings/api_key"}]
       )
 
     assert_pattern do
