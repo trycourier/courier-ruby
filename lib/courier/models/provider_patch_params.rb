@@ -14,11 +14,11 @@ module Courier
 
       # @!attribute patch
       #   Operations to apply, in order. Paths address the provider as it is returned:
-      #   `/title`, `/alias`, `/provider`, and `/settings/<key>` with the snake_case
-      #   setting keys, including nested paths such as `/settings/rate_limit/rate`. If any
-      #   operation fails, for example a `test`, nothing is saved and the request returns
-      #   a 400. The result can't change `provider`, remove `title`, or add other
-      #   top-level fields. Removing `/alias` clears it.
+      #   `/alias`, `/provider`, and `/settings/<key>` with the snake_case setting keys,
+      #   including nested paths such as `/settings/rate_limit/rate`. If any operation
+      #   fails, for example a `test`, nothing is saved and the request returns a 400. The
+      #   result can't change `provider` or add other top-level fields. Removing `/alias`
+      #   clears it.
       #
       #   @return [Array<Courier::Models::ProviderPatchParams::Patch>]
       required :patch, -> { Courier::Internal::Type::ArrayOf[Courier::ProviderPatchParams::Patch] }
@@ -29,7 +29,7 @@ module Courier
       #
       #   @param id [String]
       #
-      #   @param patch [Array<Courier::Models::ProviderPatchParams::Patch>] Operations to apply, in order. Paths address the provider as it is returned: `/t
+      #   @param patch [Array<Courier::Models::ProviderPatchParams::Patch>] Operations to apply, in order. Paths address the provider as it is returned: `/a
       #
       #   @param request_options [Courier::RequestOptions, Hash{Symbol=>Object}]
 

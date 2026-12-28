@@ -50,7 +50,7 @@ module Courier
       end
 
       # Returns one configured provider by id, including its channel, provider key,
-      # alias, title, and current settings.
+      # alias, and current settings.
       #
       # @overload retrieve(id, request_options: {})
       #
@@ -158,14 +158,14 @@ module Courier
       #
       # Applies JSON Patch (RFC 6902) operations to a provider configuration and keeps
       # every field the operations don't touch. Paths address the provider as it is
-      # returned: /title, /alias and /settings/<key>. The operations apply in order, and
-      # if one fails, nothing is saved.
+      # returned: /alias and /settings/<key>. The operations apply in order, and if one
+      # fails, nothing is saved.
       #
       # @overload patch(id, patch:, request_options: {})
       #
       # @param id [String] A unique identifier of the provider configuration to update.
       #
-      # @param patch [Array<Courier::Models::ProviderPatchParams::Patch>] Operations to apply, in order. Paths address the provider as it is returned: `/t
+      # @param patch [Array<Courier::Models::ProviderPatchParams::Patch>] Operations to apply, in order. Paths address the provider as it is returned: `/a
       #
       # @param request_options [Courier::RequestOptions, Hash{Symbol=>Object}, nil]
       #
